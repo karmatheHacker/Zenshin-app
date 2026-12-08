@@ -52,9 +52,9 @@ const SESSION = { access: invented.tokenDone.access_token, refresh: invented.tok
 function expectRequired(call: Call) {
     expect(call.url.origin).toBe("https://api.simkl.com")
     expect(call.url.searchParams.get("client_id")).toBe("test-client")
-    expect(call.url.searchParams.get("app-name")).toBe("seanime-mobile")
+    expect(call.url.searchParams.get("app-name")).toBe("zenshin")
     expect(call.url.searchParams.get("app-version")).toBe("3.1.0")
-    expect(call.headers["User-Agent"]).toBe("seanime-mobile/3.1.0")
+    expect(call.headers["User-Agent"]).toBe("zenshin/3.1.0")
 }
 
 async function connect() {

@@ -1,11 +1,11 @@
 {
   "expo": {
-    "slug": "seanime-native",
+    "slug": "zenshin",
     "version": "4.6.0",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
     "android": {
-      "package": "com.seanime.app.nativeapp",
+      "package": "com.zenshin.app",
       "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#0c0c0c",
@@ -62,7 +62,7 @@
           ],
           "data": [
             {
-              "scheme": "seanimemobile",
+              "scheme": "zenshinmobile",
               "host": "add-marketplace"
             }
           ]

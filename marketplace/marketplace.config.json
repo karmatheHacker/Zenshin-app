@@ -4,6 +4,6 @@
   "baseUrl": "https://karmathehacker.github.io/Zenshin-app",
   "pagesUrl": "https://karmathehacker.github.io/Zenshin-app",
   "repositoryUrl": "https://github.com/karmatheHacker/Zenshin-app",
-  "appScheme": "seanimemobile",
+  "appScheme": "zenshinmobile",
   "devPort": 4173
 }

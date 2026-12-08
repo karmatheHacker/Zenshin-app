@@ -155,23 +155,23 @@ describe("torrent self test link", () => {
 
     it("is read in the test and the scratch app only", () => {
         const query = `core?torrent=selftest&file=${file}&peer=127.0.0.1:6881&sha256=${sha256.toUpperCase()}&size=52428800`
-        for (const [scheme, variant] of [["seanime-native", "test"], ["seanime-scratch", "scratch"]] as const) {
+        for (const [scheme, variant] of [["zenshin-test", "test"], ["zenshin-scratch", "scratch"]] as const) {
             expect(appLinkTarget(`${scheme}://${query}`, variant)).toEqual({ kind: "core-torrent-selftest", file, peerHost: "127.0.0.1", peerPort: 6881, sha256, size: 52428800 })
             expect(appLinkTarget(`${scheme}://core?torrent=selftest&file=${file}&peer=127.0.0.1:6881&sha256=${sha256}`, variant)).toEqual({ kind: "core-torrent-selftest", file, peerHost: "127.0.0.1", peerPort: 6881, sha256, size: null })
         }
-        for (const scheme of ["seanime", "seanime-native", "seanime-scratch"]) expect(appLinkTarget(`${scheme}://${query}`, "release")).toBeNull()
+        for (const scheme of ["zenshin", "zenshin-test", "zenshin-scratch"]) expect(appLinkTarget(`${scheme}://${query}`, "release")).toBeNull()
     })
 
     it("search check: anime, episode (1 without), provider; test and scratch app only", () => {
-        expect(appLinkTarget("seanime-native://core?torrent=search-check&media=105333&episode=1&provider=archive-org", "test")).toEqual({ kind: "core-torrent-search-check", mediaId: 105333, episodeNumber: 1, provider: "archive-org" })
-        expect(appLinkTarget("seanime-scratch://core?torrent=search-check&media=105333", "scratch")).toEqual({ kind: "core-torrent-search-check", mediaId: 105333, episodeNumber: 1, provider: "" })
-        expect(appLinkTarget("seanime-native://core?torrent=search-check", "test")).toBeNull()
-        expect(appLinkTarget("seanime-native://core?torrent=search-check&media=1&provider=a%2Fb", "test")).toBeNull()
-        expect(appLinkTarget("seanime://core?torrent=search-check&media=105333", "release")).toBeNull()
+        expect(appLinkTarget("zenshin-test://core?torrent=search-check&media=105333&episode=1&provider=archive-org", "test")).toEqual({ kind: "core-torrent-search-check", mediaId: 105333, episodeNumber: 1, provider: "archive-org" })
+        expect(appLinkTarget("zenshin-scratch://core?torrent=search-check&media=105333", "scratch")).toEqual({ kind: "core-torrent-search-check", mediaId: 105333, episodeNumber: 1, provider: "" })
+        expect(appLinkTarget("zenshin-test://core?torrent=search-check", "test")).toBeNull()
+        expect(appLinkTarget("zenshin-test://core?torrent=search-check&media=1&provider=a%2Fb", "test")).toBeNull()
+        expect(appLinkTarget("zenshin://core?torrent=search-check&media=105333", "release")).toBeNull()
     })
 
     it("refuses a link without a file, a peer by address or a hash", () => {
-        const link = (query: string) => appLinkTarget(`seanime-native://core?${query}`, "test")
+        const link = (query: string) => appLinkTarget(`zenshin-test://core?${query}`, "test")
         expect(link(`torrent=other&file=${file}&peer=127.0.0.1:6881&sha256=${sha256}`)).toBeNull()
         expect(link(`torrent=selftest&peer=127.0.0.1:6881&sha256=${sha256}`)).toBeNull()
         expect(link(`torrent=selftest&file=a%2Bb&peer=127.0.0.1:6881&sha256=${sha256}`)).toBeNull()
@@ -187,10 +187,10 @@ describe("torrent self test link", () => {
         const parts = [part(0, 1023), part(5000, 6023), part(8976, 9999), part(3000, 4023)].join(",")
         const query = `core?torrent=stream-check&file=${file}&peer=127.0.0.1:6889&size=10000&parts=${parts}&media=4242`
         const read = [[0, 1023], [5000, 6023], [8976, 9999], [3000, 4023]].map(([first, last]) => ({ first, last, sha256 }))
-        expect(appLinkTarget(`seanime-native://${query}`, "test")).toEqual({ kind: "core-torrent-stream-check", file, peerHost: "127.0.0.1", peerPort: 6889, size: 10000, parts: read, mediaId: 4242 })
-        expect(appLinkTarget(`seanime-scratch://${query.replace("&media=4242", "")}`, "scratch")).toMatchObject({ kind: "core-torrent-stream-check", mediaId: 0 })
-        expect(appLinkTarget(`seanime-native://${query}`, "release")).toBeNull()
-        const link = (changed: string) => appLinkTarget(`seanime-native://${changed}`, "test")
+        expect(appLinkTarget(`zenshin-test://${query}`, "test")).toEqual({ kind: "core-torrent-stream-check", file, peerHost: "127.0.0.1", peerPort: 6889, size: 10000, parts: read, mediaId: 4242 })
+        expect(appLinkTarget(`zenshin-scratch://${query.replace("&media=4242", "")}`, "scratch")).toMatchObject({ kind: "core-torrent-stream-check", mediaId: 0 })
+        expect(appLinkTarget(`zenshin-test://${query}`, "release")).toBeNull()
+        const link = (changed: string) => appLinkTarget(`zenshin-test://${changed}`, "test")
         // three parts, a part beyond the file, a part backwards, no size, a peer by name
         expect(link(query.replace(`,${part(3000, 4023)}`, ""))).toBeNull()
         expect(link(query.replace(part(8976, 9999), part(8976, 10000)))).toBeNull()

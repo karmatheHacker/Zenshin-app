@@ -12,7 +12,7 @@ export const MAL_TOKEN_URL = "https://myanimelist.net/v1/oauth2/token"
 export const MAL_API_URL = "https://api.myanimelist.net/v2"
 
 /** The app's redirect per variant (release, test app, scratch app), `<scheme>://auth/mal` */
-export const MAL_REDIRECTS = ["seanime://auth/mal", "seanime-native://auth/mal", "seanime-scratch://auth/mal"] as const
+export const MAL_REDIRECTS = ["zenshin://auth/mal", "zenshin-test://auth/mal", "zenshin-scratch://auth/mal"] as const
 
 /** One timeline for the whole app, reading and writing together (no published limit, plan §5: prüfen) */
 export const MAL_GAP_MS = 1100

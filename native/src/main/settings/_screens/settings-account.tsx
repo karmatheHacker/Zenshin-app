@@ -9,6 +9,7 @@ import { Muted, Text } from "@/components/ui/text/text"
 import { toast } from "@/components/ui/toast/toast-store"
 import type { CheckedDevice, PendingApproval } from "@/core/account/devices"
 import {
+    ACCOUNT_ENABLED,
     accountAtom, accountInfoAtom, answerNumber, approvalDone, changeEncryptionKey, denyApproval, disconnectGoogle, approvalProgress, askForApproval, changeAccountPassword, createAccount,
     deleteSyncedData, deleteWholeAccount, importDismissedAtom, keyNoticeAtom, lastSyncAtom, listDevices, newPasswordOfferAtom, newRecoveryCode, recoveryCodeUsable,
     resendConfirmation, sendSignInCode, setNewPassword, signIn, signInWithCode, signedInWithCode, signOutHere, skipNewPassword, startFreshHere, syncingAtom, syncNow, turnOffCodeOnly,
@@ -48,7 +49,7 @@ import { Pressable, Share, TextInput, type TextInputInstance, View } from "react
  */
 
 const FIELD = "min-h-[52px] rounded-surface bg-sm-surface-raised px-4 py-3 font-sans text-base text-sm-text"
-const RESET_PAGE = "https://seanimemobile.com/account/reset/"
+const RESET_PAGE = ""
 const DEVICES_KEY = ["account", "devices"]
 
 export function SettingsAccountSection({ t }: { t: Translate }) {
@@ -61,11 +62,11 @@ export function SettingsAccountSection({ t }: { t: Translate }) {
         <ProfilePicture t={t} />
         <AnilistAccountsLink />
         <ListImportGroup t={t} />
-        {phase === "loading" && loadFailed ? <LoadFailed t={t} />
+        {ACCOUNT_ENABLED && (phase === "loading" && loadFailed ? <LoadFailed t={t} />
             : phase === "loading" ? <Muted className="px-1 text-[15px]">{t("Loading…", "Wird geladen …")}</Muted>
                 : phase === "signed-out" ? <SignedOut t={t} />
                     : phase === "needs-key" ? <ApproveOnPhone t={t} />
-                        : <Overview t={t} />}
+                        : <Overview t={t} />)}
     </View>
 }
 
@@ -223,9 +224,9 @@ function CredentialsForm({ t, mode, onBack, onCode }: { t: Translate, mode: "cre
             {onCode && <LinkRow label={t("Sign in with a code instead", "Stattdessen mit Code anmelden")} disabled={busy}
                 note={t("We email you a 6-digit code. You don't need your password for it.", "Wir schicken dir einen 6-stelligen Code per E-Mail. Dein Passwort brauchst du dafür nicht.")}
                 onPress={() => onCode(email.trim())} />}
-            <LinkRow label={t("Forgot password", "Passwort vergessen")} disabled={busy}
+            {!!RESET_PAGE && <LinkRow label={t("Forgot password", "Passwort vergessen")} disabled={busy}
                 note={t("Opens the account reset page in your browser.", "Öffnet die Seite zum Zurücksetzen im Browser.")}
-                onPress={() => openTab(RESET_PAGE)} />
+                onPress={() => openTab(RESET_PAGE)} />}
         </SettingsGroup>}
         <Button intent="text" disabled={busy} onPress={onBack}>{t("Back", "Zurück")}</Button>
     </View>

@@ -77,16 +77,15 @@ export const TEST_LINK_PAGES = APP_VARIANT_NAME === "test" ? ["/building-blocks"
 const SHORTCUT_PAGES = new Set(["/", "/search", "/android-downloads", "/schedule", ...TEST_LINK_PAGES])
 
 /**
- * The app's own link schemes: `seanime` (the old app's links, widgets and shortcuts, and the release's scheme) and
- * `seanime-native` (the test package) and `seanime-scratch` (the throw-away app, docs/EIGENER-KERN.md §6).
+ * The app's own link schemes: `zenshin` (release), `zenshin-test` (test package), and `zenshin-scratch` (scratch app).
  */
-export const APP_LINK_SCHEMES = new Set(["seanime", "seanime-native", "seanime-scratch"])
+export const APP_LINK_SCHEMES = new Set(["zenshin", "zenshin-test", "zenshin-scratch"])
 
 /**
  * The scheme every build takes besides its own (app.json `intentFilters`): a website's "Add to app" button cannot know
  * which build is installed. Only `add-marketplace` arrives under it.
  */
-export const SHARED_LINK_SCHEME = "seanimemobile"
+export const SHARED_LINK_SCHEME = "zenshinmobile"
 
 /**
  * The scheme this build registers (app-variants.json `scheme`, set by app.config.js) and puts into its own links, so a

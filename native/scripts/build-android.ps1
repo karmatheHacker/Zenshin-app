@@ -1,4 +1,4 @@
-# Builds the native APK: Expo prebuild -> Gradle release. Since stage 8a-1 (docs/EIGENER-KERN.md §4s) without the Go
+﻿# Builds the native APK: Expo prebuild -> Gradle release. Since stage 8a-1 (docs/EIGENER-KERN.md §4s) without the Go
 # server: the APK carries no libseanime.so, and the build checks that.
 # Usage:
 #   powershell.exe -NoProfile -ExecutionPolicy Bypass \
@@ -187,9 +187,9 @@ try {
     if ($server.Count -gt 0) { throw ('The Go server is still in the APK: ' + ($server.FullName -join ', ')) }
 } finally { $zip.Dispose() }
 
-$name = if ($Release) { 'Seanime-Mobile-' + $version + '.apk' }
-    elseif ($Debuggable) { 'Seanime-Native-' + $version + '-' + $variantName + '-debuggable.apk' }
-    else { 'Seanime-Native-' + $version + '-' + $variantName + '.apk' }
+$name = if ($Release) { 'Zenshin-' + $version + '.apk' }
+    elseif ($Debuggable) { 'Zenshin-' + $version + '-' + $variantName + '-debuggable.apk' }
+    else { 'Zenshin-' + $version + '-' + $variantName + '.apk' }
 if (-not $aniyomi) { $name = $name -replace '\.apk$', '-noaniyomi.apk' }
 $result = Join-Path $WorkDirectory $name
 Copy-Item -LiteralPath $apk -Destination $result -Force

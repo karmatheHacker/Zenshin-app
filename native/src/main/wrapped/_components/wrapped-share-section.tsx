@@ -96,7 +96,7 @@ export function WrappedShareSection({ view }: { view: WrappedView }) {
                 if (!png) return setFailedImage(image)
                 remember(image, png)
             }
-            await saveExport(base64ToBytes(png), `seanime-${view.year}.png`, "image/png")
+            await saveExport(base64ToBytes(png), `zenshin-${view.year}.png`, "image/png")
         }
         catch {
             made.delete(image)

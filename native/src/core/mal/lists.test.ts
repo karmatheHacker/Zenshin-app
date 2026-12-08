@@ -80,7 +80,7 @@ const malCalls = () => sent.filter(call => call.url.startsWith(`${MAL_API_URL}/u
 const anilistCalls = () => sent.filter(call => call.url.startsWith(ANILIST_URL))
 
 async function signInToMal() {
-    const { url } = await startMalLogin(request({ redirectUri: "seanime-native://auth/mal" }), environment)
+    const { url } = await startMalLogin(request({ redirectUri: "zenshin-test://auth/mal" }), environment)
     malReplies = [{ status: 200, body: auth.token }, { status: 200, body: auth.me }]
     await finishMalLogin(request({ code: "invented-code", state: new URL(url).searchParams.get("state") }), environment)
 }

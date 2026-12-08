@@ -452,7 +452,7 @@ export async function buildMarketplace({ baseUrl, outDir = DIST_DIR, includeStar
         description: config.description,
         marketplaceUrl: joinUrl(resolvedBaseUrl, "marketplace.json"),
         repositoryUrl: config.repositoryUrl,
-        appScheme: config.appScheme || "seanimemobile",
+        appScheme: config.appScheme || "zenshinmobile",
         builtAt: new Date().toISOString(),
         count: catalog.length,
         localCount: localCatalog.length,

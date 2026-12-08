@@ -21,6 +21,8 @@ describe("marketplaceLink", () => {
             .toBe("https://raw.githubusercontent.com/owner/repo/master/marketplace.json")
     })
     it("turns a GitHub repository into its marketplace.json, like the official one", () => {
+        expect(marketplaceLink("https://github.com/karmatheHacker/Zenshin-app")).toBe(DEFAULT_MARKETPLACE_URL)
+        expect(marketplaceLink("https://karmathehacker.github.io/Zenshin-app/")).toBe(DEFAULT_MARKETPLACE_URL)
         expect(marketplaceLink("https://github.com/5rahim/seanime-extensions")).toBe("https://raw.githubusercontent.com/5rahim/seanime-extensions/HEAD/marketplace.json")
         expect(marketplaceLink("https://www.github.com/owner/repo.git/")).toBe("https://raw.githubusercontent.com/owner/repo/HEAD/marketplace.json")
         expect(marketplaceLink("https://github.com/owner/repo/tree/main/lists")).toBe("https://raw.githubusercontent.com/owner/repo/main/lists/marketplace.json")

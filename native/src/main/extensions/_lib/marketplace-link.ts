@@ -22,6 +22,11 @@ export const RECENT_MARKETPLACES = 4
 export function marketplaceLink(input: string): string | null {
     const found = input.match(/https?:\/\/[^\s"'<>]+/i)?.[0]?.replace(/[).,;:!?\]]+$/, "")
     if (!found || !isWebUrl(found) || !hasPlainHost(found)) return null
+    // Zenshin's own repository and GitHub Pages root both resolve directly to the official Zenshin Marketplace feed
+    if (/^https?:\/\/(?:www\.)?github\.com\/karmathehacker\/zenshin-app(?:\.git)?\/?(?:[?#].*)?$/i.test(found)
+        || /^https?:\/\/karmathehacker\.github\.io\/zenshin-app\/?(?:index\.html)?(?:[?#].*)?$/i.test(found)) {
+        return OFFICIAL_MARKETPLACE_URL
+    }
     const github = /^https?:\/\/(?:www\.)?github\.com\/([^/?#]+)\/([^/?#]+)(?:\/(blob|raw|tree)\/([^?#]+?))?\/?(?:[?#].*)?$/i.exec(found)
     if (!github) return found
     const [, owner, name, kind, rest] = github

@@ -7,7 +7,12 @@
  * The account client adds "/v1/…" to the address.
  */
 
-export const RELEASE_ACCOUNT_API = "https://api.seanimemobile.com"
+/** Set to your self-hosted Zenshin account server HTTPS URL (e.g. "https://api.example.com") when ready. Empty disables cloud sync & usage pings. */
+export const RELEASE_ACCOUNT_API = ""
+
+export function isAccountServerConfigured(baseUrl: string): boolean {
+    return baseUrl.trim() !== ""
+}
 
 const LOCAL_HTTP = /^http:\/\/(127\.0\.0\.1|localhost)(:\d{1,5})?\/?$/
 const HTTPS = /^https:\/\/[a-z0-9.-]+(:\d{1,5})?\/?$/i

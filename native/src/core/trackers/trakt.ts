@@ -12,7 +12,7 @@ import type { DeviceCheck, DeviceCode, SendAnswer, TrackerAdapter, TrackerEntry,
  */
 
 export const TRAKT_API = "https://api.trakt.tv"
-export const TRAKT_APP_NAME = "seanime-mobile"
+export const TRAKT_APP_NAME = "zenshin"
 export const TRAKT_REDIRECT = "urn:ietf:wg:oauth:2.0:oob"
 /** Trakt's access token lives 24 hours since March 2025; expires_in wins when given */
 export const TRAKT_ACCESS_MS = 24 * 60 * 60 * 1000

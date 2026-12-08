@@ -1,13 +1,14 @@
 // geschrieben nach: account-config.ts (Release nur https, Test/Scratch zusätzlich localhost); Werte erfunden
 import { describe, expect, it } from "vitest"
-import { accountApiBase, checkAccountUrl } from "./account-config"
+import { accountApiBase, checkAccountUrl, isAccountServerConfigured, RELEASE_ACCOUNT_API } from "./account-config"
 
 describe("account server address", () => {
     it("release talks only https, also at run time", () => {
-        expect(accountApiBase("release", "http://localhost:8787")).toBe("https://api.seanimemobile.com")
-        expect(checkAccountUrl("release", "https://api.seanimemobile.com/v1/sync/meta")).toBe("https://api.seanimemobile.com/v1/sync/meta")
+        expect(accountApiBase("release", "http://localhost:8787")).toBe(RELEASE_ACCOUNT_API)
+        expect(isAccountServerConfigured(RELEASE_ACCOUNT_API)).toBe(false)
+        expect(checkAccountUrl("release", "https://api.example.com/v1/sync/meta")).toBe("https://api.example.com/v1/sync/meta")
         expect(() => checkAccountUrl("release", "http://localhost:8787/v1/sync/meta")).toThrow(/https/)
-        expect(() => checkAccountUrl("release", "http://api.seanimemobile.com/v1/sync/meta")).toThrow(/https/)
+        expect(() => checkAccountUrl("release", "http://api.example.com/v1/sync/meta")).toThrow(/https/)
     })
 
     it("test and scratch builds may use the local server, never plain http elsewhere", () => {

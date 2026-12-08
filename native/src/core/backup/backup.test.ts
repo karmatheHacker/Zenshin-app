@@ -124,9 +124,9 @@ describe("making a backup", () => {
 })
 
 describe("the file name", () => {
-    it("is seanime-mobile-backup-YYYY-MM-DD.json by the device's own calendar day, with two-digit month and day", () => {
-        expect(backupFileName(new Date(2026, 0, 5, 23, 59))).toBe("seanime-mobile-backup-2026-01-05.json")
-        expect(backupFileName(new Date(2026, 10, 15, 0, 1))).toBe("seanime-mobile-backup-2026-11-15.json")
+    it("is zenshin-backup-YYYY-MM-DD.json by the device's own calendar day, with two-digit month and day", () => {
+        expect(backupFileName(new Date(2026, 0, 5, 23, 59))).toBe("zenshin-backup-2026-01-05.json")
+        expect(backupFileName(new Date(2026, 10, 15, 0, 1))).toBe("zenshin-backup-2026-11-15.json")
     })
 })
 

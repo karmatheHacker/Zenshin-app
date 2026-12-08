@@ -40,7 +40,7 @@ npm --prefix marketplace run dev
    ```
    Or trigger the deep link directly:
    ```bash
-   adb shell am start -a android.intent.action.VIEW -d "seanimemobile://add-marketplace?url=http%3A%2F%2F127.0.0.1%3A4173%2Fmarketplace.json" com.seanime.app.native
+   adb shell am start -a android.intent.action.VIEW -d "zenshinmobile://add-marketplace?url=http%3A%2F%2F127.0.0.1%3A4173%2Fmarketplace.json" com.zenshin.app.test
    ```
 
 ## Publishing to GitHub Pages

@@ -1,5 +1,5 @@
-/** Configure your GitHub repository (e.g. "owner/zenshin") here once releases are published. Empty disables updates. */
-export const REPOSITORY = ""
+/** GitHub repository for Zenshin releases (`Zenshin-<version>.apk`). Empty disables updates. */
+export const REPOSITORY = "karmatheHacker/Zenshin-app"
 export const RELEASES_URL = REPOSITORY ? `https://api.github.com/repos/${REPOSITORY}/releases?per_page=30` : ""
 
 export type ReleaseAsset = { name: string, url: string, size: number, digest: string }

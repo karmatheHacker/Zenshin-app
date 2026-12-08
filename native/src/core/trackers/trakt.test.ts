@@ -55,7 +55,7 @@ function expectRequired(call: Call) {
     expect(call.headers["trakt-api-version"]).toBe("2")
     expect(call.headers["trakt-api-key"]).toBe("test-client")
     expect(call.headers["Content-Type"]).toBe("application/json")
-    expect(call.headers["User-Agent"]).toBe("seanime-mobile/4.5.0")
+    expect(call.headers["User-Agent"]).toBe("zenshin/4.5.0")
 }
 
 async function connect(session: { access: string, refresh: string | null, expiresAt: number | null } = SESSION) {

@@ -13,7 +13,7 @@ import {
 import { AccountSession, type AccountKind } from "@/core/account/session"
 import { SyncEngine, type SyncResult, type SyncTrigger, coreLocalData } from "@/core/account/sync"
 import { accountSodium } from "@/lib/account-sodium"
-import { accountApiBase, checkAccountUrl } from "@/lib/account/account-config"
+import { accountApiBase, checkAccountUrl, isAccountServerConfigured } from "@/lib/account/account-config"
 import { waitingRequests } from "@/lib/account/account-view"
 import { keystoreSignerStore } from "@/lib/account/keystore-signer"
 import { takeSyncedProfilePicture } from "@/lib/account/profile-picture-photo"
@@ -38,6 +38,7 @@ import { Platform } from "react-native"
  */
 
 export const ACCOUNT_API = accountApiBase(APP_VARIANT_NAME, (APP_VARIANT as { accountApi?: string }).accountApi)
+export const ACCOUNT_ENABLED = isAccountServerConfigured(ACCOUNT_API)
 
 // The request signing key lives in the Android Keystore (N-8); keystore-signer.ts falls back to libsodium only without one
 const session = new AccountSession(SecureStore, accountSodium, keystoreSignerStore(SecureStore, accountSodium))
@@ -121,6 +122,13 @@ export function onAccountDataChange(run: () => void) {
 }
 
 export async function refreshAccount(): Promise<AccountSnapshot> {
+    if (!ACCOUNT_ENABLED) {
+        const next: AccountSnapshot = { ...NOT_LOADED, loaded: true }
+        store.set(accountAtom, next)
+        store.set(accountInfoAtom, null)
+        store.set(approvalRequestsAtom, [])
+        return next
+    }
     const state = await session.load()
     if (state?.dek) accountSodium.memzero(state.dek)
     const next: AccountSnapshot = state
@@ -157,7 +165,7 @@ async function refreshInfoAfter(change: Pick<AccountInfo, "codeOnly" | "webEdit"
 
 /** One sync run; the answer goes to lastSyncAtom ("skipped" ticks change nothing) */
 export async function runSync(trigger: SyncTrigger): Promise<SyncResult | null> {
-    if (!store.get(accountAtom).signedIn) return null
+    if (!ACCOUNT_ENABLED || !store.get(accountAtom).signedIn) return null
     store.set(syncingAtom, true)
     try {
         const result = await engine.sync(trigger)
@@ -191,6 +199,7 @@ export async function runSync(trigger: SyncTrigger): Promise<SyncResult | null> 
 
 /** Requests of new devices waiting for this one (when the app opens and with every tick) */
 export async function checkApprovalRequests(): Promise<void> {
+    if (!ACCOUNT_ENABLED) return
     const account = store.get(accountAtom)
     if (!account.signedIn || !account.hasKey) return
     store.set(approvalRequestsAtom, waitingRequests(await openRequests(deps), Date.now()))

@@ -41,7 +41,7 @@ const environment = {
 } as unknown as CoreEnvironment
 
 const request = (body: unknown) => ({ body }) as unknown as CoreRequest
-const REDIRECT = "seanime-native://auth/mal"
+const REDIRECT = "zenshin-test://auth/mal"
 
 async function started() {
     const { url } = await startMalLogin(request({ redirectUri: REDIRECT }), environment)

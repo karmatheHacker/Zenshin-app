@@ -52,7 +52,7 @@ export const DEBRID_PROVIDER_IDS = ["torbox", "realdebrid", "alldebrid", "premiu
 
 const ASK_TIMEOUT_MS = 30_000
 /** Who asks, as AllDebrid wants to know (`agent`) */
-const AGENT = "seanime-mobile"
+const AGENT = "zenshin"
 
 const isRecord = (value: unknown): value is Json => typeof value === "object" && value !== null && !Array.isArray(value)
 const text = (value: unknown) => (typeof value === "string" ? value : typeof value === "number" ? String(value) : "")

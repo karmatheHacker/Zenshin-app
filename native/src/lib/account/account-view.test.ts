@@ -269,9 +269,9 @@ describe("approval attempt on the new device", () => {
 })
 
 describe("account server address", () => {
-    it("the release always uses the real server", () => {
+    it("the release always uses the configured release server (empty while self-hosted sync is disabled)", () => {
         expect(accountApiBase("release", "http://127.0.0.1:8787")).toBe(RELEASE_ACCOUNT_API)
-        expect(RELEASE_ACCOUNT_API).toBe("https://api.seanimemobile.com")
+        expect(RELEASE_ACCOUNT_API).toBe("")
     })
     it("test builds may use this device over plain http, other hosts only over https", () => {
         expect(accountApiBase("test", "http://127.0.0.1:8787")).toBe("http://127.0.0.1:8787")

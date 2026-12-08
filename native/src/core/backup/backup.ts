@@ -266,10 +266,10 @@ export function readBackup(text: string): BackupFile {
     }
 }
 
-/** The name a backup is saved under: the day of the device's own calendar, e.g. seanime-mobile-backup-2026-11-15.json */
+/** The name a backup is saved under: the day of the device's own calendar, e.g. zenshin-backup-2026-11-15.json */
 export function backupFileName(date: Date): string {
     const two = (part: number) => String(part).padStart(2, "0")
-    return `seanime-mobile-backup-${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}.json`
+    return `zenshin-backup-${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}.json`
 }
 
 /** What the file holds, for the question before restoring */

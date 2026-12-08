@@ -12,7 +12,7 @@ import type { DeviceCheck, DeviceCode, SendAnswer, TrackerAdapter, TrackerEntry,
  */
 
 export const SIMKL_API = "https://api.simkl.com"
-export const SIMKL_APP_NAME = "seanime-mobile"
+export const SIMKL_APP_NAME = "zenshin"
 export const SIMKL_BATCH = 50
 export const SIMKL_SCOPE = "media:read media:write"
 /** SIMKL's access token lives 7 days (the refresh token 180, sliding) */

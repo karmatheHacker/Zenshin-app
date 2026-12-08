@@ -80,7 +80,7 @@ const collection = (type: ListKind, entries: Json[]) => ({ MediaListCollection: 
 const ownLists = collection("ANIME", [entry(777, 3, "ANIME")])
 
 async function signInToMal(me: Json = auth.me, after: Reply[] = []) {
-    const { url } = await startMalLogin(request({ redirectUri: "seanime-native://auth/mal" }), environment)
+    const { url } = await startMalLogin(request({ redirectUri: "zenshin-test://auth/mal" }), environment)
     malReplies = [{ status: 200, body: auth.token }, { status: 200, body: me }, ...after]
     await finishMalLogin(request({ code: "invented-code", state: new URL(url).searchParams.get("state") }), environment)
 }
