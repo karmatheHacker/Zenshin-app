@@ -34,13 +34,7 @@
 ## Demo Video
 
 <p align="center">
-  <a href="https://youtu.be/JqeoSkabkFE">
-    <img src="docs/images/readme/intro.gif" alt="Anime and manga in one app — showcase video preview" width="100%">
-  </a>
-</p>
-
-<p align="center">
-  <sub>Tap above to watch the full showcase video on YouTube, or <a href="docs/images/readme/zenshin-demo.mp4">watch the live Zenshin 4.6.0 Android walkthrough (MP4)</a>.</sub>
+  <img src="docs/images/readme/intro.gif" alt="Anime and manga in one app — Zenshin preview" width="100%">
 </p>
 
 ---
