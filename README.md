@@ -72,12 +72,6 @@ https://karmathehacker.github.io/Zenshin-app/marketplace.json
   <img src="docs/images/readme/phone-manga.webp" alt="The manga reader in long strip mode on the first page of a chapter" width="24%">
 </p>
 
-<p align="center">
-  <img src="docs/images/readme/zenshin-home.webp" alt="Zenshin Home screen" width="24%">
-  <img src="docs/images/readme/zenshin-marketplace.webp" alt="Zenshin Marketplace with 197 extensions" width="24%">
-  <img src="docs/images/readme/zenshin-settings.webp" alt="Zenshin Settings" width="24%">
-</p>
-
 ---
 
 ## What it does
