@@ -66,14 +66,14 @@ https://karmathehacker.github.io/Zenshin-app/marketplace.json
 ## Screenshots
 
 <p align="center">
-  <img src="docs/images/readme/zenshin-home.webp" alt="Zenshin Home screen" width="24%">
-  <img src="docs/images/readme/zenshin-discover.webp" alt="Zenshin Discover Anime" width="24%">
-  <img src="docs/images/readme/zenshin-anime.webp" alt="Zenshin Anime details and episodes" width="24%">
-  <img src="docs/images/readme/zenshin-manga.webp" alt="Zenshin Discover Manga" width="24%">
+  <img src="docs/images/readme/phone-discover.webp" alt="Discover with the season spotlight, genre chips and Trending now" width="24%">
+  <img src="docs/images/readme/phone-anime.webp" alt="An anime page with title, progress, Add to list, the Online streaming tab and its Source and Server pickers" width="24%">
+  <img src="docs/images/readme/phone-schedule.webp" alt="The schedule with upcoming episodes and airing times" width="24%">
+  <img src="docs/images/readme/phone-manga.webp" alt="The manga reader in long strip mode on the first page of a chapter" width="24%">
 </p>
 
 <p align="center">
-  <img src="docs/images/readme/zenshin-schedule.webp" alt="Zenshin Airing Schedule" width="24%">
+  <img src="docs/images/readme/zenshin-home.webp" alt="Zenshin Home screen" width="24%">
   <img src="docs/images/readme/zenshin-marketplace.webp" alt="Zenshin Marketplace with 197 extensions" width="24%">
   <img src="docs/images/readme/zenshin-settings.webp" alt="Zenshin Settings" width="24%">
 </p>
