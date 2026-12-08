@@ -72,6 +72,12 @@ https://karmathehacker.github.io/Zenshin-app/marketplace.json
   <img src="docs/images/readme/phone-manga.webp" alt="The manga reader in long strip mode on the first page of a chapter" width="24%">
 </p>
 
+<p align="center">
+  <img src="docs/images/readme/info-04-zenshin.webp" alt="Zenshin manga reader and tablet layout" width="44%">
+  <img src="docs/images/readme/phone-downloads.webp" alt="Offline saved episodes in Zenshin" width="26%">
+  <img src="docs/images/readme/phone-lists.webp" alt="My lists with Watching, Planning and Paused tabs" width="26%">
+</p>
+
 ---
 
 ## What it does
