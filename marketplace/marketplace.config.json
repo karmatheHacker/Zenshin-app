@@ -1,0 +1,9 @@
+{
+  "name": "Zenshin Marketplace",
+  "description": "Curated extensions and starter templates for Zenshin.",
+  "baseUrl": "https://karmathehacker.github.io/Zenshin-app",
+  "pagesUrl": "https://karmathehacker.github.io/Zenshin-app",
+  "repositoryUrl": "https://github.com/karmatheHacker/Zenshin-app",
+  "appScheme": "seanimemobile",
+  "devPort": 4173
+}

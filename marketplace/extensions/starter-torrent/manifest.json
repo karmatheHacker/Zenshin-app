@@ -1,0 +1,10 @@
+{
+  "id": "starter-torrent",
+  "name": "Torrent Provider Starter",
+  "version": "1.0.0",
+  "language": "typescript",
+  "type": "anime-torrent-provider",
+  "description": "Clean TypeScript starter template for building an anime torrent provider supporting standard and smart search.",
+  "author": "Zenshin",
+  "lang": "en"
+}

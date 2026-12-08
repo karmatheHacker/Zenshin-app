@@ -1,0 +1,268 @@
+/*
+ * The player's frame (r21/r22, Nick 11.11.): where the one player shows, how it is left, how fullscreen turns, where the
+ * box and the mini player sit. Pure rules, tested in player-chrome.test.ts; player-screen.tsx, player-box.tsx and
+ * player-system.ts apply them.
+ */
+
+/**
+ * r22 (Nick 11.11.): one player in three places, whatever plays (online, library file, torrent, debrid, saved episode).
+ * - "full": over the whole window (a phone turns to landscape; a tablet keeps its own orientation, Android 16 ignores
+ *   an app's lock there).
+ * - "box": in the 16:9 box at the top of the episodes of its own anime page (2.0.x inline player of the online stream page).
+ * - "mini": anywhere else, the bar above the navigation (phone) or the card (tablet).
+ * `small` is the user's choice (the bottom-right button, Back); `boxShown` whether the page with the box is on screen.
+ */
+export type PlayerView = "full" | "box" | "mini"
+
+export function playerView(small: boolean, boxShown: boolean): PlayerView {
+    if (!small) return "full"
+    return boxShown ? "box" : "mini"
+}
+
+/** Which box holds a playback: the online stream page's own stream, or any other stream of an anime on its page. */
+export function boxOwner(online: boolean, mediaId: number | undefined): string | null {
+    if (online) return "online"
+    return mediaId ? `media:${mediaId}` : null
+}
+
+/** What the orientation lock becomes for a fullscreen target: a phone leaves upright and is held there until it is upright in the hand (MainActivity.holdUprightAfterFullscreen), a tablet stays upright while the player is open. */
+export type OrientationTarget = "landscape" | "portrait-hold" | "portrait"
+
+export function orientationTarget(fullscreen: boolean, isTablet: boolean): OrientationTarget {
+    if (fullscreen) return "landscape"
+    return isTablet ? "portrait" : "portrait-hold"
+}
+
+/**
+ * The turn that goes with a view: a phone turns to landscape for "full" and upright for the box or the mini player.
+ * A tablet is never turned (Android 16 ignores the lock on screens from 600dp, r21; the player fills the window as it is).
+ */
+export function viewTurn(view: PlayerView, isTablet: boolean): "landscape" | "upright" | "none" {
+    if (isTablet) return "none"
+    return view === "full" ? "landscape" : "upright"
+}
+
+/**
+ * PL2 A3: a phone turned to landscape (auto-rotate on) while the page's box plays goes fullscreen; turned upright again it
+ * goes back to the box. Only a fullscreen that came from such a turn goes back; a tablet and the mini player stay.
+ * Called when the window's orientation changes; `rotated` says whether the current fullscreen came from a turn.
+ */
+export function rotationStep(view: PlayerView, isTablet: boolean, landscape: boolean, rotated: boolean): { small: boolean, rotated: boolean } | null {
+    if (isTablet) return null
+    if (landscape && view === "box") return { small: false, rotated: true }
+    if (!landscape && view === "full" && rotated) return { small: true, rotated: false }
+    return null
+}
+
+/** Where the mini player was before it became the mini player: a tap on it goes back there. */
+export type MiniOrigin = "box" | "full"
+
+/** What moves the player between its places: Android Back, the bottom-right size button, a tap on the mini player. */
+export type PlaceEvent =
+    | { kind: "back", overlayOpen: boolean }
+    | { kind: "size-button" }
+    | { kind: "mini-tap", hasBoxPage: boolean }
+
+/**
+ * `handled`: the player took the event (Back is not passed on); `small`: the new value of player_miniAtom;
+ * `openBoxPage`: the anime page with the player's box is opened (the box then holds the player).
+ */
+export type PlaceStep = { handled: boolean, small: boolean, openBoxPage: boolean }
+
+/**
+ * r22 + 4.3.1 device test: Back in the full player makes it small (the box on its page, else the mini player) and it plays
+ * on, like the bottom-right button; an open menu or sheet answers Back itself (it is passed on); in the box or the mini
+ * player Back belongs to the page (leaving the anime page turns the box into the mini player). A tap on the mini player
+ * goes back to where it was before: the box on its anime page (the page is opened again) or fullscreen. The player is
+ * closed only by the mini player's × (or its error's Close).
+ */
+export function placeStep(view: PlayerView, origin: MiniOrigin, event: PlaceEvent): PlaceStep {
+    const pass: PlaceStep = { handled: false, small: view !== "full", openBoxPage: false }
+    switch (event.kind) {
+        case "back":
+            if (event.overlayOpen || view !== "full") return pass
+            return { handled: true, small: true, openBoxPage: false }
+        case "size-button":
+            return { handled: true, small: view === "full", openBoxPage: false }
+        case "mini-tap":
+            if (view !== "mini") return pass
+            if (origin === "box" && event.hasBoxPage) return { handled: true, small: true, openBoxPage: true }
+            return { handled: true, small: false, openBoxPage: false }
+    }
+}
+
+/** The mini player's origin after a change of place: the place it came from when it appears, else unchanged. */
+export function miniOriginAfter(previous: PlayerView, next: PlayerView, origin: MiniOrigin): MiniOrigin {
+    if (next === "mini" && previous !== "mini") return previous
+    return origin
+}
+
+/** The box's place: the page's scroll area in window coordinates, the box in the scroll content. */
+export type BoxGeometry = {
+    viewport: { x: number, y: number, width: number, height: number }
+    content: { x: number, y: number, width: number, height: number }
+    /** the status bar's height: the box is never drawn under it (it scrolls away like the page under a clip) */
+    topInset: number
+}
+
+/**
+ * Where the box is for a scroll offset: `clip` is the visible part of the page's scroll area (the box never paints over the
+ * status bar, the rail or past the page), `box` the player's frame inside the clip. Runs on the UI thread per frame.
+ */
+export function boxFrame(g: BoxGeometry, scrollY: number) {
+    "worklet"
+    const clipTop = Math.max(g.viewport.y, g.topInset)
+    const clipBottom = g.viewport.y + g.viewport.height
+    return {
+        clip: { left: g.viewport.x, top: clipTop, width: g.viewport.width, height: Math.max(0, clipBottom - clipTop) },
+        box: { left: g.content.x, top: g.viewport.y + g.content.y - scrollY - clipTop, width: g.content.width, height: g.content.height },
+    }
+}
+
+type Rect = { x: number, y: number, width: number, height: number }
+
+/** Whether a measured rect is the one already known (nothing to redraw). */
+export function sameRect(a: Rect | null | undefined, b: Rect) {
+    return !!a && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height
+}
+
+/**
+ * The page's real scroll offset from where its scroll area and its content wrapper are in the window (measured in one go).
+ * The offset from the scroll events alone goes stale when the page's ScrollView is mounted again at the top (the page's
+ * loading state) or moved without an event: the box then lay over the page's head (4.3.2). Null when not measurable.
+ */
+export function measuredScroll(viewportPageY: number, contentY: number, contentPageY: number) {
+    const y = viewportPageY + contentY - contentPageY
+    return Number.isFinite(y) ? Math.max(0, y) : null
+}
+
+/** Whether the offset known from the scroll events is off the measured one (more than a rounding). */
+export function scrollIsStale(known: number, measured: number | null) {
+    return measured !== null && Math.abs(known - measured) > 1
+}
+
+/** After the window changed (a turn), when the box's scroll area is measured again: the turn and the bars settle late. */
+export const VIEWPORT_REMEASURE_MS = [0, 450, 1000] as const
+
+/** The box measures its place only while it can show the player: in fullscreen the page behind turns along and the box
+ * keeps its upright place for the way back (measured again when fullscreen ends). */
+export function boxSlotMeasures(live: boolean, playerFullscreen: boolean) {
+    return live && !playerFullscreen
+}
+
+/** The pages under the fullscreen player are held at their last size from fullscreen until a phone is upright again:
+ * they never lay out in landscape, no image of theirs loads anew for the turn (E-F5). A tablet lets go at once. */
+export function pagesHiddenUnderPlayer(hidden: boolean, fullscreen: boolean, width: number, height: number) {
+    return fullscreen || (hidden && width > height && Math.min(width, height) < 600)
+}
+
+/** Whether any of the box is visible at this scroll offset (fully scrolled away: the bars need not be drawn). */
+export function boxVisible(g: BoxGeometry, scrollY: number) {
+    const { clip, box } = boxFrame(g, scrollY)
+    return box.top + box.height > 0 && box.top < clip.height
+}
+
+/**
+ * A vertical drag on the box scrolls the page (the box floats above it, so the page cannot see the finger): the drag
+ * counts once it went 10dp more up/down than sideways. Then `scrollTarget` is where the page goes.
+ */
+export function isScrollDrag(dx: number, dy: number) {
+    return Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)
+}
+
+export function scrollTarget(startScroll: number, dragged: number, maxScroll: number) {
+    return Math.max(0, Math.min(maxScroll, startScroll - dragged))
+}
+
+/** The mini player's button acts on what it shows (play or pause), never a blind toggle against a state it did not show. */
+export function miniPlayCommand(playing: boolean): "play" | "pause" {
+    return playing ? "pause" : "play"
+}
+
+export const MINI_BAR = { height: 64, pad: 6, margin: 8, maxWidth: 480 } as const
+export const MINI_CARD = { width: 320, pad: 6, edge: 20, rowHeight: 52 } as const
+
+export type MiniFrame =
+    | { kind: "bar", right: number, bottom: number, width: number, height: number, video: { width: number, height: number } }
+    | { kind: "card", right: number, bottom: number, width: number, height: number, video: { width: number, height: number } }
+
+/**
+ * Phone: a bar docked above the navigation bar (video, titles, play/pause, close), as wide as the screen up to 480dp at
+ * the right edge. Tablet with the rail: 2.0.33's floating card at 20dp from the right and bottom edges
+ * (media-core-drawer.tsx), now 320dp with a row of titles and buttons under the video.
+ */
+export function miniFrame(s: { width: number, rail: boolean, navBar: number, insets: { bottom: number, left: number, right: number } }): MiniFrame {
+    if (s.rail) {
+        const videoWidth = MINI_CARD.width - MINI_CARD.pad * 2
+        const videoHeight = Math.round(videoWidth * 9 / 16)
+        return {
+            kind: "card", right: s.insets.right + MINI_CARD.edge, bottom: s.insets.bottom + MINI_CARD.edge, width: MINI_CARD.width,
+            height: MINI_CARD.pad + videoHeight + MINI_CARD.rowHeight, video: { width: videoWidth, height: videoHeight },
+        }
+    }
+    const room = s.width - s.insets.left - s.insets.right - MINI_BAR.margin * 2
+    const videoHeight = MINI_BAR.height - MINI_BAR.pad * 2
+    return {
+        kind: "bar", right: s.insets.right + MINI_BAR.margin, bottom: s.insets.bottom + s.navBar + MINI_BAR.margin,
+        width: Math.max(0, Math.min(MINI_BAR.maxWidth, room)), height: MINI_BAR.height,
+        video: { width: Math.round(videoHeight * 16 / 9), height: videoHeight },
+    }
+}
+
+/** Whether the player shows as the mini player: open (`now` set), small and without its box on the current page. */
+export function miniPlayerShown(small: boolean, now: { owner: string | null } | null, boxSlotOwner: string | null | undefined): boolean {
+    return !!now && playerView(small, !!now.owner && boxSlotOwner === now.owner) === "mini"
+}
+
+/**
+ * The running playlist's round button (global-playlist-manager): 16dp over the phone's navigation bar (tablet: over the
+ * bottom edge), and 16dp above the mini player while that shows, so the mini player's × stays free.
+ */
+export function playlistButtonBottom(s: { rail: boolean, navBar: number, insetBottom: number, mini: MiniFrame | null }): number {
+    const base = (s.rail ? 0 : s.navBar) + s.insetBottom + 16
+    return s.mini ? Math.max(base, s.mini.bottom + s.mini.height + 16) : base
+}
+
+/**
+ * The room under a page's content: its own (bar, system inset and 32dp) or, while the mini player shows, 32dp above the
+ * mini player, so the end of the page can be scrolled out from under it.
+ */
+export function pageBottomPad(base: number, mini: MiniFrame | null): number {
+    return mini ? Math.max(base, mini.bottom + mini.height + 32) : base
+}
+
+/**
+ * What a loaded file does first. mpv keeps its pause flag across files, so an episode picked while the last one was paused
+ * loaded paused (r21 test); with "Auto play" a new episode starts (old `<video autoplay>`) unless a pause came in while it
+ * loaded (`playOnLoad` false); without it the file waits paused (2.0.x "Auto play" off).
+ */
+let playAsked = false
+
+/**
+ * A start the user asked to play at once (Continue, fullscreen, previous/next, auto next): it plays when the file loads,
+ * also with "Auto play" off. Taken (and cleared) by the next load.
+ */
+export function askPlayOnLoad(): void {
+    playAsked = true
+}
+
+export function takePlayOnLoad(): boolean {
+    const asked = playAsked
+    playAsked = false
+    return asked
+}
+
+export function loadStart(autoPlay: boolean, playOnLoad: boolean, startPaused = false): "pause" | "play" | "keep" {
+    // a stream switched while paused (audio, provider, server, quality) stays paused at the same place
+    if (!autoPlay || startPaused) return "pause"
+    return playOnLoad ? "play" : "keep"
+}
+
+/** Where the long press's 2x text shows: top centre, inside the picture */
+export const HUD_PLACE = { top: "12%", alignSelf: "center" } as const
+
+/** 0…1 along the mini player's progress line. */
+export function progressFraction(position: number, duration: number) {
+    if (!(duration > 0) || !Number.isFinite(position)) return 0
+    return Math.max(0, Math.min(1, position / duration))
+}

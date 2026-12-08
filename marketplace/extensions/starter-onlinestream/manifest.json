@@ -1,0 +1,22 @@
+{
+  "id": "starter-onlinestream",
+  "name": "Online Stream Starter",
+  "version": "1.0.0",
+  "language": "typescript",
+  "type": "onlinestream-provider",
+  "description": "Clean TypeScript starter template for building an online anime streaming provider for Zenshin.",
+  "author": "Zenshin",
+  "lang": "en",
+  "userConfig": {
+    "version": 1,
+    "requiresConfig": false,
+    "fields": [
+      {
+        "type": "text",
+        "name": "baseUrl",
+        "label": "API Base URL",
+        "default": "https://example.invalid"
+      }
+    ]
+  }
+}

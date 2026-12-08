@@ -1,0 +1,72 @@
+## What's new?
+
+- 🎉 New look: A second layout called New now sits next to Classic. Switch in Settings, UI, Layout. Classic without glass looks like it did in 4.5, so if you change nothing you will barely notice
+  - Custom: Choose Classic or New for each of 14 parts, such as the navigation bar, page headers and the Home header. The player controls have no New version yet and stay greyed out
+  - Navigation: A floating pill bar at the bottom, with a glass capsule that glides to the tab you tap, More included. It shrinks to a small pill while you scroll. On a tablet it becomes a floating side bar
+  - Liquid Glass: Three levels, Off, Tinted for every device and Liquid for Android 13 and newer. More opens as a glass sheet, and glass headers fade softly where the page scrolls under them
+  - Light and dark: Both modes cover every screen, with a single accent colour. Selected segments and chips show as light glass
+  - Home and Anime page: The hero shows the big, sharp cover instead of a stretched banner
+  - Anime page: A calm header with the sharp cover, sub and dub counts, studio, rankings and genres as chips, your progress with an edit button and one Continue button. The source sits in one place and the controls take less room
+  - Light start: With Color set to Light the app now starts light, splash and intro included
+  - Live preview: Settings, UI shows your real Home, anime page and lists in a small preview that follows every switch right away
+  - Banner: Turn off the big background picture on anime and manga pages in Settings, UI, Anime page
+  - Manga page: The same clear header as the anime page, with score, chapters and a labelled Downloads button
+- 🎉 MyAnimeList: Sign in to MyAnimeList and use it as your list instead of AniList. Progress, scores and the list editor write to MAL
+- 🎉 List import: Bring in a MAL XML export for anime or manga from Settings, Account. Exports from MyAnimeList, Shikimori (also for AniLabX users), Kitsu and others work
+  - A preview shows what was found, what is unsure and what is missing before anything is written
+  - Higher progress wins, a status only moves forward and your own scores stay
+- 🎉 Lists: Group series puts all seasons, films and OVAs of a series on one card in My lists, with their progress and an average score. Turn it on in Settings, Appearance, Cards and episodes
+- 🎉 Extensions: Browse an installed source straight from the extensions screen, with Popular and Latest for Aniyomi sources, and link a title to AniList
+- 🎉 Manga extensions: Extensions built on Mihon's extensions-lib 1.6 and repos with an index.pb work
+- 🎉 Settings: Keep the Android navigation bar visible, in Settings, Appearance, Screen
+- 🎉 Online streaming: Stream addons such as AIOStreams list every stream of an episode in the addon's order, with its full name and description, and the player's stream menu shows the same texts
+- 🎉 AniList: Save several accounts and switch between them with one tap, and sign out right from the top of the More menu
+- 🎉 Covers: The season shows up even when the title does not name it
+- 🎉 Covers: Every anime cover says what it is: the season counted along its earlier series (films and specials in between do not count), or MOV, SPC, OVA and MV
+- 🎉 Player: Video decoding in Settings, Playback, Picture, with Auto, Compatible and Software. Phones with a MediaTek chip use Compatible by default, which fixes a black picture while the sound keeps playing
+- ⚡️ Discover: One schedule instead of two. The Schedule tab is gone, and a line with today's new episodes opens the full schedule
+- ⚡️ Tabs: Switching tabs no longer redraws pages you are not looking at, so it feels smoother on slower phones
+- ⚡️ Covers: Every mark sits as a tab in its own corner, so nothing overlaps any more
+- ⚡️ Covers: A running series shows your progress against the episodes out so far, like 8/10
+- ⚡️ Covers: The progress line sits under the cover instead of on it
+- ⚡️ Covers: Your own score stands under the cover next to the season
+- ⚡️ Cards: Small cards on a phone use compact tabs and keep the full progress, and three cards fit across
+- ⚡️ Home and Discover: Resume and spotlight cards show two across a phone with the picture on top
+- ⚡️ Home: Aired recently shows the episode as a tab and when it aired under the title
+- ⚡️ Home: The Search button is a rounded square as tall as its neighbours, tinted and framed in your accent colour
+- ⚡️ Player: The settings sheet has a title and a close button, fits a landscape screen and stays open when you turn the phone
+- ⚡️ Player: Subtitles sit lower in the small player and the bars hide while paused
+- ⚡️ Stream addons: The next episode keeps the stream with the same name
+- ⚡️ Cards: Cards in a row are now the same height, and chip rows fade out softly at the edges
+- ⚡️ Downloads: An empty list shows a compact card, and on a tablet the page uses the full width
+- ⚡️ Settings: The UI section is easier to read
+- ⚡️ More: The More sheet opens more smoothly, and switching tabs feels smoother too
+- ⚡️ Player: In fullscreen the close button sits top left, previous and next episode on the right
+- ⚡️ Player: Turn a phone sideways while the page player runs and it goes fullscreen. Turn it back and the page player returns
+- ⚡️ Player: On a landscape phone the settings menu opens as a side panel
+- ⚡️ Player: The controls stay while paused, subtitles move up while the controls show, and the play and seek buttons stay readable on bright scenes
+- ⚡️ Player: Showing and hiding the controls is smoother
+- ⚡️ Anime page: Long episode lists show 10 episodes first with Show all, so characters and related titles are easy to reach
+- ⚡️ Anime page: Hidden episodes say they are hidden to avoid spoilers, and character ages read 15+
+- ⚡️ Settings: Every option lives in one place, technical terms get a short explanation, and the header folds while you scroll
+- ⚡️ Lists: Stats and Your year count the same way, and Year, Stats and Random title have labels
+- ⚡️ Empty pages say what to do, studio pages show that they are loading, and History shows titles and covers again
+- ⚡️ Torrent search: Opens on Recommended, huge packs no longer come first, and the best match fits the season you are watching
+- 🦺 Online streaming: Tapping an episode of a stream addon no longer plays the first link blindly; nothing plays until you pick a stream
+- 🦺 Online streaming: Switching Sub/Dub, provider, server or quality keeps a paused stream paused
+- 🦺 Online streaming: Switching to Dub when the dub lacks the episode keeps Sub and tells you, instead of jumping to episode 1
+- 🦺 Online streaming: Retrying after a page gave up starts the provider fresh, and new episodes show without an hour's wait
+- 🦺 Player: Hold for 2x reacts right away and stays on when your finger moves
+- 🦺 Player: A stream that stops long before its end counts as an error instead of jumping to the next episode
+- 🦺 Home and Discover: A failed list shows an error with Reload instead of staying empty
+- 🦺 Home: The end of the page no longer hides behind a three-button navigation bar
+- 🦺 App update: The release notes scroll wherever your finger starts, not only on the Download button
+- 🦺 Settings search: With spoiler protection on, its options such as "Show the next episode" show up in search again
+- 🦺 Player: The page player no longer starts an episode on its own
+- 🦺 Player: A stream you close while it loads stays closed
+- 🦺 Player: Subtitle and audio tracks reset when you switch episodes
+- 🦺 Player: The subtitle button works again
+- 🦺 Torrent streaming: Season packs find the episode file again
+- 🦺 Progress: Update progress automatically is checked before every update, and other trackers only get updates while it is on. It now starts off
+- 🦺 Navigation: Pages open at the top, Back returns to where you were, and the tab you came from stays highlighted
+- 🦺 Light mode: The Liquid Glass tab bar is clear glass without a dark ring

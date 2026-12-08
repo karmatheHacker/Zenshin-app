@@ -1,0 +1,204 @@
+import { API_ENDPOINTS } from "@/api/generated/endpoints"
+import type { MobileOffline_Item, NativePlayer_PlaybackInfo, NativePlayer_ServerEvent } from "@/api/generated/types"
+import { toast } from "@/components/ui/toast/toast-store"
+import { useTr } from "@/lib/app-language"
+import { logger } from "@/lib/helpers/debug"
+import { playbackInfoSummary, withoutTokens } from "@/lib/helpers/log-safe"
+import { WSEvents } from "@/lib/server/ws-events"
+import { useWebsocketMessageListener } from "@/main/_hooks/handle-websockets"
+import { nativePlayer_initialState, nativePlayer_stateAtom } from "@/main/_features/native-player/native-player.atoms"
+import { streamStartError } from "@/main/_features/native-player/stream-start-error"
+import { useQueryClient } from "@tanstack/react-query"
+import { useAtom, useSetAtom } from "jotai"
+import React from "react"
+import { player_miniAtom, player_offlineItemAtom, player_torrentStateAtom } from "./player.atoms"
+import { PlayerScreen } from "./player-screen"
+import { heardStreamState, offersOtherTorrent } from "./torrent-stream-state"
+import { acceptWatch, createPlayerOpenGate, openRequested, playerClosed } from "./player-open-gate"
+import { useGetMobileOfflineSnapshot, useMobileOfflinePosition } from "@/api/hooks/mobile_offline.hooks"
+import { followingEpisode } from "@/main/android-downloads/_lib/offline-library"
+import { offlinePlayback, offlinePlaybackInfo } from "@/main/android-downloads/_lib/offline-playback"
+import { player_onlineAtom } from "@/main/onlinestream/_lib/onlinestream-player.atoms"
+
+const log = logger("NATIVE PLAYER")
+
+/*
+ * The server's native player channel (web native-player.tsx): "open-and-await" opens the player while the server
+ * prepares the stream (library file via directstream, torrent, debrid, Nakama), "watch" brings the stream URL,
+ * "abort-open"/"error" end it. mpv reads embedded subtitles itself, so the server's MKV subtitle events
+ * ("subtitle-event") and "set-tracks" are not needed (they fed the browser's subtitle renderer).
+ */
+export function NativePlayer() {
+    const t = useTr()
+    const qc = useQueryClient()
+    const [state, setState] = useAtom(nativePlayer_stateAtom)
+    const setMini = useSetAtom(player_miniAtom)
+    // r22: a new server stream (library file, torrent, debrid, Nakama) opens fullscreen; the next episode of one that is
+    // already playing keeps its size (box, mini or full)
+    const activeRef = React.useRef(state.active)
+    React.useLayoutEffect(() => {
+        activeRef.current = state.active
+    })
+    const [offlineItem, setOfflineItem] = useAtom(player_offlineItemAtom)
+    const [online, setOnline] = useAtom(player_onlineAtom)
+    const abortTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null)
+    // a stream the user closed while it loaded stays closed when the core's "watch" comes in later
+    const openGate = React.useRef(createPlayerOpenGate())
+
+    // One player over all pages: a server stream or a saved episode takes the online stream's place; the online
+    // stream page hears it (closed) so it does not write its stream back
+    const onlineRef = React.useRef(online)
+    React.useLayoutEffect(() => {
+        onlineRef.current = online
+    })
+    const endOnline = React.useCallback(() => {
+        const current = onlineRef.current
+        if (!current) return
+        onlineRef.current = null
+        current.events.current?.closed()
+        setOnline(null)
+    }, [setOnline])
+    React.useEffect(() => {
+        if (offlineItem) endOnline()
+    }, [offlineItem, endOnline])
+
+    React.useEffect(() => {
+        qc.invalidateQueries({ queryKey: [API_ENDPOINTS.CONTINUITY.GetContinuityWatchHistoryItem.key] })
+    }, [state, qc])
+
+    const setTorrentState = useSetAtom(player_torrentStateAtom)
+    const reset = React.useCallback(() => {
+        if (abortTimer.current) clearTimeout(abortTimer.current)
+        setState(nativePlayer_initialState)
+        setMini(false)
+        setTorrentState(null)
+    }, [setState, setMini, setTorrentState])
+    const closeByUser = React.useCallback(() => {
+        playerClosed(openGate.current)
+        reset()
+    }, [reset])
+
+    // the core's torrent state, once per second while a torrent stream starts and plays (the loading screen's numbers)
+    useWebsocketMessageListener({
+        type: WSEvents.TORRENTSTREAM_STATE,
+        onMessage: (payload: unknown) => {
+            const heard = heardStreamState(payload, Date.now())
+            if (heard) setTorrentState(heard)
+        },
+    })
+
+    useWebsocketMessageListener({
+        type: WSEvents.NATIVE_PLAYER,
+        onMessage: ({ type, payload }: { type: NativePlayer_ServerEvent, payload: unknown }) => {
+            switch (type) {
+                case "open-and-await":
+                    log.info("Open and await", payload)
+                    openRequested(openGate.current)
+                    if (abortTimer.current) clearTimeout(abortTimer.current)
+                    if (!activeRef.current) {
+                        setMini(false)
+                        // a new stream: nothing of an earlier torrent's numbers
+                        setTorrentState(null)
+                    }
+                    // a server stream replaces an offline episode or an online stream
+                    setOfflineItem(null)
+                    endOnline()
+                    setState(draft => {
+                        draft.active = true
+                        draft.loadingState = payload as string
+                        draft.playbackInfo = null
+                        draft.playbackError = null
+                    })
+                    break
+                case "abort-open":
+                    log.info("Abort open", withoutTokens(String(payload ?? "")))
+                    if (!(payload as string)) {
+                        reset()
+                        break
+                    }
+                    setState(draft => {
+                        draft.loadingState = streamStartError(payload as string, t)
+                        draft.playbackError = payload as string
+                        draft.playbackInfo = null
+                    })
+                    // the error stays readable for a moment, then the player closes (web: 3 s); a torrent nobody shares
+                    // stays until the user closes it or picks another torrent (player-screen.tsx)
+                    if (!offersOtherTorrent(payload as string)) abortTimer.current = setTimeout(reset, 3000)
+                    break
+                case "watch": {
+                    // never the stream link: it carries the server's token (library) or a debrid/provider address
+                    log.info("Watch", playbackInfoSummary(payload))
+                    if (!acceptWatch(openGate.current)) {
+                        log.info("Watch dropped: closed while loading")
+                        break
+                    }
+                    setOfflineItem(null)
+                    endOnline()
+                    const info = payload as NativePlayer_PlaybackInfo
+                    // a file of the user's library opened by the core (§4p, 5b-1): the address is the device's own, no token in it
+                    if (info.streamUrl?.startsWith("file://")) log.info("Watch local file", info.streamUrl)
+                    if (info.streamType !== "torrent") setTorrentState(null)
+                    setState(draft => {
+                        draft.active = true
+                        draft.playbackInfo = info
+                        draft.loadingState = null
+                        draft.playbackError = null
+                    })
+                    break
+                }
+                case "error": {
+                    const error = (payload as { error: string }).error
+                    log.error("Error", withoutTokens(String(error ?? "")))
+                    toast.error(t(`Playback error: ${error}`, `Wiedergabefehler: ${error}`))
+                    setState(draft => {
+                        draft.playbackError = error
+                    })
+                    break
+                }
+            }
+        },
+    })
+
+    if (offlineItem) return <OfflinePlayer item={offlineItem} onClose={() => { setOfflineItem(null); setMini(false) }} />
+    if (online) return (
+        <PlayerScreen
+            info={online.info}
+            loadingState={online.loadingState}
+            playbackError={online.playbackError}
+            onClose={() => {
+                endOnline()
+                setMini(false)
+            }}
+            online={online}
+        />
+    )
+    if (!state.active) return null
+    return (
+        <PlayerScreen
+            info={state.playbackInfo}
+            loadingState={state.loadingState}
+            playbackError={state.playbackError}
+            onClose={closeByUser}
+        />
+    )
+}
+
+/**
+ * A saved episode (OfflineActivity.kt): the file from the Go server, the stored position, auto next to the next saved
+ * episode of the anime. The position goes to POST /mobile-offline/position only.
+ */
+function OfflinePlayer({ item, onClose }: { item: MobileOffline_Item, onClose: () => void }) {
+    const setOfflineItem = useSetAtom(player_offlineItemAtom)
+    const { data: snapshot } = useGetMobileOfflineSnapshot()
+    const { mutate: savePosition } = useMobileOfflinePosition()
+    const info = React.useMemo(() => offlinePlaybackInfo(item), [item])
+    const playback = React.useMemo(() => offlinePlayback(item), [item])
+    const next = followingEpisode(snapshot?.items ?? [], item)
+    const offline = React.useMemo(() => ({
+        playback,
+        hasNext: !!next,
+        playNext: () => { if (next) setOfflineItem(next) },
+        savePosition: (positionMs: number, watched?: boolean) => savePosition({ id: item.id, positionMs, ...(watched ? { watched } : {}) }),
+    }), [playback, next, item.id, setOfflineItem, savePosition])
+    return <PlayerScreen info={info} loadingState={null} playbackError={null} onClose={onClose} offline={offline} />
+}

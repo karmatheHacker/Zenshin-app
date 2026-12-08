@@ -1,0 +1,32 @@
+{
+  "description": "Curated external manifests and community feeds merged into dist/marketplace.json by reference (manifestURI stays upstream).",
+  "authorOverride": "Zenshin",
+  "manifests": [
+    {
+      "manifestURI": "https://raw.githubusercontent.com/Lampe332/seanime-archive-org/main/manifest.json",
+      "enabled": true,
+      "category": "torrent",
+      "notes": "Anime torrents from archive.org with HTTP web seeds (works without peers)."
+    },
+    {
+      "manifestURI": "https://raw.githubusercontent.com/Lampe332/seanime-dkb/main/manifest.json",
+      "enabled": true,
+      "category": "torrent",
+      "notes": "DKB & Weeblets 1080p HEVC x265 releases, season batches, and movies."
+    },
+    {
+      "manifestURI": "https://raw.githubusercontent.com/Lampe332/seanime-anistar/main/manifest.json",
+      "enabled": true,
+      "category": "streaming",
+      "notes": "Russian-dubbed anime streams from anistar.org (HLS + MP4)."
+    }
+  ],
+  "marketplaces": [
+    {
+      "url": "https://raw.githubusercontent.com/Bas1874/Seanime-Marketplace/main/Marketplace/Main.json",
+      "enabled": true,
+      "authorOverride": "Zenshin",
+      "notes": "Aggregates all mobile-compatible anime streaming, manga, torrent, and custom-source providers."
+    }
+  ]
+}

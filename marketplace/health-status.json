@@ -1,0 +1,1955 @@
+{
+  "checkedAt": "2026-12-08T15:14:41.421Z",
+  "total": 197,
+  "checked": 163,
+  "skipped": 34,
+  "healthy": 160,
+  "broken": 3,
+  "results": {
+    "archive-org-anime": {
+      "ok": true,
+      "ms": 65,
+      "version": "1.0.0",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Archive.org"
+        ],
+        "supportsDub": true
+      }
+    },
+    "archive-org": {
+      "ok": true,
+      "ms": 129,
+      "version": "1.0.0",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "query"
+        ],
+        "supportsAdult": false,
+        "type": "main"
+      }
+    },
+    "dkb": {
+      "ok": true,
+      "ms": 197,
+      "version": "1.0.0",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution",
+          "query"
+        ],
+        "supportsAdult": false,
+        "type": "main"
+      }
+    },
+    "anistar": {
+      "ok": true,
+      "ms": 256,
+      "version": "1.3.0",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "AniStar HLS",
+          "AniStar MP4"
+        ],
+        "supportsDub": true
+      }
+    },
+    "acg-rip-provider": {
+      "ok": true,
+      "ms": 302,
+      "version": "1.0.2",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": false,
+        "smartSearchFilters": [],
+        "supportsAdult": true,
+        "type": "main"
+      }
+    },
+    "Acgnx": {
+      "ok": false,
+      "ms": 341,
+      "error": "anime-torrent-provider getSettings().canSmartSearch must be boolean"
+    },
+    "al-3asq": {
+      "ok": true,
+      "ms": 387,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "anibt": {
+      "ok": true,
+      "ms": 402,
+      "version": "1.1.1",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution",
+          "query",
+          "bestReleases"
+        ],
+        "supportsAdult": false,
+        "type": "main"
+      }
+    },
+    "AniLiberty": {
+      "ok": true,
+      "ms": 373,
+      "version": "1.0.1",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "type": "main",
+        "canSmartSearch": false,
+        "smartSearchFilters": [],
+        "supportsAdult": true
+      }
+    },
+    "Anime-Garden": {
+      "ok": true,
+      "ms": 361,
+      "version": "1.0.4",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution",
+          "query",
+          "bestReleases"
+        ],
+        "supportsAdult": true,
+        "type": "main"
+      }
+    },
+    "anime-sama-anime": {
+      "ok": true,
+      "ms": 314,
+      "version": "1.1.2",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Uqload",
+          "Vidmoly",
+          "Voe"
+        ],
+        "supportsDub": true
+      }
+    },
+    "animeav1": {
+      "ok": true,
+      "ms": 331,
+      "version": "1.3.0",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "HLS",
+          "UPNShare",
+          "Byse",
+          "Voe",
+          "MP4Upload"
+        ],
+        "supportsDub": true
+      }
+    },
+    "animegg": {
+      "ok": true,
+      "ms": 298,
+      "version": "1.0.1",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "GG-SUB",
+          "GG-DUB"
+        ],
+        "supportsDub": true
+      }
+    },
+    "animeheaven": {
+      "ok": true,
+      "ms": 272,
+      "version": "1.1.6",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Server 1"
+        ],
+        "supportsDub": false
+      }
+    },
+    "animenexus": {
+      "ok": true,
+      "ms": 263,
+      "version": "0.5.1",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Nexus HLS"
+        ],
+        "supportsDub": false
+      }
+    },
+    "animesalt": {
+      "ok": true,
+      "ms": 311,
+      "version": "1.0.3",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Ravok",
+          "MegaPlay",
+          "AS CDN"
+        ],
+        "supportsDub": true
+      }
+    },
+    "animesamamanga": {
+      "ok": true,
+      "ms": 290,
+      "version": "2.2.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "animesaturn": {
+      "ok": true,
+      "ms": 294,
+      "version": "1.0.3",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Server 1"
+        ],
+        "supportsDub": true
+      }
+    },
+    "animesaturnmirror": {
+      "ok": true,
+      "ms": 294,
+      "version": "1.0.1",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Server 1"
+        ],
+        "supportsDub": true
+      }
+    },
+    "animesdigital": {
+      "ok": true,
+      "ms": 271,
+      "version": "1.0.6",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "AnimesDigital"
+        ],
+        "supportsDub": true
+      }
+    },
+    "animesfhd": {
+      "ok": true,
+      "ms": 301,
+      "version": "1.0.0",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "AnimesFHD"
+        ],
+        "supportsDub": true
+      }
+    },
+    "animesonlinecc-provider": {
+      "ok": true,
+      "ms": 337,
+      "version": "1.0.4",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Blogger"
+        ],
+        "supportsDub": true
+      }
+    },
+    "animestokyo": {
+      "ok": true,
+      "ms": 352,
+      "version": "1.0.1",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "default"
+        ],
+        "supportsDub": true
+      }
+    },
+    "animetosho-new": {
+      "ok": true,
+      "ms": 366,
+      "version": "2.5.3",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "type": "main",
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution",
+          "query",
+          "bestReleases"
+        ],
+        "supportsAdult": false
+      }
+    },
+    "animetvplus": {
+      "ok": true,
+      "ms": 367,
+      "version": "1.0.3",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Default"
+        ],
+        "supportsDub": false
+      }
+    },
+    "animeunion": {
+      "ok": true,
+      "ms": 325,
+      "version": "1.0.2",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Sub",
+          "Dub"
+        ],
+        "supportsDub": true
+      }
+    },
+    "animeunitymirror": {
+      "ok": true,
+      "ms": 317,
+      "version": "1.1.0",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "AnimeUnity"
+        ],
+        "supportsDub": false
+      }
+    },
+    "animeworld": {
+      "ok": true,
+      "ms": 316,
+      "version": "1.0.3",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "AnimeWorld Server"
+        ],
+        "supportsDub": true
+      }
+    },
+    "animex-online-streaming": {
+      "ok": true,
+      "ms": 286,
+      "version": "1.0.21",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "AnimeX Sub",
+          "AnimeX Dub"
+        ],
+        "supportsDub": true
+      }
+    },
+    "animeya": {
+      "ok": true,
+      "ms": 251,
+      "version": "1.0.1",
+      "type": "onlinestream-provider",
+      "settings": {
+        "supportsDub": true,
+        "episodeServers": [
+          "Auto",
+          "Hardsub",
+          "Softsub",
+          "AI subtitles",
+          "Vidnest Anitaku",
+          "Vidnest Aniwave",
+          "Vidnest Megaplay"
+        ]
+      }
+    },
+    "animeyabu": {
+      "ok": true,
+      "ms": 247,
+      "version": "1.0.4",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "AnimeYabu"
+        ],
+        "supportsDub": true
+      }
+    },
+    "animotvslash": {
+      "ok": true,
+      "ms": 183,
+      "version": "1.0.0",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "HD-2",
+          "HD-1",
+          "Hard SUB"
+        ],
+        "supportsDub": false
+      }
+    },
+    "anipm": {
+      "ok": true,
+      "ms": 212,
+      "version": "1.0.1",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "AniPM (Hard)",
+          "AniPM (Soft)",
+          "Crunchyroll",
+          "Beta"
+        ],
+        "supportsDub": true
+      }
+    },
+    "anirena": {
+      "ok": true,
+      "ms": 263,
+      "version": "1.0.1",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution",
+          "query"
+        ],
+        "supportsAdult": true,
+        "type": "main"
+      }
+    },
+    "AniToast": {
+      "ok": true,
+      "ms": 342,
+      "version": "1.0.2",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "voe",
+          "byse",
+          "vidmoly",
+          "doodstream",
+          "mp4upload"
+        ],
+        "supportsDub": true
+      }
+    },
+    "aniworld": {
+      "ok": true,
+      "ms": 452,
+      "version": "1.2.2",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "VOE",
+          "VidMoly"
+        ],
+        "supportsDub": true
+      }
+    },
+    "aq-anikoto": {
+      "ok": true,
+      "ms": 556,
+      "version": "1.4.16",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Vidstream-2",
+          "HD-2",
+          "VidPlay",
+          "HD-1"
+        ],
+        "supportsDub": true
+      }
+    },
+    "aq-anizone": {
+      "ok": true,
+      "ms": 622,
+      "version": "1.1.45",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Auto"
+        ],
+        "supportsDub": true
+      }
+    },
+    "aq-kickassanime": {
+      "ok": true,
+      "ms": 663,
+      "version": "0.1.6",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Auto"
+        ],
+        "supportsDub": true
+      }
+    },
+    "aq-mkissa": {
+      "ok": true,
+      "ms": 741,
+      "version": "0.1.5",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Auto"
+        ],
+        "supportsDub": true
+      }
+    },
+    "asurascans": {
+      "ok": true,
+      "ms": 711,
+      "version": "1.1.3",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "atsumaru": {
+      "ok": true,
+      "ms": 660,
+      "version": "1.1.2",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "baozimh-manga-provider": {
+      "ok": true,
+      "ms": 580,
+      "version": "1.0.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiScanlator": false,
+        "supportsMultiLanguage": false
+      }
+    },
+    "basic-nyaa-zenshin": {
+      "ok": true,
+      "ms": 457,
+      "version": "1.0.2",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": false,
+        "smartSearchFilters": [],
+        "supportsAdult": false,
+        "type": "main"
+      }
+    },
+    "batcave": {
+      "ok": true,
+      "ms": 396,
+      "version": "1.1.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsAnime": false,
+        "supportsManga": true,
+        "supportsMultiLanguage": false
+      }
+    },
+    "bokugents": {
+      "ok": true,
+      "ms": 361,
+      "version": "1.0.4",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "capibaratraductor": {
+      "ok": true,
+      "ms": 335,
+      "version": "1.0.2",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": true
+      }
+    },
+    "cerberus-series": {
+      "ok": true,
+      "ms": 287,
+      "version": "1.0.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "chikari": {
+      "ok": true,
+      "ms": 286,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "comicvine": {
+      "ok": true,
+      "ms": 324,
+      "version": "1.3.0",
+      "type": "custom-source",
+      "settings": {
+        "supportsAnime": false,
+        "supportsManga": true
+      }
+    },
+    "cornhub": {
+      "ok": true,
+      "ms": 363,
+      "version": "1.0.3",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "pornhub"
+        ],
+        "supportsDub": false
+      }
+    },
+    "cubari": {
+      "ok": true,
+      "ms": 370,
+      "version": "1.0.2",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": true,
+        "availableLanguages": [
+          "pt-BR",
+          "en",
+          "es"
+        ],
+        "supportsAdult": true
+      }
+    },
+    "darkmahou-provider": {
+      "ok": true,
+      "ms": 411,
+      "version": "1.0.11",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "episodeNumber",
+          "resolution",
+          "query"
+        ],
+        "supportsAdult": false,
+        "type": "main"
+      }
+    },
+    "dattebayobr-provider": {
+      "ok": true,
+      "ms": 416,
+      "version": "1.0.3",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Dattebayo"
+        ],
+        "supportsDub": true
+      }
+    },
+    "demoniscans": {
+      "ok": true,
+      "ms": 390,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "dipland-mangaball": {
+      "ok": true,
+      "ms": 382,
+      "version": "2.0.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": true,
+        "supportsMultiScanlator": true
+      }
+    },
+    "dipland-mangadot": {
+      "ok": true,
+      "ms": 409,
+      "version": "2.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": true,
+        "supportsMultiScanlator": true
+      }
+    },
+    "dipland-mangafire": {
+      "ok": true,
+      "ms": 397,
+      "version": "1.1.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": true,
+        "supportsMultiScanlator": true
+      }
+    },
+    "donghuastream": {
+      "ok": true,
+      "ms": 359,
+      "version": "1.0.1",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Server 1",
+          "Server 2"
+        ],
+        "supportsDub": false
+      }
+    },
+    "ext": {
+      "ok": true,
+      "ms": 391,
+      "version": "1.4.1",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution",
+          "query"
+        ],
+        "supportsAdult": false,
+        "type": "main"
+      }
+    },
+    "fanfox": {
+      "ok": true,
+      "ms": 315,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "french-stream": {
+      "ok": true,
+      "ms": 289,
+      "version": "1.2.5",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Vidzy",
+          "Uqload"
+        ],
+        "supportsDub": true
+      }
+    },
+    "goyabu-provider": {
+      "ok": true,
+      "ms": 303,
+      "version": "1.0.8",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Blogger"
+        ],
+        "supportsDub": true
+      }
+    },
+    "hentai-origines": {
+      "ok": true,
+      "ms": 291,
+      "version": "1.0.4",
+      "type": "manga-provider",
+      "settings": {}
+    },
+    "hentai2read": {
+      "ok": true,
+      "ms": 273,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "hentaisaturn": {
+      "ok": true,
+      "ms": 280,
+      "version": "1.1.1",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Server 1"
+        ],
+        "supportsDub": false
+      }
+    },
+    "hentaiworld": {
+      "ok": true,
+      "ms": 321,
+      "version": "1.1.2",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "HentaiWorld Server"
+        ],
+        "supportsDub": false
+      }
+    },
+    "hinatasoul-provider": {
+      "ok": true,
+      "ms": 290,
+      "version": "1.1.8",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "HinataSoul"
+        ],
+        "supportsDub": true
+      }
+    },
+    "hipercool-provider-v3": {
+      "ok": true,
+      "ms": 324,
+      "version": "1.0.2",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "jkanime": {
+      "ok": true,
+      "ms": 345,
+      "version": "1.0.2",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "JK",
+          "Desu",
+          "Okru",
+          "YourUpload",
+          "StreamWish",
+          "DoodStream",
+          "FileMoon",
+          "Voe"
+        ],
+        "supportsDub": false
+      }
+    },
+    "kaa": {
+      "ok": true,
+      "ms": 332,
+      "version": "1.0.8",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "VidStreaming",
+          "CatStream"
+        ],
+        "supportsDub": true
+      }
+    },
+    "knaben": {
+      "ok": true,
+      "ms": 372,
+      "version": "1.1.0",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution",
+          "query"
+        ],
+        "supportsAdult": false,
+        "type": "main"
+      }
+    },
+    "komiku": {
+      "ok": true,
+      "ms": 372,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "kuramanga": {
+      "ok": true,
+      "ms": 339,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "kuromangas": {
+      "ok": true,
+      "ms": 359,
+      "version": "1.0.11",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "latanime-online-provider": {
+      "ok": true,
+      "ms": 432,
+      "version": "0.1.11",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "mp4upload",
+          "mxdrop",
+          "mixdrop",
+          "uqload",
+          "voe",
+          "lulu",
+          "lulustream",
+          "filemoon",
+          "d-s",
+          "doodstream",
+          "ok"
+        ],
+        "supportsDub": false
+      }
+    },
+    "leercapitulo": {
+      "ok": true,
+      "ms": 417,
+      "version": "1.1.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "leermangaesp": {
+      "ok": true,
+      "ms": 415,
+      "version": "2.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "lelmanga": {
+      "ok": true,
+      "ms": 391,
+      "version": "1.0.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mangabaka": {
+      "ok": true,
+      "ms": 366,
+      "version": "1.0.1",
+      "type": "custom-source",
+      "settings": {
+        "supportsAnime": false,
+        "supportsManga": true
+      }
+    },
+    "mangabats": {
+      "ok": true,
+      "ms": 358,
+      "version": "1.2.3",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mangabuddy": {
+      "ok": true,
+      "ms": 358,
+      "version": "2.4.2",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mangadex": {
+      "ok": true,
+      "ms": 324,
+      "version": "1.0.3",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiScanlator": true,
+        "supportsMultiLanguage": true
+      }
+    },
+    "mangadex-source": {
+      "ok": true,
+      "ms": 239,
+      "version": "1.0.1",
+      "type": "custom-source",
+      "settings": {
+        "supportsAnime": false,
+        "supportsManga": true
+      }
+    },
+    "mangaflix-ptbr": {
+      "ok": true,
+      "ms": 212,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mangafreak": {
+      "ok": true,
+      "ms": 192,
+      "version": "1.0.3",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mangahub": {
+      "ok": true,
+      "ms": 202,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mangakatana": {
+      "ok": true,
+      "ms": 178,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mangalib": {
+      "ok": true,
+      "ms": 177,
+      "version": "1.0.4",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiScanlator": true
+      }
+    },
+    "mangalivre-tv": {
+      "ok": true,
+      "ms": 201,
+      "version": "1.1.10",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mangaoni": {
+      "ok": true,
+      "ms": 200,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mangapill": {
+      "ok": true,
+      "ms": 207,
+      "version": "1.0.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mangas-in": {
+      "ok": true,
+      "ms": 228,
+      "version": "1.0.2",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mangas-origines": {
+      "ok": true,
+      "ms": 227,
+      "version": "1.0.4",
+      "type": "manga-provider",
+      "settings": {}
+    },
+    "mangastash": {
+      "ok": true,
+      "ms": 217,
+      "version": "1.0.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mangataro": {
+      "ok": true,
+      "ms": 227,
+      "version": "1.0.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiScanlator": true
+      }
+    },
+    "mangatown": {
+      "ok": true,
+      "ms": 228,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mangaunion": {
+      "ok": true,
+      "ms": 245,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mangaupdates": {
+      "ok": true,
+      "ms": 243,
+      "version": "1.0.2",
+      "type": "custom-source",
+      "settings": {
+        "supportsAnime": false,
+        "supportsManga": true
+      }
+    },
+    "mangaworldadult": {
+      "ok": true,
+      "ms": 250,
+      "version": "1.0.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "manhastro": {
+      "ok": true,
+      "ms": 252,
+      "version": "1.0.2",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "manhuaplus": {
+      "ok": true,
+      "ms": 243,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mediocrescan": {
+      "ok": true,
+      "ms": 274,
+      "version": "1.0.9",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "megaplay": {
+      "ok": true,
+      "ms": 264,
+      "version": "1.0.1",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Sub",
+          "Dub"
+        ],
+        "supportsDub": true
+      }
+    },
+    "megavid": {
+      "ok": true,
+      "ms": 264,
+      "version": "1.0.0",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Sub",
+          "Dub"
+        ],
+        "supportsDub": true
+      }
+    },
+    "mh-scans": {
+      "ok": true,
+      "ms": 252,
+      "version": "1.1.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "mikan-project": {
+      "ok": true,
+      "ms": 229,
+      "version": "1.1.3",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution",
+          "query"
+        ],
+        "supportsAdult": false,
+        "type": "main"
+      }
+    },
+    "miruro-cx": {
+      "ok": true,
+      "ms": 192,
+      "version": "0.1.4",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Auto",
+          "Icarus",
+          "AniWaves",
+          "AniKoto",
+          "KickAssAnime"
+        ],
+        "supportsDub": true
+      }
+    },
+    "mkissa": {
+      "ok": true,
+      "ms": 169,
+      "version": "0.2.3",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Auto",
+          "Ok",
+          "Default",
+          "Mp4",
+          "Fm-Hls"
+        ],
+        "supportsDub": true
+      }
+    },
+    "mynimeku": {
+      "ok": true,
+      "ms": 194,
+      "version": "1.4.1",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "CLOUD",
+          "DRIVE",
+          "PROXY"
+        ],
+        "supportsDub": false
+      }
+    },
+    "mynimekumanga": {
+      "ok": false,
+      "ms": 163,
+      "error": "TypeError: not a function"
+    },
+    "nartag": {
+      "ok": true,
+      "ms": 185,
+      "version": "1.1.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "nekobt": {
+      "ok": true,
+      "ms": 238,
+      "version": "1.0.2",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "type": "main",
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution",
+          "query"
+        ],
+        "supportsAdult": false
+      }
+    },
+    "nexustoons": {
+      "ok": true,
+      "ms": 251,
+      "version": "1.0.2",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "nhentai": {
+      "ok": true,
+      "ms": 269,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "nhentai-cs": {
+      "ok": true,
+      "ms": 291,
+      "version": "1.0.2",
+      "type": "custom-source",
+      "settings": {
+        "supportsAnime": false,
+        "supportsManga": true
+      }
+    },
+    "nihonkuni": {
+      "ok": true,
+      "ms": 299,
+      "version": "1.0.2",
+      "type": "manga-provider",
+      "settings": {}
+    },
+    "nyaa": {
+      "ok": true,
+      "ms": 335,
+      "version": "2.1.0",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution",
+          "query"
+        ],
+        "supportsAdult": false,
+        "type": "main"
+      }
+    },
+    "nyaa-non-eng": {
+      "ok": true,
+      "ms": 382,
+      "version": "1.0.0",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution",
+          "query"
+        ],
+        "supportsAdult": false,
+        "type": "main"
+      }
+    },
+    "nyaa-sukebei": {
+      "ok": true,
+      "ms": 395,
+      "version": "1.1.0",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": false,
+        "smartSearchFilters": [],
+        "supportsAdult": true,
+        "type": "special"
+      }
+    },
+    "olympusbiblioteca": {
+      "ok": true,
+      "ms": 363,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "olympusscanlation": {
+      "ok": true,
+      "ms": 343,
+      "version": "1.2.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": true
+      }
+    },
+    "pornhub": {
+      "ok": true,
+      "ms": 366,
+      "version": "1.0.1",
+      "type": "custom-source",
+      "settings": {
+        "supportsAnime": true,
+        "supportsManga": false
+      }
+    },
+    "ptscans-provider": {
+      "ok": true,
+      "ms": 353,
+      "version": "1.0.4",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "rareanime": {
+      "ok": true,
+      "ms": 445,
+      "version": "0.3.11",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Auto",
+          "Hindi",
+          "Tamil",
+          "Telugu",
+          "English",
+          "Malayalam",
+          "Bengali"
+        ],
+        "supportsDub": true
+      }
+    },
+    "reanime": {
+      "ok": true,
+      "ms": 385,
+      "version": "1.1.4",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Auto",
+          "HD-1",
+          "HD-2"
+        ],
+        "supportsDub": true
+      }
+    },
+    "rncanlation": {
+      "ok": true,
+      "ms": 367,
+      "version": "1.0.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": true
+      }
+    },
+    "seadex": {
+      "ok": true,
+      "ms": 367,
+      "version": "1.0.4",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "type": "special",
+        "canSmartSearch": true,
+        "supportsAdult": false,
+        "smartSearchFilters": []
+      }
+    },
+    "shiro": {
+      "ok": true,
+      "ms": 347,
+      "version": "1.1.2",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Sub",
+          "Dub"
+        ],
+        "supportsDub": true
+      }
+    },
+    "shonen": {
+      "ok": true,
+      "ms": 324,
+      "version": "1.0.0",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Sub"
+        ],
+        "supportsDub": false
+      }
+    },
+    "simkl": {
+      "ok": true,
+      "ms": 315,
+      "version": "1.1.2",
+      "type": "custom-source",
+      "settings": {
+        "supportsAnime": true,
+        "supportsManga": false
+      }
+    },
+    "simklv2": {
+      "ok": true,
+      "ms": 388,
+      "version": "2.5.5",
+      "type": "custom-source",
+      "settings": {
+        "supportsAnime": true,
+        "supportsManga": false
+      }
+    },
+    "slashlib": {
+      "ok": true,
+      "ms": 289,
+      "version": "1.0.4",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiScanlator": true
+      }
+    },
+    "stremio-custom-source": {
+      "ok": true,
+      "ms": 289,
+      "version": "0.10.2",
+      "type": "custom-source",
+      "settings": {
+        "supportsAnime": true,
+        "supportsManga": false
+      }
+    },
+    "SubsPlease-Provider": {
+      "ok": true,
+      "ms": 282,
+      "version": "1.0.1",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "episodeNumber",
+          "resolution"
+        ],
+        "supportsAdult": false,
+        "type": "main"
+      }
+    },
+    "sushiscan": {
+      "ok": true,
+      "ms": 280,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "swarm": {
+      "ok": true,
+      "ms": 279,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": true,
+        "supportsMultiScanlator": true
+      }
+    },
+    "taiyo": {
+      "ok": true,
+      "ms": 279,
+      "version": "1.0.2",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "thepiratebay": {
+      "ok": false,
+      "ms": 267,
+      "error": "anime-torrent-provider getSettings().canSmartSearch must be boolean"
+    },
+    "thepiratebayv2": {
+      "ok": true,
+      "ms": 220,
+      "version": "3.1.1",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution",
+          "query"
+        ],
+        "supportsAdult": false,
+        "type": "main"
+      }
+    },
+    "tmdb": {
+      "ok": true,
+      "ms": 265,
+      "version": "1.0.0",
+      "type": "custom-source",
+      "settings": {
+        "supportsAnime": true,
+        "supportsManga": false
+      }
+    },
+    "tmdbv2": {
+      "ok": true,
+      "ms": 317,
+      "version": "1.1.6",
+      "type": "custom-source",
+      "settings": {
+        "supportsAnime": true,
+        "supportsManga": false
+      }
+    },
+    "Tokyo-Toshokan-Provider": {
+      "ok": true,
+      "ms": 332,
+      "version": "1.0.1",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution"
+        ],
+        "supportsAdult": true,
+        "type": "main"
+      }
+    },
+    "Tokyo-Toshokan-Raws-Provider": {
+      "ok": true,
+      "ms": 331,
+      "version": "1.0.0",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": false,
+        "smartSearchFilters": [],
+        "supportsAdult": true,
+        "type": "main"
+      }
+    },
+    "tomato": {
+      "ok": true,
+      "ms": 354,
+      "version": "1.0.0",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Tomato"
+        ],
+        "supportsDub": true
+      }
+    },
+    "toongod": {
+      "ok": true,
+      "ms": 386,
+      "version": "1.0.5",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "topanimes": {
+      "ok": true,
+      "ms": 408,
+      "version": "1.0.6",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "TopAnimes"
+        ],
+        "supportsDub": true
+      }
+    },
+    "torrentclaw": {
+      "ok": true,
+      "ms": 399,
+      "version": "1.0.5",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "resolution",
+          "query",
+          "bestReleases"
+        ],
+        "supportsAdult": false,
+        "type": "main"
+      }
+    },
+    "torrentio": {
+      "ok": true,
+      "ms": 384,
+      "version": "0.1.2",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "type": "special",
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution"
+        ],
+        "supportsAdult": false
+      }
+    },
+    "torrentiov2": {
+      "ok": true,
+      "ms": 394,
+      "version": "2.3.2",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "type": "special",
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution"
+        ],
+        "supportsAdult": false
+      }
+    },
+    "tsukihime": {
+      "ok": true,
+      "ms": 399,
+      "version": "0.1.2",
+      "type": "anime-torrent-provider",
+      "settings": {
+        "type": "main",
+        "canSmartSearch": true,
+        "smartSearchFilters": [
+          "batch",
+          "episodeNumber",
+          "resolution",
+          "query"
+        ],
+        "supportsAdult": true
+      }
+    },
+    "tvmaze-cs": {
+      "ok": true,
+      "ms": 394,
+      "version": "1.0.2",
+      "type": "custom-source",
+      "settings": {
+        "supportsAnime": true,
+        "supportsManga": false
+      }
+    },
+    "uchuujin-projects": {
+      "ok": true,
+      "ms": 393,
+      "version": "1.0.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "uniquestream": {
+      "ok": true,
+      "ms": 360,
+      "version": "1.1.1",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Auto",
+          "Japanese",
+          "English",
+          "Spanish (Latin America)",
+          "Spanish",
+          "Portuguese (Brazil)",
+          "French",
+          "German",
+          "Italian",
+          "Korean",
+          "Hindi",
+          "Tamil",
+          "Telugu"
+        ],
+        "supportsDub": true
+      }
+    },
+    "vidsrc": {
+      "ok": true,
+      "ms": 369,
+      "version": "1.0.6",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "vidsrc"
+        ],
+        "supportsDub": false
+      }
+    },
+    "webtoons": {
+      "ok": true,
+      "ms": 388,
+      "version": "1.0.0",
+      "type": "custom-source",
+      "settings": {
+        "supportsAnime": false,
+        "supportsManga": true
+      }
+    },
+    "webtoons-manhua": {
+      "ok": true,
+      "ms": 366,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "weebcentral": {
+      "ok": true,
+      "ms": 335,
+      "version": "1.0.1",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "westmanga": {
+      "ok": true,
+      "ms": 292,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {}
+    },
+    "xcomic": {
+      "ok": true,
+      "ms": 267,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "zazaza": {
+      "ok": true,
+      "ms": 254,
+      "version": "1.0.5",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiScanlator": true
+      }
+    },
+    "zinmanga": {
+      "ok": true,
+      "ms": 262,
+      "version": "1.0.0",
+      "type": "manga-provider",
+      "settings": {
+        "supportsMultiLanguage": false,
+        "supportsMultiScanlator": false
+      }
+    },
+    "zokoanime": {
+      "ok": true,
+      "ms": 212,
+      "version": "1.0.0",
+      "type": "onlinestream-provider",
+      "settings": {
+        "episodeServers": [
+          "Sub",
+          "Dub"
+        ],
+        "supportsDub": true
+      }
+    }
+  }
+}

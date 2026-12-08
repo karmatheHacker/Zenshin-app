@@ -1,0 +1,1897 @@
+import { GlassFill, useGlass } from "@/components/ui/glass/glass-surface"
+import type { NativePlayer_PlaybackInfo } from "@/api/generated/types"
+import { streamFileAddress } from "@/lib/server/without-server"
+import { Text } from "@/components/ui/text/text"
+import { toast } from "@/components/ui/toast/toast-store"
+import { useTr } from "@/lib/app-language"
+import { setAppLockPictureInPicture } from "@/lib/app-lock/app-lock"
+import { openInPlayerApp } from "@/lib/external-player-link/open-external-player"
+import { openWithWatchedAsk } from "@/lib/external-player-link/watched-after-player"
+import { colors } from "@/lib/theme/tokens"
+import { useThemeColors } from "@/lib/theme/appearance"
+import { showsRail } from "@/lib/tablet-ui"
+import { barButtonHitSlop, barsSubtitleMarginY, BOX_BAR_FADE, boxBarsSubtitleMarginY, bottomPad, boxControlSizes, boxSubtitleMarginY, controlSizes, fitBarButton, SUB_MARGIN_Y, topPad } from "./control-sizes"
+import { useIsTabletScreen } from "@/lib/use-tablet-ui"
+import { getSkipChapters } from "@/main/_features/media-core/media-core-chapters"
+import { mediaCorePreferencesAtom } from "@/main/_features/media-core/media-core-preferences"
+import { useSkipData } from "@/main/_features/video-core/_lib/aniskip"
+import { useIntroDbSkip, vc_introDbSkipAtom } from "@/main/_features/video-core/_lib/introdb"
+import {
+    vc_autoNextAtom,
+    vc_autoPlayVideoAtom,
+    vc_autoSkipOPEDAtom,
+    vc_beautifyImageAtom,
+    vc_highlightOPEDChaptersAtom,
+    vc_settings,
+    vc_sleepTimerAtom,
+    vc_storedMutedAtom,
+    vc_storedPlaybackRateAtom,
+    vc_storedVolumeAtom,
+    vc_storedVolumeBoostAtom,
+    vc_videoFitAtom,
+} from "@/main/_features/video-core/video-core.atoms"
+import { ExpoMpvView, type ExpoMpvViewProps, type ExpoMpvViewRef } from "expo-mpv"
+import { GestureDetector, usePanGesture } from "react-native-gesture-handler"
+import { scheduleOnRN } from "react-native-worklets"
+import { useKeepAwake } from "expo-keep-awake"
+import { useGlobalSearchParams, usePathname, useRouter } from "expo-router"
+import { useAtom, useAtomValue, useSetAtom } from "jotai"
+import Captions from "lucide-react-native/icons/captions"
+import Cast from "lucide-react-native/icons/cast"
+import Film from "lucide-react-native/icons/film"
+import Headphones from "lucide-react-native/icons/headphones"
+import Maximize from "lucide-react-native/icons/maximize"
+import Minimize from "lucide-react-native/icons/minimize"
+import PictureInPicture2 from "lucide-react-native/icons/picture-in-picture-2"
+import Settings from "lucide-react-native/icons/settings"
+import SkipBack from "lucide-react-native/icons/skip-back"
+import SkipForward from "lucide-react-native/icons/skip-forward"
+import ChevronDown from "lucide-react-native/icons/chevron-down"
+import X from "lucide-react-native/icons/x"
+import React from "react"
+import { createPlayerTimeStore, type PlayerTimeStore, usePlayerTime } from "./player-time"
+import { beginTrackLoad, createTrackLoadGuard, trackEpisodeKey, trackLoadCurrent } from "./track-load"
+import { AccessibilityInfo, ActivityIndicator, BackHandler, type GestureResponderEvent, Pressable, StyleSheet, useWindowDimensions, View } from "react-native"
+import Animated, { Easing, FadeIn, FadeOut, type SharedValue, useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated"
+import { useSafeAreaInsets } from "react-native-safe-area-context"
+import Svg, { Path, Text as SvgText } from "react-native-svg"
+import { type MenuAnchor, PlayerMenu, type PlayerMenuPage } from "./player-menu"
+import { assStyleCount, colourProperties, landscapeMenuPlacement, subtitleKind, subtitleLookProperties, timeBarPieces, type TimeBarPiece } from "./player-menu-logic"
+import { mpvVolume, VolumeButton, VolumePanel } from "./player-volume"
+import { PICTURE_TEXT_SHADOW, PlayerLoading, usePickAnotherTorrent } from "./torrent-stream-overlay"
+import { miniPlayerTitle, offersOtherTorrent } from "./torrent-stream-state"
+import {
+    activeSkipSegment,
+    aniSkipSegments,
+    introDbSegmentsOf,
+    mergeSkipSegments,
+    AUTO_NEXT_SECONDS,
+    BOOST_RATE,
+    canEnterPip,
+    canHold,
+    classifyTap,
+    clampTime,
+    countdownTick,
+    DOUBLE_TAP_MS,
+    doubleTapSeekSeconds,
+    heldRate,
+    seekBase,
+    seekStep,
+    endAction,
+    endedEarly,
+    playedPosition,
+    readTrackList,
+    stillEnded,
+    type PendingSeek,
+    formatTime,
+    HIDE_DELAY_MS,
+    isPlayingState,
+    languageList,
+    LONG_PRESS_MS,
+    mkvNumberToMpvId,
+    MPV_OPEN_OPTIONS,
+    mpvHeaderOptions, streamHeadersOf,
+    mpvTrackValue,
+    mpvIdToMkvNumber,
+    pickTrack,
+    type PlayerTrack,
+    rememberTrack,
+    SCRUB_IDLE,
+    type ScrubState,
+    scrubDown,
+    scrubMove,
+    scrubUp,
+    playAfterBarSeek,
+    SEEK_BACK_SECONDS,
+    SEEK_FORWARD_SECONDS,
+    remoteEpisode,
+    sessionQueue,
+    shouldSendCompleted,
+    sideOf,
+    type Side,
+    type SkipSegment,
+    pictureFitProperties,
+    playerEpisodeTitle,
+    playsFromStart,
+    type TapMemory,
+    toPlayerTrack,
+    holdHostWhilePlaying,
+    holdsHostNow,
+    sourceAudioFiles,
+    sourceMpvOptions,
+    sourceMpvOptionValues,
+} from "./player-logic"
+import { useSubtitleTranslation } from "./use-subtitle-translation"
+import { player_anime4kAtom, player_castingAtom, player_decodingAtom, player_fullscreenAtom, player_miniAtom, player_seekBackAtom, player_seekForwardAtom, player_trackMemoryAtom } from "./player.atoms"
+import { anime4kModeOf } from "./player-anime4k"
+import { mpvHwdec, videoDecodingOf } from "./player-decoding"
+import { anime4kOpenOptions } from "./player-anime4k-files"
+import { subtitleFontOpenOptions } from "./player-subtitle-font-files"
+import { boxScroll, player_boxSlotAtom, player_nowAtom } from "./player-box"
+import { castTitle, playerCastUrl } from "./player-cast"
+import { CastPill, CastSheet, usePlayerCast } from "./player-cast-panel"
+import { endPlayerOrientation, setVideoFullscreenOrientation, turnForView } from "./player-system"
+import {
+    boxFrame, boxOwner, isScrollDrag, askPlayOnLoad, loadStart, MINI_BAR, MINI_CARD, type MiniFrame, miniFrame, type MiniOrigin, miniOriginAfter, miniPlayCommand, takePlayOnLoad, type PlaceEvent, placeStep, rotationStep,
+    HUD_PLACE, playerView, progressFraction,
+} from "./player-chrome"
+import { streamStartError } from "@/main/_features/native-player/stream-start-error"
+import { isMediaServerEpisode, mediaServerStreamError } from "@/main/entry/_lib/media-server-play"
+import { useNavBarHeight } from "@/components/navigation/app-navigation"
+import { usePlayerPlaylist } from "./use-player-playlist"
+import { type OfflinePlayback, offlinePositionToSave, offlineWatched } from "@/main/android-downloads/_lib/offline-playback"
+import { askForDownloadNotices } from "@/main/android-downloads/_lib/download-notifications"
+import { useMobileOfflineDownload } from "@/api/hooks/mobile_offline.hooks"
+import { successFeedback } from "@/lib/feedback"
+import type { OnlinePlayback } from "@/main/onlinestream/_lib/onlinestream-player.atoms"
+import { holdHost, isHostProvider, releaseHost } from "@/aniyomi"
+import { preferredOnlineSubtitle } from "@/main/onlinestream/_lib/onlinestream-source"
+import { usePlayerLoadEvents } from "./player-load-events"
+import { useKeepStream } from "./use-keep-stream"
+import { usePlayerContinuity } from "./player-continuity"
+import { type PlayerCommands, usePlayerServer } from "./use-player-server"
+import { usePlaylistManager } from "@/main/_features/playlists/_containers/global-playlist-manager"
+import { playlistNavigation } from "@/main/_features/playlists/lib/mobile-playlist-state"
+
+/*
+ * The app's player (E3): mpv (expo-mpv) with the old app's controls rebuilt (media-core-control-bar, VideoControlInjector.kt):
+ * centre buttons −5 / play / +10, bars that hide after 5 s while playing, a time bar that scrubs only after 10 px
+ * sideways, double tap −5/+10 on either half, long press = 2x. Swipes do nothing: no swipe-to-seek, and no brightness or
+ * volume swipes either (Nick 24.11.); a swipe or long press never toggles the controls.
+ * r22 (Nick 11.11.): one player, three places (player-chrome playerView): fullscreen over everything, the box on its anime
+ * page (2.0.x inline player), the mini player anywhere else. The bottom-right button switches fullscreen ↔ small (box or
+ * mini), during loading too; Back in fullscreen makes it small; it always plays on (the mpv view is never remounted,
+ * only its frame moves). The mini player's × closes it.
+ */
+
+type ViewRef = React.ComponentRef<typeof View>
+
+// Bars: in 180 ms, out faster (140 ms), strong ease-out (lib/motion MOTION_EASE_OUT); pills and HUDs fade 150/120 ms
+const BAR_IN_MS = 180
+const BAR_OUT_MS = 140
+const BAR_EASE = Easing.bezier(0.23, 1, 0.32, 1)
+const POP_IN = FadeIn.duration(150).easing(BAR_EASE)
+const POP_OUT = FadeOut.duration(120)
+// the time over the picture: a soft dark shadow under the white digits
+const TIME_SHADOW = PICTURE_TEXT_SHADOW
+
+type SurfaceGesture = {
+    x: number, y: number, side: Side, kind: "boost" | "scroll" | null, moved: boolean,
+    /** window position at the start and the last two moves (the box scrolls the page by them, r22) */
+    pageX: number, pageY: number, last: { y: number, t: number }, previous: { y: number, t: number }
+}
+
+/** the 2x text while a long press speeds the video up */
+type Hud = { text: string }
+
+/**
+ * The mpv view whose speed the UI thread sets (useAnimatedProps), so a held finger gets 2x on time even while JS is busy.
+ * A class: Reanimated finds the native view through it (ExpoMpvView's own ref is only its command object).
+ */
+class MpvHost extends React.Component<ExpoMpvViewProps & { player: React.Ref<ExpoMpvViewRef> }> {
+    render() {
+        const { player, ...props } = this.props
+        return <ExpoMpvView ref={player} {...props} />
+    }
+}
+const AnimatedMpvView = Animated.createAnimatedComponent(MpvHost)
+
+/** An episode of the offline library (android-downloads/_lib/offline-playback.ts): own position, no server channel. */
+export type PlayerOffline = {
+    playback: OfflinePlayback
+    hasNext: boolean
+    playNext: () => void
+    /** stores where the player stopped, in ms (0 after the end) */
+    /** watched: it counts as watched now (end or 80 % when closed) */
+    savePosition: (positionMs: number, watched?: boolean) => void
+}
+
+// The offline position is stored this often while playing, and on pause, close and end (OfflineActivity.kt savePosition)
+const OFFLINE_SAVE_EVERY_S = 15
+
+export function PlayerScreen({ info, loadingState, playbackError, onClose, offline, online }: {
+    info: NativePlayer_PlaybackInfo | null
+    loadingState: string | null
+    playbackError: string | null
+    onClose: () => void
+    offline?: PlayerOffline
+    /** an online stream (onlinestream page): its episode list, quality, subtitle preference and "Save this episode" */
+    online?: OnlinePlayback
+}) {
+    const colors = useThemeColors()
+    const t = useTr()
+    const insets = useSafeAreaInsets()
+    const window = useWindowDimensions()
+    const isTablet = useIsTabletScreen()
+    const reduceMotion = useReducedMotion()
+    const mpv = React.useRef<ExpoMpvViewRef>(null)
+
+    const [small, setSmall] = useAtom(player_miniAtom)
+    const setFullscreen = useSetAtom(player_fullscreenAtom)
+    React.useEffect(() => {
+        setFullscreen(!small)
+        return () => setFullscreen(false)
+    }, [small, setFullscreen])
+    const casting = useAtomValue(player_castingAtom)
+    const [trackMemory, setTrackMemory] = useAtom(player_trackMemoryAtom)
+    const seekBack = useAtomValue(player_seekBackAtom)
+    const seekForward = useAtomValue(player_seekForwardAtom)
+    const settings = useAtomValue(vc_settings)
+    const preferences = useAtomValue(mediaCorePreferencesAtom)
+    const autoNext = useAtomValue(vc_autoNextAtom)
+    const autoSkip = useAtomValue(vc_autoSkipOPEDAtom)
+    const [sleepTimer, setSleepTimer] = useAtom(vc_sleepTimerAtom)
+    const [speed, setSpeed] = useAtom(vc_storedPlaybackRateAtom)
+
+    const mediaId = info?.media?.id
+    const progressNumber = info?.episode?.progressNumber
+    const { data: skipData } = useSkipData(info?.media?.idMal, progressNumber ?? -1)
+    // IntroDB adds to AniSkip (recaps, gaps, TVmaze titles); not asked when the file has chapters or the switch is off
+    const introDbOn = useAtomValue(vc_introDbSkipAtom)
+    const { data: introDbData } = useIntroDbSkip(mediaId, progressNumber, introDbOn && !(info?.mkvMetadata?.chapters?.length))
+    const continuity = usePlayerContinuity(info?.id, offline ? undefined : mediaId)
+    const serverPlaylist = usePlayerPlaylist(offline || online ? null : info)
+    const playlistManager = usePlaylistManager()
+    // offline: the next saved episode of the anime, no previous (OfflinePlayerView.kt auto next)
+    // a running playlist: its previous/next episode, whatever plays (web video-core-playlist.tsx)
+    // online: the provider's episode list of the online stream page
+    const playlist: Pick<typeof serverPlaylist, "hasNextEpisode" | "hasPreviousEpisode" | "playEpisode"> = offline
+        ? { hasNextEpisode: offline.hasNext, hasPreviousEpisode: false, playEpisode: which => { if (which === "next") offline.playNext() } }
+        : playlistManager.currentPlaylist
+            ? playlistNavigation(playlistManager.nextPlaylistEpisode, playlistManager.prevPlaylistEpisode, playlistManager.playEpisode)
+            : online
+                ? { hasNextEpisode: online.hasNext, hasPreviousEpisode: online.hasPrevious, playEpisode: which => online.events.current?.playEpisode(which) }
+                : serverPlaylist
+
+    // ── Per-episode state; a new playback id starts fresh ──
+    const [playbackId, setPlaybackId] = React.useState(info?.id)
+    const [loaded, setLoaded] = React.useState(false)
+    const [playing, setPlaying] = React.useState(false)
+    const [buffering, setBuffering] = React.useState(true)
+    // position and buffer live outside React state: the 500 ms ticks redraw the time, the bar and the mini bar only
+    const [timeStore] = React.useState(createPlayerTimeStore)
+    const setPosition = React.useCallback((value: number) => timeStore.set({ position: value }), [timeStore])
+    const [duration, setDuration] = React.useState(0)
+    const [tracks, setTracks] = React.useState<PlayerTrack[]>([])
+    const [audioId, setAudioId] = React.useState(0)
+    const [subId, setSubId] = React.useState(0)
+    // the tracks of this episode are picked (they go into the cast stream)
+    const [tracksReady, setTracksReady] = React.useState(false)
+    const [countdown, setCountdown] = React.useState<number | null>(null)
+    const [videoError, setVideoError] = React.useState<string | null>(null)
+    if (playbackId !== info?.id) {
+        setPlaybackId(info?.id)
+        setLoaded(false)
+        setPlaying(false)
+        setBuffering(true)
+        timeStore.set({ position: 0, buffered: 0 }, true)
+        setDuration(0)
+        setTracks([])
+        setAudioId(0)
+        setSubId(0)
+        setTracksReady(false)
+        setCountdown(null)
+        setVideoError(null)
+    }
+    // the tracks belong to one episode: the next one can keep the playback id ("file") and only change the address
+    const episodeKey = trackEpisodeKey(info?.id, info?.streamUrl)
+    const [trackEpisode, setTrackEpisode] = React.useState(episodeKey)
+    if (trackEpisode !== episodeKey) {
+        setTrackEpisode(episodeKey)
+        setTracks([])
+        setAudioId(0)
+        setSubId(0)
+        setTracksReady(false)
+    }
+    const episodeKeyRef = React.useRef(episodeKey)
+    React.useLayoutEffect(() => { episodeKeyRef.current = episodeKey }, [episodeKey])
+    // loads of an earlier episode (or an earlier load of this one) leave the tracks alone
+    const [trackLoad] = React.useState(createTrackLoadGuard)
+
+    const [visible, setVisible] = React.useState(true)
+    // PL2: the bars' fade reads this on the UI thread; it changes with the touch, before React draws the new state
+    const barsOn = useSharedValue(1)
+    // PL2 A6: with TalkBack on the bars never hide by themselves (hidden, their buttons are out of its reach)
+    const screenReader = useScreenReader()
+    const screenReaderRef = React.useRef(screenReader)
+    screenReaderRef.current = screenReader
+    const setBars = React.useCallback((on: boolean) => {
+        barsOn.set(on ? 1 : 0)
+        setVisible(on)
+    }, [barsOn])
+    const [pip, setPip] = React.useState(false)
+    const pipRef = React.useRef(false)
+    // the app lock does not count picture in picture as away; a player that goes while in it leaves no picture behind
+    React.useEffect(() => () => setAppLockPictureInPicture(false), [])
+    // ── Where the player is (r22): full, the box on its anime page, or the mini player ──
+    const owner = boxOwner(!!online, mediaId)
+    const setNow = useSetAtom(player_nowAtom)
+    React.useEffect(() => {
+        setNow({ owner })
+    }, [owner, setNow])
+    React.useEffect(() => () => setNow(null), [setNow])
+    const slot = useAtomValue(player_boxSlotAtom)
+    const boxSlot = slot && owner && slot.owner === owner ? slot : null
+    const view = playerView(small, !!boxSlot)
+    // picture in picture shows the whole window: the player fills it, whatever its place in the app
+    const layoutView = pip ? "full" : view
+    const mini = layoutView === "mini"
+    const box = layoutView === "box" ? boxSlot : null
+    const fullscreen = view === "full"
+    // where the mini player came from: a tap on it goes back there (player-chrome placeStep)
+    const [place, setPlace] = React.useState<{ view: typeof view, origin: MiniOrigin }>({ view, origin: "full" })
+    if (place.view !== view) setPlace({ view, origin: miniOriginAfter(place.view, view, place.origin) })
+    const router = useRouter()
+    // the page on screen, read only by the mini player's tap: kept in a ref by RouteProbe, so a navigation does not
+    // re-render the whole player
+    const routeRef = React.useRef<RouteSnapshot>({ pathname: "", id: undefined })
+    const landscape = window.width > window.height
+    // the fullscreen came from turning the phone with the box shown (player-chrome rotationStep)
+    const rotatedRef = React.useRef(false)
+    const [menuOpen, setMenuOpen] = React.useState(false)
+    const [menuPage, setMenuPage] = React.useState<PlayerMenuPage>("main")
+    // the bar button the menu hangs from in landscape (2.0.32: each menu is a popover out of its own button)
+    const [menuAnchor, setMenuAnchor] = React.useState<MenuAnchor | null>(null)
+    const rootRef = React.useRef<ViewRef>(null)
+    // the player's own volume (top bar speaker, 2.0.32 MediaCoreVolumeButton)
+    const [volume, setVolume] = useAtom(vc_storedVolumeAtom)
+    const [muted, setMuted] = useAtom(vc_storedMutedAtom)
+    const volumeBoost = useAtomValue(vc_storedVolumeBoostAtom)
+    // "Auto play" off: a loaded episode waits paused (mpv always starts on load)
+    const autoPlay = useAtomValue(vc_autoPlayVideoAtom)
+    const [volumeOpen, setVolumeOpen] = React.useState(false)
+    const openMenu = (page: PlayerMenuPage, button: ViewRef | null) => {
+        setVolumeOpen(false)
+        setMenuPage(page)
+        // mpv had no track list within loadTracks' reads (readTrackList gives up): read it again, so the menu offers the
+        // tracks and a chosen subtitle can still be selected
+        if (tracksReady && tracks.length === 0) void refreshTracks()
+        const root = rootRef.current
+        if (!button || !root) {
+            setMenuAnchor(null)
+            setMenuOpen(true)
+            return
+        }
+        root.measureInWindow((rootX, rootY) => button.measureInWindow((x, y, width, height) => {
+            setMenuAnchor({ x: x - rootX, y: y - rootY, width, height })
+            setMenuOpen(true)
+        }))
+    }
+    // long press = 2x on the UI thread: the held flag, the chosen rate and the pause flag the gesture reads there
+    const holding = useSharedValue(false)
+    const chosenRate = useSharedValue(speed)
+    const pausedOnUi = useSharedValue(true)
+    React.useEffect(() => {
+        chosenRate.set(speed)
+    }, [speed, chosenRate])
+    const mpvRate = useAnimatedProps(() => ({ speed: heldRate(holding.get(), chosenRate.get()) }))
+    const [hud, setHud] = React.useState<Hud | null>(null)
+    const [ripple, setRipple] = React.useState<{ side: Side, text: string, key: number } | null>(null)
+    const [message, setMessage] = React.useState<string | null>(null)
+    // the time's tap flips it; a change of the setting ("Timestamp") counts again
+    const remainingSetting = preferences.timestampMode === "remaining"
+    const [remainingFlip, setRemainingFlip] = React.useState<{ setting: boolean, remaining: boolean } | null>(null)
+    const remainingMode = remainingFlip && remainingFlip.setting === remainingSetting ? remainingFlip.remaining : remainingSetting
+    const flipRemaining = () => setRemainingFlip({ setting: remainingSetting, remaining: !remainingMode })
+
+    const timeRef = React.useRef({ currentTime: 0, duration: 0, paused: true })
+    // how far playback really got (player-logic playedPosition): a broken stream's jump to its end is not counted
+    const playedRef = React.useRef({ played: 0, previous: 0, seeking: false })
+    const completedRef = React.useRef(false)
+    const endedRef = React.useRef(false)
+    // set the moment close() starts: mpv may still report the end (or a countdown tick lands) while it lets go of its
+    // surface, and nothing may start after X
+    const closingRef = React.useRef(false)
+    const playingRef = React.useRef(false)
+    // mpv keeps its pause flag across files, so an episode picked while the last one was paused would load paused: with
+    // "Auto play" it starts on load instead (old <video autoplay>), unless a pause came in while it loaded (r21)
+    const playOnLoad = React.useRef(false)
+    const skippedRef = React.useRef<number | null>(null)
+    const hideTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null)
+    React.useEffect(() => {
+        playedRef.current = { played: 0, previous: 0, seeking: false }
+        completedRef.current = false
+        playOnLoad.current = true
+        playingRef.current = false
+        endedRef.current = false
+        skippedRef.current = null
+        closingRef.current = false
+    }, [info?.id])
+
+    // ── Source: wait for the watch history so continuity can start at the last position (web handleCanPlay) ──
+    const waiting = !!continuity.waitForWatchHistory
+    const historyItem = continuity.watchHistory?.item
+    // an online stream that changed quality/server/provider carries on where it was (web previousState → initialState)
+    const offlineStart = offline?.playback.startSeconds ?? online?.startSeconds
+    const startPosition = React.useMemo(() => {
+        if (offlineStart !== undefined) return offlineStart
+        if (!info || !progressNumber || !historyItem?.duration) return 0
+        return continuity.getEpisodeContinuitySeekTo(progressNumber, 0, historyItem.duration)
+    }, [offlineStart, info, progressNumber, historyItem, continuity])
+    // mpv options that only apply when a file opens go in first, into every mpv view: a refreshed online stream gets a
+    // new view (its key below), which starts without them and without the subtitle look
+    const viewKey = online ? `online-${online.reload}` : "file"
+    // a stream played without the server's proxy brings the provider's headers; they are open options too. Through the
+    // proxy (always, unless the core area "streams" is on) there are none and the key is the view's key as before
+    // a file of a Nakama host brings its token as a header (phase 7e); any other file clears the fields of the one before,
+    // so a host's token never goes to another address
+    const fileHeaders = online ? undefined : streamHeadersOf(info)
+    const headerOptions = React.useMemo(() => mpvHeaderOptions(online ? online.headers : fileHeaders), [online, fileHeaders])
+    // the source's own mpv options (only those of player-logic's fixed list); kept by their text so a new info object
+    // with the same options does not set them again. A source without them leaves the key as before
+    const sourceOptionsKey = JSON.stringify(sourceMpvOptions(info))
+    const sourceOptions = React.useMemo(() => JSON.parse(sourceOptionsKey) as [string, string][], [sourceOptionsKey])
+    // every option of the list is set, the ones the source leaves out to their defaults: a quality/server change in the
+    // same view never keeps the options of the source before
+    const sourceOptionValues = React.useMemo(() => sourceMpvOptionValues(sourceOptions), [sourceOptions])
+    const optionsKey = (headerOptions.length ? `${viewKey}|${headerOptions[0][1]}` : viewKey) + (sourceOptions.length ? `|${sourceOptionsKey}` : "")
+    const [optionsView, setOptionsView] = React.useState<string | null>(null)
+    const mpvOptionsSet = optionsView === optionsKey
+    // Anime4K shaders (settings → Playback) go in with the open options; a shader file that cannot be provided gives an
+    // empty list and the episode plays without them (player-anime4k-files.ts)
+    const anime4k = anime4kModeOf(useAtomValue(player_anime4kAtom))
+    const hwdec = mpvHwdec(videoDecodingOf(useAtomValue(player_decodingAtom)))
+    React.useEffect(() => {
+        const view = mpv.current
+        if (!view) return
+        let alive = true
+        // the bundled subtitle font goes in with them, before any subtitle track loads (player-subtitle-font.ts)
+        void Promise.all([anime4kOpenOptions(anime4k), subtitleFontOpenOptions()])
+            .then(([shaderOptions, fontOptions]) => Promise.all([...MPV_OPEN_OPTIONS, ...headerOptions, ...sourceOptionValues, ...shaderOptions, ...fontOptions]
+                .map(([name, value]) => view.setPropertyString(name, value).catch(() => {}))))
+            .then(() => alive && setOptionsView(optionsKey))
+        return () => {
+            alive = false
+        }
+    }, [optionsKey, headerOptions, sourceOptionValues, anime4k])
+    // a stream of one of the extension host's sources may come from the host's own server: the host stays bound while
+    // it plays (full or mini player) or stays open in full. A paused mini player or a closed player holds nothing, so
+    // the host's idle unbind counts (its image server still answers busy while it serves). Any other stream holds nothing
+    const holdsHost = holdsHostNow(!!online && isHostProvider(online.params.provider), playing, mini)
+    React.useEffect(() => holdHostWhilePlaying(holdsHost, holdHost, releaseHost), [holdsHost])
+    // offline episodes do not wait for the watch history; every mode waits for the open options (preroll, E3 device fix)
+    const source = info?.streamUrl && (offline || !waiting) && mpvOptionsSet ? info.streamUrl : undefined
+
+    // ── Server channel (not for offline episodes) ──
+    const commands = React.useRef<PlayerCommands>(null)
+    const origin = React.useMemo(() => online ? { playbackType: "onlinestream" as const, onlinestreamParams: online.params } : undefined, [online])
+    // an online stream tells the server about itself once it has its URL (not while the page is still getting the source)
+    const events = usePlayerServer(info, commands, !offline && (!online || !!info?.streamUrl), origin)
+    const onlineEvents = online?.events
+    // video-loaded with the source, video-loaded-metadata + video-can-play once mpv opened the file (web order)
+    const loadEvents = usePlayerLoadEvents(info?.id, !!source, { loaded: events.loaded, metadata: events.loadedMetadata, canPlay: events.canPlay })
+
+    // ── Offline position ──
+    const savedAtRef = React.useRef(0)
+    const saveOffline = React.useCallback((seconds: number, ended: boolean, watched = false) => {
+        if (!offline) return
+        savedAtRef.current = seconds
+        offline.savePosition(offlinePositionToSave(seconds, ended), watched)
+    }, [offline])
+
+    // ── "Save this episode" (online streams): the Go server downloads from the provider URL (no app token in it) ──
+    const { mutate: download, isPending: saving } = useMobileOfflineDownload()
+    const saveEpisode = () => {
+        const request = online?.download
+        if (!request || saving) return
+        download(request, {
+            onSuccess: () => {
+                successFeedback()
+                toast.success(t("Download started. See Downloads for progress.", "Download gestartet. Fortschritt unter Downloads."))
+                void askForDownloadNotices().catch(() => undefined)
+            },
+        })
+    }
+
+    // ── "Keep in library" (torrent streams, 4.2.0): the stream's torrent into the torrent client ──
+    const keepStream = useKeepStream(info, !!offline, !!online)
+
+    // ── Helpers ──
+    // an open menu, sheet, cast panel or volume pill keeps the bars (set below, read by the timer)
+    const overlayOpenRef = React.useRef(false)
+    // the bars go 5 s after the last touch, playing or paused (P12, 4.6.0: paused they stayed for good)
+    const scheduleHide = React.useCallback(() => {
+        if (hideTimer.current) clearTimeout(hideTimer.current)
+        hideTimer.current = setTimeout(() => {
+            // PL1 B2/B3: paused, the bars stay (a tap on a button after a few seconds went to the picture)
+            if (!overlayOpenRef.current && playingRef.current && !screenReaderRef.current) setBars(false)
+        }, HIDE_DELAY_MS)
+    }, [setBars])
+    const showBars = React.useCallback(() => {
+        setBars(true)
+        scheduleHide()
+    }, [scheduleHide, setBars])
+    const hideBars = React.useCallback(() => {
+        if (hideTimer.current) clearTimeout(hideTimer.current)
+        setBars(false)
+    }, [setBars])
+    React.useEffect(() => {
+        if (screenReader) showBars()
+    }, [screenReader, showBars])
+    React.useEffect(() => () => {
+        if (hideTimer.current) clearTimeout(hideTimer.current)
+    }, [])
+
+    // a seek's target until mpv reports it: a 2nd double tap right after the 1st starts there, not at the old time
+    const pendingSeek = React.useRef<PendingSeek>(null)
+    // whether the video played when a finger went down on the time bar
+    const playingAtBarTouch = React.useRef(false)
+    const seekTo = React.useCallback((time: number) => {
+        const target = clampTime(time, timeRef.current.duration)
+        playedRef.current = { played: target, previous: target, seeking: false }
+        timeRef.current = { ...timeRef.current, currentTime: target }
+        pendingSeek.current = { time: target, at: Date.now() }
+        setPosition(target)
+        mpv.current?.seekTo(target).catch(() => {})
+    }, [setPosition])
+    const seekBy = React.useCallback((seconds: number) => {
+        seekTo(seekBase(timeRef.current.currentTime, pendingSeek.current, Date.now()) + seconds)
+    }, [seekTo])
+    const togglePlay = React.useCallback(() => {
+        const { paused, currentTime, duration } = timeRef.current
+        if (playsFromStart(paused, currentTime, duration)) {
+            seekTo(0)
+            mpv.current?.play().catch(() => {})
+            return
+        }
+        mpv.current?.togglePlay().catch(() => {})
+    }, [seekTo])
+
+    const flash = React.useCallback((text: string, ms: number) => {
+        setMessage(text)
+        setTimeout(() => setMessage(current => current === text ? null : current), ms)
+    }, [])
+
+    // ── Tracks ──
+    const mkvAudio = info?.mkvMetadata?.audioTracks
+    const mkvSubs = info?.mkvMetadata?.subtitleTracks
+
+    const selectAudio = React.useCallback((track: PlayerTrack, remember = true) => {
+        setAudioId(track.id)
+        mpv.current?.setAudioTrack(track.id).catch(() => {})
+        if (remember && mediaId) setTrackMemory(memory => rememberTrack(memory, mediaId, "audio", track))
+    }, [mediaId, setTrackMemory])
+
+    const selectSubtitle = React.useCallback((track: PlayerTrack | null, remember = true) => {
+        setSubId(track?.id ?? 0)
+        // "no", not setSubtitleTrack(-1): -1 is mpv's "auto" and shows the default subtitle again (player-logic mpvTrackValue)
+        mpv.current?.setPropertyString("sid", mpvTrackValue(track?.id ?? 0)).catch(() => {})
+        if (remember && mediaId) setTrackMemory(memory => rememberTrack(memory, mediaId, "sub", track))
+    }, [mediaId, setTrackMemory])
+
+    const offlineFiles = offline?.playback
+    // an online stream's separate audio (a source with video and sound apart): the first file is its sound
+    const audioFilesKey = JSON.stringify(sourceAudioFiles(info))
+    const audioFiles = React.useMemo(() => JSON.parse(audioFilesKey) as { url: string; language: string }[], [audioFilesKey])
+    const loadTracks = React.useCallback(async () => {
+        const view = mpv.current
+        if (!view) return
+        const run = beginTrackLoad(trackLoad, episodeKeyRef.current)
+        const stillCurrent = () => mpv.current === view && trackLoadCurrent(trackLoad, run, episodeKeyRef.current)
+        // A saved episode's own files: its separate audio track (HLS downloads) is the episode's sound, the subtitles
+        // are offered like embedded ones
+        if (offlineFiles?.audioUrl) await view.addAudio(offlineFiles.audioUrl, "select").catch(() => {})
+        for (const [index, track] of audioFiles.entries()) {
+            await view.addAudio(track.url, index === 0 ? "select" : "auto", track.language || undefined, track.language || undefined).catch(() => {})
+        }
+        for (const sub of offlineFiles?.subtitles ?? []) {
+            await view.addSubtitle(sub.url, sub.default ? "select" : "auto", sub.label, sub.language).catch(() => {})
+        }
+        // Subtitle files the server found next to the stream (torrents, Nakama), added without selecting; an online
+        // stream's default subtitle is shown unless a preference below says otherwise (web isDefaultSubtitleTrack)
+        for (const sub of info?.subtitleTracks ?? []) {
+            if (!sub.src) continue
+            // only whole addresses (http, file://); a path on a server the app no longer has is left out
+            const src = streamFileAddress(sub.src)
+            if (!src) continue
+            await view.addSubtitle(src, online && sub.default ? "select" : "auto", sub.label, sub.language).catch(() => {})
+        }
+        if (!stillCurrent()) return
+        const list = (await readTrackList(() => view.getTrackList(), stillCurrent))
+            .map(toPlayerTrack)
+        if (!stillCurrent()) return
+        setTracks(list)
+        const current = await view.getCurrentTrackIds().catch(() => null)
+        if (!stillCurrent()) return
+        const memory = mediaId ? trackMemory[String(mediaId)] : undefined
+        const audio = pickTrack(list, "audio", memory?.audio, languageList(settings.preferredAudioLanguage))
+        const sub = preferredOnlineSubtitle(list, online?.subtitlePreference)
+            ?? pickTrack(list, "sub", memory?.sub, languageList(settings.preferredSubtitleLanguage), languageList(settings.preferredSubtitleBlacklist))
+        if (audio !== null) {
+            setAudioId(audio)
+            if (audio !== current?.aid) await view.setAudioTrack(audio).catch(() => {})
+        } else setAudioId(current?.aid ?? 0)
+        if (!stillCurrent()) return
+        if (sub !== null) {
+            setSubId(Math.max(0, sub))
+            if (sub !== current?.sid) await view.setPropertyString("sid", mpvTrackValue(sub)).catch(() => {})
+        } else setSubId(current?.sid ?? 0)
+        setTracksReady(true)
+    }, [trackLoad, offlineFiles, audioFiles, info?.subtitleTracks, mediaId, trackMemory, settings.preferredAudioLanguage, settings.preferredSubtitleLanguage,
+        settings.preferredSubtitleBlacklist, online])
+
+    // ── Translate subtitles: a translated track is an extra subtitle file in mpv (use-subtitle-translation) ──
+    const refreshTracks = React.useCallback(async () => {
+        const view = mpv.current
+        if (!view) return []
+        const list = (await view.getTrackList().catch(() => [])).map(toPlayerTrack)
+        if (mpv.current === view) setTracks(list)
+        return list
+    }, [])
+    const translationSources = React.useMemo(() => ({
+        mkvSubs,
+        // the server's MP4 text tracks (mpv shows them from the file itself, in the same order)
+        embeddedContents: (info?.subtitleTracks ?? []).filter(sub => !sub.src && !!sub.content).map(sub => sub.content ?? ""),
+        // the files loadTracks adds, in its order
+        externalFiles: [
+            ...(offlineFiles?.subtitles ?? []).map(sub => ({ label: sub.label, url: sub.url })),
+            ...(info?.subtitleTracks ?? []).filter(sub => !!sub.src).flatMap(sub => {
+                const url = streamFileAddress(sub.src ?? "")
+                return url ? [{ label: sub.label, url }] : []
+            }),
+        ],
+    }), [mkvSubs, info?.subtitleTracks, offlineFiles])
+    const translation = useSubtitleTranslation({
+        mpv,
+        sessionKey: source ? `${info?.id ?? ""}|${viewKey}` : null,
+        tracks,
+        subId,
+        tracksReady,
+        selectSubtitle,
+        refreshTracks,
+        positionMs: () => timeRef.current.currentTime * 1000,
+        sources: translationSources,
+    })
+
+    // Subtitle look, applied on every load (a new view of a refreshed online stream), on every track change and whenever
+    // it changes (sizes need a loaded file in mpv): the "Subtitle styles" for an ASS track, the "Caption style" for a plain
+    // one (player-menu-logic subtitleLookProperties).
+    // The settings' picture fit, subtitle delay and "Stronger colours" go along (2.0.32 "Picture", "Delay", "Player
+    // appearance", here as mpv properties).
+    const videoFit = useAtomValue(vc_videoFitAtom)
+    const subtitleDelay = settings.subtitleDelay ?? 0
+    const strongerColours = useAtomValue(vc_beautifyImageAtom)
+    const playingSub = tracks.find(track => track.type === "sub" && track.id === subId)
+    const playingSubKind = subtitleKind(playingSub?.codec)
+    const playingSubStyles = assStyleCount(mkvSubs?.find(track => track.number === mpvIdToMkvNumber(mkvSubs, subId))?.codecPrivate)
+    // the box lifts the subtitles over its bottom bar (E-F3); applied again on every switch box ↔ fullscreen
+    const subMarginY = box ? boxSubtitleMarginY(box.geometry.content.width, box.geometry.content.height) : SUB_MARGIN_Y
+    const applySubtitleStyle = React.useCallback(() => {
+        const look = subtitleLookProperties(settings, playingSubKind, playingSubStyles, subMarginY)
+        for (const [name, value] of [...look, ...pictureFitProperties(videoFit), ["sub-delay", String(subtitleDelay)],
+            ...colourProperties(strongerColours, settings.videoEnhancement)]) {
+            mpv.current?.setPropertyString(name, value).catch(() => {})
+        }
+    }, [settings, playingSubKind, playingSubStyles, subMarginY, videoFit, subtitleDelay, strongerColours])
+    React.useEffect(() => {
+        if (loaded) applySubtitleStyle()
+    }, [loaded, applySubtitleStyle])
+
+    // ── Skip segments: the file's chapters, else AniSkip, then IntroDB where AniSkip has nothing ──
+    const segments = React.useMemo<SkipSegment[]>(() => {
+        const chapters = info?.mkvMetadata?.chapters ?? []
+        if (chapters.length && duration > 1) {
+            const list = chapters.slice().sort((a, b) => a.start - b.start).map((c, i, all) => ({
+                label: c.text || null,
+                start: c.start,
+                end: c.end || all[i + 1]?.start || duration,
+            }))
+            return getSkipChapters(list, preferences.skipPatterns).map(c => ({ start: c.start, end: c.end, label: c.label ?? "Chapter" }))
+        }
+        const extra = introDbSegmentsOf(introDbData, duration)
+            .map(s => (s.label === "Recap" ? { ...s, label: t("Recap", "Rückblick") } : s))
+        return mergeSkipSegments(aniSkipSegments(skipData, duration), extra)
+    }, [info?.mkvMetadata?.chapters, duration, skipData, introDbData, preferences.skipPatterns, t])
+    // the time bar in chapters, openings/endings in amber while "Mark skippable parts" is on (2.0.32 Player appearance)
+    const highlightSkips = useAtomValue(vc_highlightOPEDChaptersAtom)
+    const barPieces = React.useMemo(() => timeBarPieces(duration, (info?.mkvMetadata?.chapters ?? []).map(c => c.start), segments),
+        [duration, info?.mkvMetadata?.chapters, segments])
+    const skipSegment = usePlayerTime(timeStore, time => activeSkipSegment(segments, time.position))
+    // the silent reset of a new episode reaches the time's readers after the commit
+    React.useLayoutEffect(() => timeStore.notify(), [playbackId, timeStore])
+
+    React.useEffect(() => {
+        if (!skipSegment || !autoSkip || skippedRef.current === skipSegment.start) return
+        skippedRef.current = skipSegment.start
+        seekTo(skipSegment.end)
+        flash(t(`Skipped ${skipSegment.label}`, `${skipSegment.label} übersprungen`), 1000)
+    }, [skipSegment, autoSkip, seekTo, flash, t])
+
+    // ── Auto next countdown and sleep timer ──
+    // Progress re-renders several times a second; the timers below depend only on their own value so they keep running
+    // an episode switch is the user's (button, remote, auto next): it plays on load whatever "Auto play" says
+    const switchEpisode = (which: "next" | "previous") => {
+        askPlayOnLoad()
+        playlist.playEpisode(which)
+    }
+    const playNext = React.useEffectEvent(() => {
+        if (!closingRef.current) switchEpisode("next")
+    })
+    React.useEffect(() => {
+        if (countdown === null) return
+        const timer = setTimeout(() => {
+            const next = countdownTick(countdown)
+            setCountdown(next.seconds)
+            if (next.play) playNext()
+        }, 1000)
+        return () => clearTimeout(timer)
+    }, [countdown])
+
+    const sleepTimerFired = React.useEffectEvent(() => {
+        mpv.current?.pause().catch(() => {})
+        setSleepTimer(null)
+        toast.info(t("Sleep timer: paused", "Sleep-Timer: pausiert"))
+    })
+    React.useEffect(() => {
+        if (typeof sleepTimer !== "number") return
+        const timer = setTimeout(() => sleepTimerFired(), Math.max(sleepTimer - Date.now(), 0))
+        return () => clearTimeout(timer)
+    }, [sleepTimer])
+
+    const handleEnded = () => {
+        if (endedRef.current) return
+        // a stream the demuxer gave up on: an error (the online stream tries the next server/provider), never the end of
+        // the episode with auto next
+        if (endedEarly(playedRef.current.played, timeRef.current.duration)) {
+            const error = t("The stream stopped early.", "Der Stream hat vorzeitig aufgehört.")
+            events.error(error)
+            if (onlineEvents?.current) onlineEvents.current.error(error)
+            else setVideoError(error)
+            return
+        }
+        endedRef.current = true
+        events.ended(autoNext)
+        saveOffline(0, true, true)
+        switch (endAction(sleepTimer, autoNext, playlist.hasNextEpisode, closingRef.current)) {
+            case "stop-sleep":
+                setSleepTimer(null)
+                toast.info(t("Sleep timer: stopped after this episode", "Sleep-Timer: nach dieser Folge gestoppt"))
+                break
+            case "countdown":
+                setCountdown(AUTO_NEXT_SECONDS)
+                break
+            case "play-next":
+                switchEpisode("next")
+                break
+        }
+    }
+
+    // ── Fullscreen ↔ small (box/mini), PiP, close ──
+    // the bottom-right button, Back and a tap on the mini player (player-chrome placeStep): the frame moves, the stream plays
+    // on (no remount of the mpv view); the box of a mini player that came from it is on its anime page, which opens again
+    const movePlace = (event: PlaceEvent) => {
+        const step = placeStep(view, place.origin, event)
+        if (!step.handled) return false
+        // the turn starts with the press, not after the player's render (the frame and the turn land together); a
+        // fullscreen the hand turned in goes upright and holds there until the phone is upright too
+        if (rotatedRef.current) {
+            rotatedRef.current = false
+            if (step.small) setVideoFullscreenOrientation(false, isTablet)
+        } else turnForView(playerView(step.small, !!boxSlot), isTablet)
+        setMenuOpen(false)
+        setVolumeOpen(false)
+        setSmall(step.small)
+        if (step.openBoxPage && mediaId) router.push(`/entry?id=${mediaId}`)
+        return true
+    }
+    const toggleFullscreen = () => movePlace({ kind: "size-button" })
+    // a phone turns to landscape for fullscreen and upright for the box/mini (only after the app turned it); a tablet
+    // keeps its orientation (player-chrome viewTurn)
+    React.useEffect(() => {
+        // a fullscreen the phone was turned into is not locked: turned upright again it goes back to the box
+        if (rotatedRef.current && view === "full") return
+        turnForView(view, isTablet)
+    }, [view, isTablet])
+    // PL2 A3: turning the phone to landscape while the box plays goes fullscreen, upright again back (player-chrome rotationStep)
+    const shownLandscape = React.useRef(landscape)
+    React.useEffect(() => {
+        if (shownLandscape.current === landscape) return
+        shownLandscape.current = landscape
+        const step = rotationStep(view, isTablet, landscape, rotatedRef.current)
+        if (!step) return
+        rotatedRef.current = step.rotated
+        setMenuOpen(false)
+        setSmall(step.small)
+    }, [landscape, view, isTablet, setSmall])
+    const reportFullscreen = React.useEffectEvent((on: boolean) => events.fullscreen(on))
+    React.useEffect(() => {
+        reportFullscreen(fullscreen)
+    }, [fullscreen])
+
+    // closing: the player goes black and the screen turns back at once; mpv lets go of its surface meanwhile
+    const [closing, setClosing] = React.useState(false)
+    const close = React.useCallback(async () => {
+        closingRef.current = true
+        setCountdown(null)
+        setClosing(true)
+        setMenuOpen(false)
+        hideBars()
+        endPlayerOrientation()
+        // watched (80 %) when closed: "Delete watched episodes" may take the episode (core/offline/auto-delete.ts)
+        if (!endedRef.current) saveOffline(timeRef.current.currentTime, false, offlineWatched(timeRef.current.currentTime, timeRef.current.duration, false))
+        // the view may only go once mpv has dropped the surface (else Android's surface teardown waits on the renderer);
+        // a mpv thread that hangs must not keep the player on screen
+        await Promise.race([mpv.current?.prepareForExit().catch(() => {}), wait(EXIT_WAIT_MS)])
+        events.terminated()
+        onClose()
+    }, [events, onClose, saveOffline, hideBars])
+    // The player can also go without close(): another stream takes its place (server stream over an online or saved
+    // episode) or the server aborts the start. A fullscreen lock must not outlive it.
+    React.useEffect(() => () => {
+        endPlayerOrientation()
+    }, [])
+
+    const commandsValue: PlayerCommands = {
+        getTime: () => timeRef.current,
+        pause: () => mpv.current?.pause().catch(() => {}),
+        resume: () => mpv.current?.play().catch(() => {}),
+        seekTo,
+        terminate: () => void close(),
+        setAudioTrack: number => {
+            const id = mkvNumberToMpvId(mkvAudio, number)
+            const track = tracks.find(tr => tr.type === "audio" && tr.id === id)
+            if (track) selectAudio(track, false)
+        },
+        setSubtitleTrack: number => {
+            const id = mkvNumberToMpvId(mkvSubs, number)
+            if (id === -1) selectSubtitle(null, false)
+            const track = tracks.find(tr => tr.type === "sub" && tr.id === id)
+            if (track) selectSubtitle(track, false)
+        },
+        getAudioTrack: () => mpvIdToMkvNumber(mkvAudio, audioId),
+        getSubtitleTrack: () => mpvIdToMkvNumber(mkvSubs, subId),
+        showMessage: flash,
+        isFullscreen: () => fullscreen,
+        isPip: () => pip,
+        playEpisode: playlist.playEpisode,
+    }
+    React.useLayoutEffect(() => {
+        commands.current = commandsValue
+    })
+
+    // ── Gestures on the video (VideoControlInjector.kt) ──
+    const gesture = React.useRef<SurfaceGesture | null>(null)
+    const tapMemory = React.useRef<TapMemory>(null)
+    const singleTap = React.useRef<ReturnType<typeof setTimeout> | null>(null)
+    const surface = React.useRef({ width: 0, height: 0 })
+
+    // the HUD and the tap logic hear of a hold afterwards; the speed itself changed on the UI thread already
+    const onHoldStart = () => {
+        if (gesture.current) gesture.current.kind = "boost"
+        setHud({ text: `${BOOST_RATE}x` })
+    }
+    const onHoldEnd = () => setHud(null)
+    // recognised natively: a pan that activates after 450 ms still (it fails on movement before, like the old slop),
+    // then stays active while the finger moves; a long press would cancel past 10 px and drop 2x mid-hold
+    const hold = usePanGesture({
+        activateAfterLongPress: LONG_PRESS_MS,
+        onActivate: () => {
+            "worklet"
+            if (!canHold(pausedOnUi.get())) return
+            holding.set(true)
+            scheduleOnRN(onHoldStart)
+        },
+        onFinalize: () => {
+            "worklet"
+            if (!holding.get()) return
+            holding.set(false)
+            scheduleOnRN(onHoldEnd)
+        },
+    })
+
+    const onGrant = (e: GestureResponderEvent) => {
+        const { locationX: x, locationY: y, pageX, pageY, timestamp } = e.nativeEvent
+        const g: SurfaceGesture = { x, y, side: sideOf(x, surface.current.width), kind: null, moved: false,
+            pageX, pageY, last: { y: pageY, t: timestamp }, previous: { y: pageY, t: timestamp } }
+        gesture.current = g
+    }
+
+    const onMove = (e: GestureResponderEvent) => {
+        const g = gesture.current
+        if (!g || g.kind === "boost") return
+        const { locationX: x, locationY: y, pageX, pageY, timestamp } = e.nativeEvent
+        // the box: a vertical drag scrolls the page under it (window coordinates, the box moves with the page)
+        if (box) {
+            g.previous = g.last
+            g.last = { y: pageY, t: timestamp }
+            if (!g.kind && isScrollDrag(pageX - g.pageX, pageY - g.pageY)) {
+                g.kind = "scroll"
+                g.moved = true
+                g.pageY = pageY
+                box.scroller.begin()
+            }
+            if (g.kind === "scroll") box.scroller.move(pageY - g.pageY)
+            else if (Math.abs(pageX - g.pageX) > 10) g.moved = true
+            return
+        }
+        const dx = x - g.x
+        const dyUp = g.y - y
+        // a moved finger is no tap and no long press; it changes nothing else
+        if (Math.abs(dx) > 10 || Math.abs(dyUp) > 10) g.moved = true
+    }
+
+    const onEnd = (e: GestureResponderEvent, cancelled: boolean) => {
+        const g = gesture.current
+        gesture.current = null
+        if (!g) return
+        // a hold is no tap; its end (HUD, rate) is the long press gesture's onFinalize
+        if (g.kind === "boost") return
+        if (g.kind === "scroll") {
+            const ms = g.last.t - g.previous.t
+            box?.scroller.end(!cancelled && ms > 0 ? (g.last.y - g.previous.y) / ms * 1000 : 0)
+            return
+        }
+        // a swipe or long press never toggles the controls; only a real tap does
+        if (cancelled || g.moved) return
+        const side = sideOf(e.nativeEvent.locationX, surface.current.width)
+        // the touch's own time (ms, same clock for every touch): a busy JS thread does not split a double tap
+        const { double, memory } = classifyTap(tapMemory.current, e.nativeEvent.timestamp, side)
+        tapMemory.current = memory
+        if (singleTap.current) clearTimeout(singleTap.current)
+        if (double) {
+            const seconds = doubleTapSeekSeconds(side, seekBack, seekForward)
+            seekBy(seconds)
+            setRipple({ side, text: seconds > 0 ? `+${seconds}` : `${seconds}`, key: Date.now() })
+            showBars()
+            return
+        }
+        // a tap beside the open volume pill only closes it (its outside-pointerdown)
+        if (volumeOpen) {
+            setVolumeOpen(false)
+            scheduleHide()
+            return
+        }
+        const wasVisible = visible
+        singleTap.current = setTimeout(() => (wasVisible ? hideBars() : showBars()), DOUBLE_TAP_MS)
+    }
+
+    React.useEffect(() => {
+        if (!ripple) return
+        const timer = setTimeout(() => setRipple(null), 700)
+        return () => clearTimeout(timer)
+    }, [ripple])
+
+    // ── Native player events ──
+    // Whether mpv plays. expo-mpv's state event can be wrong or missing right after the source is set (S22 + Tablet:
+    // play icon and spinner over a playing video), so mpv's own pause flag is read on load and while unsure.
+    // ended: the end saves position 0 for an offline episode itself (handleEnded), so a pause there saves nothing
+    const applyPlaying = (isPlaying: boolean, ended = false) => {
+        if (isPlaying === playingRef.current) return
+        playingRef.current = isPlaying
+        setPlaying(isPlaying)
+        timeRef.current = { ...timeRef.current, paused: !isPlaying }
+        pausedOnUi.set(!isPlaying)
+        onlineEvents?.current?.playing(isPlaying)
+        if (isPlaying) {
+            setCountdown(null)
+            scheduleHide()
+            events.resumed()
+        } else {
+            playOnLoad.current = false
+            showBars()
+            events.paused()
+            if (!ended) saveOffline(timeRef.current.currentTime, false)
+        }
+    }
+    const syncPlaying = () => {
+        mpv.current?.getPlaybackInfo().then(i => applyPlaying(i.isPlaying)).catch(() => {})
+    }
+
+    // an open volume pill keeps the bars, like an open player menu did
+    const barsShown = visible || volumeOpen
+    // hidden bars (opacity 0) leave the accessibility tree, the picture's button brings them back
+    const barsA11y = barsShown
+        ? { importantForAccessibility: "auto", accessibilityElementsHidden: false } as const
+        : { importantForAccessibility: "no-hide-descendants", accessibilityElementsHidden: true } as const
+    // the frame the controls fill: the window, or the box (r22) with no system insets inside it
+    const frameWidth = box ? box.geometry.content.width : window.width
+    const edge = box ? { top: 0, bottom: 0, left: 0, right: 0 } : insets
+    // --vc-* of media-core-controls.css by the player's width (control-sizes.ts); from 1000dp the tablet's values
+    const vc = box ? boxControlSizes(frameWidth, box.geometry.content.height) : controlSizes(window.width)
+    const barIcon = vc.icon
+    const hasVideo = !!source && loaded
+    const title = playerEpisodeTitle(info?.episode?.displayTitle, progressNumber, t)
+    const animeTitle = info?.media?.title?.userPreferred ?? ""
+
+    // ── Cast (phase 7c-2): a file of the device or the core's torrent stream goes to the TV through the core's outlet;
+    // online streams and files with headers stay here (castUrl null, the panel still follows a cast found running) ──
+    const castUrl = playerCastUrl(source, { online: !!online, headers: fileHeaders })
+    const pauseLocal = React.useCallback(() => {
+        mpv.current?.pause().catch(() => {})
+    }, [])
+    const resumeLocal = React.useCallback((seconds: number | null, play: boolean) => {
+        if (seconds !== null) seekTo(seconds)
+        if (play) mpv.current?.play().catch(() => {})
+    }, [seekTo])
+    const playerCast = usePlayerCast({
+        castUrl, ready: tracksReady, title: castTitle(animeTitle, title),
+        artwork: info?.episode?.episodeMetadata?.image || info?.media?.coverImage?.large || "",
+        playing, positionMs: () => timeRef.current.currentTime * 1000, pauseLocal, resumeLocal,
+    })
+    const castPill = !mini && playerCast.casting && !playerCast.open
+
+    // Back (r22, player-chrome placeStep): open menus first; fullscreen becomes small (box or mini) and plays on; in the box
+    // or the mini player Back is the page's.
+    // React Native asks the listener registered last first. Fullscreen turns the phone, and a page listener that registers
+    // again on the new window size (the cover flight's, CoverFlightHost after this player in the layout) came before this
+    // one: Back went to the page behind the player (S22 4.3.1: "Back does nothing", the next one landed on Home). So this
+    // listener registers after everything of the commit that turned it (and again on each turn); menus and sheets opened
+    // later still answer first, and an open one is passed on here.
+    const onBack = React.useEffectEvent(() => movePlace({ kind: "back", overlayOpen: menuOpen || playerCast.open }))
+    // while a menu, sheet or panel is open the bars stay; once it closes their 5 s start again
+    const overlayOpen = menuOpen || playerCast.open || volumeOpen
+    const hideAfterOverlay = React.useEffectEvent(() => {
+        if (visible) scheduleHide()
+    })
+    React.useEffect(() => {
+        overlayOpenRef.current = overlayOpen
+        if (!overlayOpen) hideAfterOverlay()
+    }, [overlayOpen])
+    React.useEffect(() => {
+        if (!fullscreen) return
+        let sub: { remove: () => void } | null = null
+        const timer = setTimeout(() => {
+            sub = BackHandler.addEventListener("hardwareBackPress", () => onBack())
+        }, 0)
+        return () => {
+            clearTimeout(timer)
+            sub?.remove()
+        }
+    }, [fullscreen, window.width, window.height])
+    const errorText = playbackError ?? videoError
+    // the server's reason of a failed start ("abort-open", e.g. "timeout waiting for torrent info") in the user's words;
+    // errorText itself stays the reason (offersOtherTorrent reads it)
+    // a server episode's file that does not open (mpv "loading failed") is the media server not answering
+    const serverEpisode = !offline && !online && isMediaServerEpisode(info?.episode)
+    const errorShown = errorText ? (serverEpisode && mediaServerStreamError(errorText, t)) || streamStartError(errorText, t) : null
+    // a server stream that is or may become a torrent stream (before "watch" the kind is not known): its state is shown
+    const torrentStream = !offline && !online && (!info || info.streamType === "torrent")
+    const pickAnotherTorrent = usePickAnotherTorrent()
+
+    // anything else that shows or keeps the bars (the volume pill) reaches the fade after the commit
+    React.useEffect(() => {
+        barsOn.set(barsShown ? 1 : 0)
+    }, [barsOn, barsShown])
+    // PL2 performance: showing and hiding the bars is only their opacity, on the UI thread (no scale, no layout)
+    // PL4 1: the faded bars draw from a hardware layer (renderToHardwareTextureAndroid), so a fade frame only blends it; without
+    // it every frame re-rasterised each icon path (about 19 DrawAtlasPathOp a frame, slow issue draw commands)
+    const fadeStyle = useAnimatedStyle(() => {
+        const on = barsOn.get()
+        return { opacity: withTiming(on, { duration: reduceMotion ? 0 : on ? BAR_IN_MS : BAR_OUT_MS, easing: BAR_EASE }) }
+    }, [reduceMotion])
+    const pop = reduceMotion ? undefined : POP_IN
+    const unpop = reduceMotion ? undefined : POP_OUT
+
+    // the box has no screen edges inside it: its bars sit at its own edges (2.0.x inline: [data-vc-inline="true"])
+    const fillsScreen = !!box || landscape
+    // the top row's buttons, narrowed when they would not fit (control-sizes fitBarButton); the box leaves out the volume
+    // (the phone's keys), its bars stay inside the page
+    const showVolume = !box
+    const topButtons = [playlist.hasPreviousEpisode, playlist.hasNextEpisode, true, (online?.qualities?.length ?? 0) > 1,
+        tracks.some(track => track.type === "sub"), tracks.filter(track => track.type === "audio").length > 1,
+        playerCast.available && !pip, canEnterPip(casting, hasVideo), showVolume].filter(Boolean).length
+    const topButton = fitBarButton(vc.button, topButtons, frameWidth - edge.left - edge.right - vc.padX * 2 - (topButtons - 1) * 2)
+    const barFadeTop = box ? BOX_BAR_FADE : 24
+    const barFadeBottom = box ? BOX_BAR_FADE : 28
+    // the bottom bar's height (row + time bar + room under it): the centre buttons sit between the bars in the box
+    const bottomBarHeight = barFadeBottom + vc.button + 44 + bottomPad(frameWidth, !mini && !box, edge.bottom)
+    // PL1: in fullscreen with the bars shown the subtitle line goes over the time bar, down again when they fade; PL4: in
+    // the box too, over the row with the time. Only sub-margin-y, set when the bars change (never per frame); after
+    // applySubtitleStyle, which sets the resting margin
+    const barsSubMarginY = !visible ? null
+        : box ? boxBarsSubtitleMarginY(box.geometry.content.width, box.geometry.content.height, bottomBarHeight - barFadeBottom)
+        : fullscreen ? barsSubtitleMarginY(window.height, bottomBarHeight - barFadeBottom) : null
+    React.useEffect(() => {
+        if (!loaded || barsSubMarginY === null) return
+        mpv.current?.setPropertyString("sub-margin-y", String(barsSubMarginY)).catch(() => {})
+        return () => {
+            mpv.current?.setPropertyString("sub-margin-y", String(Math.round(subMarginY))).catch(() => {})
+        }
+    }, [barsSubMarginY, loaded, subMarginY, applySubtitleStyle])
+    const topBarHeight = topPad(frameWidth, fillsScreen, edge.top) + vc.button
+    // Mini player (player-chrome miniFrame): a bar above the phone's navigation bar, 2.0.33's card beside the tablet's rail
+    const navBar = useNavBarHeight()
+    const miniBox = miniFrame({ width: window.width, rail: showsRail(isTablet, window), navBar, insets })
+    // One tree in every place (the mpv view is never remounted): the outer frame clips, the body carries the picture and
+    // the controls. Full: both fill the window above everything. Box: the outer frame is the page's scroll area (clip), the
+    // body the box, moved with the page's scroll on the UI thread. Mini: the card.
+    const boxStatic = box ? boxFrame(box.geometry, 0) : null
+    // Two frames on the same spot: the picture and the controls. The picture's frame never takes a zIndex: Fabric orders
+    // siblings by zIndex, so a zIndex that comes and goes moves the native view (remove + insert), which takes the mpv
+    // SurfaceView off the window – mpv drops its surface and the UI thread waits (240 ms in one frame per switch).
+    // Full: the picture rises above the bar and the rail by elevation only (Android draws by Z), the controls take the
+    // zIndex (touches go by child order) and the higher elevation, so they stay over the picture.
+    // Elevation also casts a shadow (Android spot shadow, ~19 % black): the controls frame is drawn after the picture, so its
+    // shadow lay on the video as grey bars at the top and bottom (4.5.1, S22). Both frames rise by Z only, without a shadow.
+    // glass (package 4b): the mini player is level A glass (nothing is blurred over the video)
+    const miniGlass = useGlass().on
+    const miniOuter = { position: "absolute" as const, right: miniBox.right, bottom: miniBox.bottom, width: miniBox.width, height: miniBox.height, borderRadius: 14, overflow: "hidden" as const }
+    const fill = { position: "absolute" as const, left: 0, top: 0, right: 0, bottom: 0 }
+    const pictureOuterStyle = mini
+        ? { ...miniOuter, backgroundColor: miniGlass ? "transparent" : colors.smSurfaceRaised }
+        : boxStatic
+            ? { position: "absolute" as const, ...boxStatic.clip, overflow: "hidden" as const }
+            : { ...fill, backgroundColor: "#000", elevation: 50, shadowColor: "transparent" }
+    const controlsOuterStyle = mini
+        ? miniOuter
+        : boxStatic
+            ? { position: "absolute" as const, ...boxStatic.clip, overflow: "hidden" as const }
+            : { ...fill, zIndex: 50, elevation: 51, shadowColor: "transparent" }
+    const bodyStyle = boxStatic
+        ? { position: "absolute" as const, left: boxStatic.box.left, top: 0, width: boxStatic.box.width, height: boxStatic.box.height }
+        : fill
+    const geometry = box?.geometry ?? null
+    const pictureMotion = useAnimatedStyle(() => {
+        if (!geometry) return { transform: [{ translateY: 0 }] }
+        return { transform: [{ translateY: boxFrame(geometry, boxScroll.value).box.top }] }
+    }, [geometry])
+    const bodyMotion = useAnimatedStyle(() => {
+        if (!geometry) return { transform: [{ translateY: 0 }] }
+        return { transform: [{ translateY: boxFrame(geometry, boxScroll.value).box.top }] }
+    }, [geometry])
+    // the picture keeps square corners (a SurfaceView ignores rounding), so in the mini player it sits inside the card's padding
+    const videoStyle = mini
+        ? { position: "absolute" as const, left: MINI_BAR.pad, top: MINI_BAR.pad, width: miniBox.video.width, height: miniBox.video.height, backgroundColor: "#000" }
+        : fill
+
+    return (<>
+        <View collapsable={false} pointerEvents="none" style={pictureOuterStyle}>
+        {mini && <GlassFill surface="miniPlayer" flat shape={{ borderRadius: 14 }} />}
+        <Animated.View collapsable={false} style={[bodyStyle, boxStatic ? { backgroundColor: "#000" } : null, pictureMotion]}>
+            {playing && <KeepScreenOn />}
+
+            <AnimatedMpvView
+                player={mpv}
+                // an online stream whose source was refreshed can come back with the same URL: a new view loads it again
+                key={viewKey}
+                style={videoStyle}
+                source={source}
+                startPosition={startPosition}
+                animatedProps={mpvRate}
+                volume={mpvVolume(volume, volumeBoost)}
+                muted={muted}
+                hwdec={hwdec}
+                showNotificationControls={!!source}
+                metadata={{
+                    title: title || animeTitle,
+                    artist: animeTitle,
+                    artwork: info?.media?.coverImage?.large ?? info?.media?.coverImage?.medium ?? "",
+                    ...sessionQueue(playlist.hasNextEpisode, playlist.hasPreviousEpisode),
+                }}
+                // lock screen, notification and headset next/previous: the same as the bar buttons
+                onRemoteCommand={({ nativeEvent }) => {
+                    const which = remoteEpisode(nativeEvent.command, playlist.hasNextEpisode, playlist.hasPreviousEpisode)
+                    if (which) switchEpisode(which)
+                }}
+                pictureInPictureEnabled={canEnterPip(casting, hasVideo) && view !== "mini"}
+                onPictureInPictureChange={({ nativeEvent }) => {
+                    pipRef.current = nativeEvent.isActive
+                    setPip(nativeEvent.isActive)
+                    setAppLockPictureInPicture(nativeEvent.isActive)
+                    // back from picture in picture: the bars show where it stands now
+                    if (!nativeEvent.isActive) setPosition(timeRef.current.currentTime)
+                    events.pip(nativeEvent.isActive)
+                }}
+                onLoad={({ nativeEvent }) => {
+                    setLoaded(true)
+                    setBuffering(false)
+                    // "Auto play" only decides for the card on a page (PL1 A2: an episode there started without a tap);
+                    // fullscreen and an episode switch the user asked for play on load
+                    const asked = takePlayOnLoad()
+                    const start = loadStart(autoPlay || asked || view === "full", playOnLoad.current, !!online?.startPaused)
+                    playOnLoad.current = false
+                    if (start === "pause") void mpv.current?.pause().then(syncPlaying).catch(() => {})
+                    else if (start === "play") void mpv.current?.play().then(syncPlaying).catch(() => {})
+                    else syncPlaying()
+                    setDuration(nativeEvent.duration)
+                    timeRef.current = { ...timeRef.current, duration: nativeEvent.duration }
+                    loadEvents.opened()
+                    onlineEvents?.current?.loaded()
+                    applySubtitleStyle()
+                    void loadTracks()
+                }}
+                onPlaybackStateChange={({ nativeEvent }) => {
+                    const { state } = nativeEvent
+                    applyPlaying(isPlayingState(state, nativeEvent.isPlaying), state === "ended")
+                    endedRef.current = stillEnded(endedRef.current, state)
+                    if (state === "ended") handleEnded()
+                }}
+                onProgress={({ nativeEvent }) => {
+                    const { position: p, duration: d, bufferedPosition } = nativeEvent
+                    timeRef.current = { ...timeRef.current, currentTime: p, duration: d }
+                    // the seek landed: from here mpv's own time counts again
+                    if (pendingSeek.current && Math.abs(p - pendingSeek.current.time) < 1) pendingSeek.current = null
+                    // picture in picture shows only the picture: no re-render of hidden bars per tick (r22 PiP)
+                    if (!pipRef.current) {
+                        timeStore.set({ position: p, buffered: bufferedPosition })
+                        if (d > 0 && d !== duration) setDuration(d)
+                    }
+                    onlineEvents?.current?.time(p)
+                    if (offline && Math.abs(p - savedAtRef.current) >= OFFLINE_SAVE_EVERY_S) saveOffline(p, false)
+                    // progress only ticks while mpv plays; a missed state event is caught up here
+                    if (!playingRef.current) syncPlaying()
+                    // a seek (also from the lock screen, which bypasses seekTo) lands where it lands
+                    const track = playedRef.current
+                    const played = track.seeking ? p : playedPosition(track.played, track.previous, p)
+                    playedRef.current = { played, previous: p, seeking: false }
+                    if (shouldSendCompleted(completedRef.current, played, d)) {
+                        completedRef.current = true
+                        events.completed()
+                    }
+                }}
+                onBuffer={({ nativeEvent }) => setBuffering(nativeEvent.isBuffering)}
+                onSeek={() => {
+                    playedRef.current = { ...playedRef.current, seeking: true }
+                    events.seeked()
+                }}
+                onError={({ nativeEvent }) => {
+                    events.error(nativeEvent.error)
+                    // an online stream first tries a fresh source, another server, then the next provider (cycler);
+                    // the page shows its own error once nothing is left
+                    if (onlineEvents?.current) onlineEvents.current.error(nativeEvent.error)
+                    else setVideoError(nativeEvent.error)
+                }}
+            />
+        </Animated.View>
+        </View>
+
+        <View collapsable={false} pointerEvents="box-none" style={controlsOuterStyle}>
+        <Animated.View collapsable={false} style={[bodyStyle, bodyMotion]}>
+            {mini && <RouteProbe intoRef={routeRef} />}
+            {mini ? (
+                <LiveMiniPlayer
+                    timeStore={timeStore}
+                    duration={duration}
+                    frame={miniBox}
+                    title={miniPlayerTitle(title, loadingState, errorShown, t)}
+                    subtitle={animeTitle}
+                    playing={playing}
+                    loading={(buffering || !source) && !errorText}
+                    error={errorShown}
+                    onExpand={() => {
+                        // the box's anime page, unless it is the page on screen already (its box is not shown there, e.g.
+                        // another tab of it): then fullscreen, so the tap is never without effect
+                        const onItsPage = routeRef.current.pathname === "/entry" && routeRef.current.id === String(mediaId)
+                        movePlace({ kind: "mini-tap", hasBoxPage: !!owner && !!mediaId && !onItsPage })
+                        showBars()
+                    }}
+                    onPlay={() => {
+                        // what the button shows is what it does (a toggle could meet a state change on the way)
+                        if (miniPlayCommand(playing) === "pause") mpv.current?.pause().catch(() => {})
+                        else mpv.current?.play().catch(() => {})
+                    }}
+                    onClose={() => void close()}
+                />
+            ) : pip ? null : (
+                <>
+                    {/* The video surface: taps, double taps, swipes; in the box a vertical drag scrolls the page. The long
+                        press is the native gesture around it (hold) */}
+                    <GestureDetector gesture={hold}>
+                        <View
+                            style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }}
+                            onLayout={e => (surface.current = { width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}
+                            onStartShouldSetResponder={() => true}
+                            onResponderTerminationRequest={() => true}
+                            onResponderGrant={onGrant}
+                            onResponderMove={onMove}
+                            onResponderRelease={e => onEnd(e, false)}
+                            onResponderTerminate={e => onEnd(e, true)}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel={visible ? t("Hide controls", "Steuerelemente ausblenden") : t("Show controls", "Steuerelemente einblenden")}
+                            accessibilityActions={[{ name: "activate" }]}
+                            onAccessibilityAction={() => (visible ? hideBars() : showBars())}
+                        />
+                    </GestureDetector>
+
+                    {(buffering || !source) && !errorText && (
+                        <PlayerLoading loadingState={loadingState} torrent={torrentStream} midStream={loaded && !!source} />
+                    )}
+
+                    {!!errorText && (
+                        <View className="absolute inset-0 items-center justify-center gap-4 bg-black/80 px-8">
+                            <Text className="text-center text-[15px] text-white">{errorShown}</Text>
+                            <View className="flex-row flex-wrap justify-center gap-2">
+                                {torrentStream && offersOtherTorrent(errorText) && pickAnotherTorrent && (
+                                    <Pressable accessibilityRole="button" onPress={() => pickAnotherTorrent(() => void close())} className="rounded-full bg-white/15 px-5 py-2.5 active:bg-white/25">
+                                        <Text className="font-semibold text-white">{t("Pick another torrent", "Anderen Torrent wählen")}</Text>
+                                    </Pressable>
+                                )}
+                                <Pressable accessibilityRole="button" onPress={() => void close()} className="rounded-full bg-white/15 px-5 py-2.5 active:bg-white/25">
+                                    <Text className="font-semibold text-white">{t("Close", "Schließen")}</Text>
+                                </Pressable>
+                            </View>
+                        </View>
+                    )}
+
+                    {!!ripple && (
+                        <View pointerEvents="none" className="absolute top-0 bottom-0 justify-center" style={ripple.side === "left" ? { left: "12%" } : { right: "12%" }}>
+                            <Animated.View key={ripple.key} entering={pop} exiting={unpop} className="rounded-full bg-black/55 px-4 py-2.5">
+                                <Text className="text-[15px] font-semibold text-white">{ripple.text} s</Text>
+                            </Animated.View>
+                        </View>
+                    )}
+
+                    {!!hud && (
+                        <View pointerEvents="none" className="absolute"
+                            style={HUD_PLACE}>
+                            <Animated.View entering={pop} exiting={unpop} className="rounded-full bg-black/65 px-4 py-2.5">
+                                <Text className="text-[15px] font-semibold text-white">{hud.text}</Text>
+                            </Animated.View>
+                        </View>
+                    )}
+
+                    {!!message && (
+                        <View pointerEvents="none" className="absolute self-center rounded-full bg-black/65 px-4 py-2" style={{ top: edge.top + (box ? 52 : castPill ? 116 : 64) }}>
+                            <Text className="text-sm font-semibold text-white">{message}</Text>
+                        </View>
+                    )}
+
+                    {/* Top bar */}
+                    <Animated.View pointerEvents={barsShown ? "box-none" : "none"} {...barsA11y} onTouchStart={scheduleHide} renderToHardwareTextureAndroid style={[fadeStyle, {
+                        position: "absolute", left: 0, right: 0, top: 0,
+                        paddingTop: topPad(frameWidth, fillsScreen, edge.top), paddingLeft: edge.left + vc.padX, paddingRight: edge.right + vc.padX, paddingBottom: barFadeTop,
+                        backgroundImage: "linear-gradient(to bottom, rgba(0,0,0,0.62), rgba(0,0,0,0.26) 62%, transparent)",
+                    }]}>
+                        {/* 2.0.32's row (video-core.tsx VideoCoreMobileControlBar), PL1: top left the way out (fullscreen
+                            becomes small like Back, the card closes), then the title from 560dp; episode buttons, settings,
+                            quality, subtitles, audio, cast, picture in picture and volume on the right. */}
+                        <BarSizeContext value={topButton}><BarDiscContext value>
+                        <View className="flex-row items-center gap-0.5" style={{ minHeight: vc.button }}>
+                            {fullscreen ? (
+                                <BarButton label={t("Minimize player", "Player verkleinern")} onPress={() => movePlace({ kind: "back", overlayOpen: false })}>
+                                    <ChevronDown size={barIcon} color="#fff" />
+                                </BarButton>
+                            ) : (
+                                <BarButton label={t("Close player", "Player schließen")} onPress={() => void close()}><X size={barIcon} color="#fff" /></BarButton>
+                            )}
+                            <View className="min-w-0 flex-1 px-2" pointerEvents="none">
+                                {frameWidth >= 560 && <View style={{ maxWidth: frameWidth * 0.46 }}>
+                                    {!!animeTitle && <Text numberOfLines={1} className="text-white/70" style={{ fontSize: vc.titleText * 0.9 }}>{animeTitle}</Text>}
+                                    {!!title && <Text numberOfLines={1} className="font-semibold text-white" style={{ fontSize: vc.titleText + 1 }}>{title}</Text>}
+                                </View>}
+                            </View>
+                            {playlist.hasPreviousEpisode && (
+                                <BarButton label={t("Previous episode", "Vorige Folge")} onPress={() => switchEpisode("previous")}><SkipBack size={barIcon} color="#fff" /></BarButton>
+                            )}
+                            {playlist.hasNextEpisode && (
+                                <BarButton label={t("Next episode", "Nächste Folge")} onPress={() => switchEpisode("next")}><SkipForward size={barIcon} color="#fff" /></BarButton>
+                            )}
+                            <BarButton label={t("Settings", "Einstellungen")} onPress={button => openMenu("main", button)}><Settings size={barIcon} color="#fff" /></BarButton>
+                            {(online?.qualities?.length ?? 0) > 1 && (
+                                <BarButton label={t("Quality", "Qualität")} onPress={button => openMenu("quality", button)}><Film size={barIcon} color="#fff" /></BarButton>
+                            )}
+                            {tracks.some(track => track.type === "sub") && (
+                                <BarButton label={t("Subtitles", "Untertitel")} onPress={button => openMenu("subtitles", button)}><Captions size={barIcon} color="#fff" /></BarButton>
+                            )}
+                            {tracks.filter(track => track.type === "audio").length > 1 && (
+                                <BarButton label={t("Audio", "Ton")} onPress={button => openMenu("audio", button)}><Headphones size={barIcon} color="#fff" /></BarButton>
+                            )}
+                            {playerCast.available && !pip && (
+                                <BarButton label={playerCast.casting ? t("Playing on TV", "Läuft auf dem Fernseher") : t("Cast to a TV", "Auf Fernseher übertragen")}
+                                    onPress={() => playerCast.setOpen(true)}>
+                                    <Cast size={barIcon} color={playerCast.casting ? colors.smAccent : "#fff"} />
+                                </BarButton>
+                            )}
+                            {canEnterPip(casting, hasVideo) && (
+                                <BarButton label={t("Picture in picture", "Bild im Bild")} onPress={() => void mpv.current?.enterPictureInPicture()}>
+                                    <PictureInPicture2 size={barIcon} color="#fff" />
+                                </BarButton>
+                            )}
+                            {showVolume && <VolumeButton volume={volume} muted={muted} open={volumeOpen} iconSize={barIcon} size={topButton} onToggle={() => {
+                                if (volumeOpen) scheduleHide()
+                                else if (hideTimer.current) clearTimeout(hideTimer.current)
+                                setVolumeOpen(!volumeOpen)
+                            }} />}
+                        </View>
+                        </BarDiscContext></BarSizeContext>
+                    </Animated.View>
+
+                    {volumeOpen && barsShown && showVolume && (
+                        <VolumePanel top={topPad(window.width, fillsScreen, insets.top) + vc.button + 6} right={insets.right + vc.padX} width={window.width}
+                            volume={volume} muted={muted} onVolume={setVolume} onMuted={setMuted}
+                            onClose={() => {
+                                setVolumeOpen(false)
+                                scheduleHide()
+                            }} />
+                    )}
+
+                    {/* "Playing on …": stays while the bars hide, the phone is paused while the TV plays */}
+                    {castPill && (
+                        <Animated.View entering={pop} exiting={unpop} pointerEvents="box-none" className="absolute left-0 right-0 items-center"
+                            style={{ top: (fillsScreen ? 8 : edge.top) + 60 }}>
+                            <CastPill device={playerCast.state.device ?? ""} onPress={() => playerCast.setOpen(true)} />
+                        </Animated.View>
+                    )}
+
+                    {/* Centre: −5, play/pause, +10 */}
+                    {!!source && !errorText && (
+                        <Animated.View pointerEvents={barsShown ? "box-none" : "none"} {...barsA11y} onTouchStart={scheduleHide} renderToHardwareTextureAndroid style={[fadeStyle, {
+                            // the box: between its bars (the 214dp box has no room for them to overlap the centre)
+                            // PL5 2: the landscape phone's side menu covered half the play button; while it is open the
+                            // centre stands in the free room to its left
+                            position: "absolute", left: 0, top: box ? topBarHeight : 0, bottom: box ? bottomBarHeight - barFadeBottom : 0,
+                            right: menuOpen && !box && !isTablet && window.width > window.height
+                                ? window.width - landscapeMenuPlacement(window, null, false, insets).left : 0,
+                            alignItems: "center", justifyContent: "center",
+                        }]}>
+                            <View className="flex-row items-center" style={{ gap: vc.centerGap }} pointerEvents="box-none">
+                                <CenterSeek seconds={-seekStep(seekBack, SEEK_BACK_SECONDS)} size={vc.seek} onSeek={s => { seekBy(s); showBars() }} />
+                                <Pressable
+                                    accessibilityRole="button"
+                                    accessibilityLabel={playing ? t("Pause", "Pause") : t("Play", "Abspielen")}
+                                    onPress={() => { togglePlay(); showBars() }}
+                                    className="items-center justify-center rounded-full border border-white/20 bg-black/40 active:bg-black/55"
+                                    style={({ pressed }) => ({ width: vc.play, height: vc.play, transform: [{ scale: pressed ? 0.92 : 1 }] })}
+                                >
+                                    <PlayPauseIcon playing={playing} size={vc.playIcon} />
+                                </Pressable>
+                                <CenterSeek seconds={seekStep(seekForward, SEEK_FORWARD_SECONDS)} size={vc.seek} onSeek={s => { seekBy(s); showBars() }} />
+                            </View>
+                        </Animated.View>
+                    )}
+
+                    {/* Skip intro/outro and the auto next countdown sit above the bottom bar */}
+                    {/* in line with the bar's right edge (its padding and the screen's inset), 12dp above its row of buttons, so
+                        it never touches the size button (S22 4.3.1: "Skip Ending" sat right on top of "Exit fullscreen") */}
+                    {countdown !== null ? (
+                        <Animated.View entering={pop} exiting={unpop} className="absolute flex-row items-center gap-2 rounded-full bg-black/70 py-1.5 pl-4 pr-1.5"
+                            style={{ right: edge.right + vc.padX, bottom: bottomBarHeight - barFadeBottom + (box ? 4 : 12) }}>
+                            <Text className="text-sm font-semibold text-white">{t(`Next episode in ${countdown}`, `Nächste Folge in ${countdown}`)}</Text>
+                            {/* 36dp pills, 48dp to touch */}
+                            <Pressable accessibilityRole="button" onPress={() => setCountdown(null)} hitSlop={6} className="rounded-full px-3 py-2 active:bg-white/15">
+                                <Text className="text-sm text-white/80">{t("Cancel", "Abbrechen")}</Text>
+                            </Pressable>
+                            <Pressable accessibilityRole="button" onPress={() => { setCountdown(null); switchEpisode("next") }} hitSlop={6} className="rounded-full bg-white px-3 py-2 active:bg-white/80">
+                                <Text className="text-sm font-semibold text-black">{t("Play now", "Jetzt abspielen")}</Text>
+                            </Pressable>
+                        </Animated.View>
+                    ) : (!!skipSegment && !autoSkip && barsShown && !box && (
+                        <Pressable accessibilityRole="button" onPress={() => seekTo(skipSegment.end)}
+                            className="absolute min-h-12 justify-center rounded-full border border-white/25 bg-black/70 px-4 active:bg-black/85"
+                            style={{ right: edge.right + vc.padX, bottom: bottomBarHeight - barFadeBottom + 12 }}>
+                            <Text className="text-sm font-semibold text-white">{t(`Skip ${skipSegment.label}`, `${skipSegment.label} überspringen`)}</Text>
+                        </Pressable>
+                    ))}
+
+                    {/* Bottom bar: full fills the screen ([data-vc-inline="false"]), upright too: the 1.25rem room under it; the box
+                        ([data-vc-inline="true"]) only its own padding */}
+                    <Animated.View pointerEvents={barsShown ? "box-none" : "none"} {...barsA11y} onTouchStart={scheduleHide} renderToHardwareTextureAndroid style={[fadeStyle, {
+                        position: "absolute", left: 0, right: 0, bottom: 0,
+                        paddingTop: barFadeBottom, paddingBottom: bottomPad(frameWidth, !mini && !box, edge.bottom), paddingLeft: edge.left + vc.padX, paddingRight: edge.right + vc.padX,
+                        backgroundImage: "linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0.3) 62%, transparent)",
+                    }]}>
+                        <BarSizeContext value={vc.button}>
+                        <View className="flex-row items-center gap-0.5" style={{ minHeight: vc.button }}>
+                            <Pressable accessibilityRole="button" onPress={flipRemaining} className="justify-center px-2" style={{ minHeight: vc.button }}>
+                                {/* a shadow keeps the white time readable on a bright picture (the box's bar fade is short) */}
+                                <Text className="font-semibold text-white" style={{ fontSize: vc.timeText, fontVariant: ["tabular-nums"], ...TIME_SHADOW }}>
+                                    <LiveTimeText timeStore={timeStore} duration={duration} remainingMode={remainingMode} />
+                                    <Text className="font-medium text-white/80" style={{ fontSize: vc.timeText, ...TIME_SHADOW }}> / {formatTime(duration)}</Text>
+                                </Text>
+                            </Pressable>
+                            <View className="flex-1" />
+                            {/* the box (~214dp) has no room above its bar: "Skip" sits in the row, beside the size button */}
+                            {!!box && !!skipSegment && !autoSkip && countdown === null && (
+                                <Pressable accessibilityRole="button" onPress={() => seekTo(skipSegment.end)} hitSlop={6}
+                                    className="mr-1 justify-center rounded-full border border-white/25 bg-black/60 px-3 active:bg-black/80" style={{ height: 36 }}>
+                                    <Text numberOfLines={1} className="text-[13px] font-semibold text-white">{t(`Skip ${skipSegment.label}`, `${skipSegment.label} überspringen`)}</Text>
+                                </Pressable>
+                            )}
+                            {/* r22: on every device (tablets too): fullscreen <-> the box on the anime page (else the mini player) */}
+                            <BarButton label={fullscreen ? t("Exit fullscreen", "Vollbild beenden") : t("Fullscreen", "Vollbild")} onPress={toggleFullscreen}>
+                                {fullscreen ? <Minimize size={barIcon} color="#fff" /> : <Maximize size={barIcon} color="#fff" />}
+                            </BarButton>
+                        </View>
+                        </BarSizeContext>
+                        <TimeBar
+                            timeStore={timeStore}
+                            duration={duration}
+                            pieces={barPieces}
+                            highlight={highlightSkips}
+                            track={vc.track}
+                            thumbSize={vc.thumb}
+                            onTouchDown={() => (playingAtBarTouch.current = playingRef.current)}
+                            onScrubStart={() => {
+                                if (hideTimer.current) clearTimeout(hideTimer.current)
+                                setBars(true)
+                            }}
+                            onScrubEnd={target => {
+                                if (target !== null) seekTo(target)
+                                // the seek never leaves a playing video paused (box, S22 4.4.0: tap → 0:01 and paused)
+                                if (playAfterBarSeek(playingAtBarTouch.current, target)) mpv.current?.play().catch(() => {})
+                                scheduleHide()
+                            }}
+                        />
+                    </Animated.View>
+                </>
+            )}
+            {closing && <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: "#000" }]} />}
+        </Animated.View>
+        </View>
+
+        {/* Menus over the whole window, also from the box (r22); above the bar and rail while open */}
+        <View ref={rootRef} collapsable={false} pointerEvents="box-none" style={[StyleSheet.absoluteFill, { zIndex: 60, elevation: menuOpen ? 60 : 0 }]}>
+            <CastSheet cast={playerCast} title={castTitle(animeTitle, title)} hasNext={playlist.hasNextEpisode} onNext={() => switchEpisode("next")} />
+
+            <PlayerMenu
+                open={menuOpen}
+                onOpenChange={setMenuOpen}
+                page={menuPage}
+                onPageChange={setMenuPage}
+                anchor={menuAnchor}
+                subtitleKind={playingSubKind}
+                tracks={tracks}
+                audioId={audioId}
+                subId={subId}
+                onAudio={track => selectAudio(track)}
+                onSubtitle={track => {
+                    // a translation is no language to remember for the next episode
+                    if (track && translation.translatedIds.has(track.id)) {
+                        selectSubtitle(track, false)
+                        return
+                    }
+                    if (track?.id !== subId) translation.onPick()
+                    selectSubtitle(track)
+                    // online streams also keep the web's per-anime subtitle preference (onSubtitlePreferenceChange)
+                    onlineEvents?.current?.subtitle(track ? { language: track.lang, label: track.title } : null)
+                }}
+                onTranslateSettings={translation.onSettingsChange}
+                speed={speed}
+                onSpeed={setSpeed}
+                qualities={online?.qualities}
+                quality={online?.quality}
+                qualityTexts={online?.qualityTexts}
+                onQuality={value => onlineEvents?.current?.quality(value)}
+                onSave={online?.download ? saveEpisode : undefined}
+                saving={saving}
+                onKeep={keepStream.onKeep}
+                keepState={keepStream.keepState}
+                onExternal={packageName => {
+                    if (!info?.streamUrl) return
+                    mpv.current?.pause().catch(() => {})
+                    setMenuOpen(false)
+                    // only main episodes move the progress; back in the app it asks "Mark episode N as watched?"
+                    const main = !info.episode?.type || info.episode.type === "main"
+                    void openWithWatchedAsk(mediaId && progressNumber && main ? { mediaId, episodeNumber: progressNumber } : null,
+                        () => openInPlayerApp(info.streamUrl, packageName))
+                }}
+            />
+        </View>
+    </>)
+}
+
+function KeepScreenOn() {
+    useKeepAwake("seanime-player")
+    return null
+}
+
+/** `--vc-btn` of the bar around the buttons (44dp, a tablet 48dp); the mini player keeps 44dp */
+const BarSizeContext = React.createContext(44)
+/** PL5 6: the top row's icons get the centre's quiet dark disc (0fbe912c), so they read on a bright scene; no blur */
+const BarDiscContext = React.createContext(false)
+
+function BarButton({ label, onPress, children }: { label: string, onPress: (button: ViewRef | null) => void, children: React.ReactNode }) {
+    const ref = React.useRef<ViewRef>(null)
+    const size = React.use(BarSizeContext)
+    const disc = React.use(BarDiscContext)
+    return (
+        <Pressable
+            ref={ref}
+            accessibilityRole="button"
+            accessibilityLabel={label}
+            onPress={() => onPress(ref.current)}
+            hitSlop={barButtonHitSlop(size)}
+            className={disc ? "items-center justify-center rounded-full bg-black/30 active:bg-black/45" : "items-center justify-center rounded-full active:bg-white/15"}
+            style={({ pressed }) => ({ width: size, height: size, transform: [{ scale: pressed ? 0.92 : 1 }] })}
+        >
+            {children}
+        </Pressable>
+    )
+}
+
+// Material "replay" / "forward" arrows with the seconds inside (media-core-control-bar.tsx)
+const SEEK_BACK_PATH = "M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"
+const SEEK_FORWARD_PATH = "M18 13c0 3.31-2.69 6-6 6s-6-2.69-6-6 2.69-6 6-6v4l5-5-5-5v4c-4.42 0-8 3.58-8 8s3.58 8 8 8 8-3.58 8-8h-2z"
+
+function CenterSeek({ seconds, size, onSeek }: { seconds: number, size: number, onSeek: (seconds: number) => void }) {
+    const t = useTr()
+    const back = seconds < 0
+    return (
+        <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={back ? t(`Back ${-seconds} seconds`, `${-seconds} Sekunden zurück`) : t(`Forward ${seconds} seconds`, `${seconds} Sekunden vor`)}
+            onPress={() => onSeek(seconds)}
+            // PL2: a quiet dark disc keeps the white arrow readable on a bright scene (the play button has its own)
+            className="items-center justify-center rounded-full bg-black/30 active:bg-black/45"
+            style={({ pressed }) => ({ width: size, height: size, transform: [{ scale: pressed ? 0.92 : 1 }] })}
+        >
+            <Svg width={size * 0.64} height={size * 0.64} viewBox="0 0 24 24">
+                <Path d={back ? SEEK_BACK_PATH : SEEK_FORWARD_PATH} fill="#fff" />
+                <SvgText x="12" y="15.4" fontSize="6.5" fontWeight="700" fill="#fff" textAnchor="middle">{Math.abs(seconds)}</SvgText>
+            </Svg>
+        </Pressable>
+    )
+}
+
+function PlayPauseIcon({ playing, size }: { playing: boolean, size: number }) {
+    return (
+        <Svg width={size} height={size} viewBox="0 0 24 24">
+            {playing
+                ? <><Path d="M7.25 5h1.75a1.25 1.25 0 0 1 1.25 1.25v11.5A1.25 1.25 0 0 1 9 19H7.25A1.25 1.25 0 0 1 6 17.75V6.25A1.25 1.25 0 0 1 7.25 5z" fill="#fff" /><Path d="M15 5h1.75A1.25 1.25 0 0 1 18 6.25v11.5A1.25 1.25 0 0 1 16.75 19H15a1.25 1.25 0 0 1-1.25-1.25V6.25A1.25 1.25 0 0 1 15 5z" fill="#fff" /></>
+                : <Path d="M8.5 5.65v12.7a1 1 0 0 0 1.53.85l10.16-6.35a1 1 0 0 0 0-1.7L10.03 4.8a1 1 0 0 0-1.53.85z" fill="#fff" />}
+        </Svg>
+    )
+}
+
+/**
+ * The time bar (video-core-time-range.tsx): scrubs only after 10 px sideways; a cancelled touch never moves the video.
+ * `.vc-time-range`: 44dp to touch, `--vc-track` high, the thumb `--vc-thumb` (1.35× while scrubbing), half a thumb + 4dp
+ * in from the bar's sides.
+ */
+/** The time beside the bar, drawn again only when its text changes */
+function LiveTimeText({ timeStore, duration, remainingMode }: { timeStore: PlayerTimeStore, duration: number, remainingMode: boolean }) {
+    return usePlayerTime(timeStore, time => remainingMode ? `-${formatTime(duration - time.position)}` : formatTime(time.position))
+}
+
+function LiveMiniPlayer({ timeStore, duration, ...props }: Omit<React.ComponentProps<typeof MiniPlayer>, "progress"> & { timeStore: PlayerTimeStore, duration: number }) {
+    const progress = usePlayerTime(timeStore, time => progressFraction(time.position, duration))
+    return <MiniPlayer progress={progress} {...props} />
+}
+
+/**
+ * PL2 performance: the bar's progress, buffer, thumb and scrub label move on the UI thread (shared values), so neither the
+ * player's 500 ms ticks nor a drag draw it again in React; only the scrub label's text changes, once per second shown.
+ */
+function TimeBar({ timeStore, duration, pieces, highlight, track, thumbSize, onTouchDown, onScrubStart, onScrubEnd }: {
+    timeStore: PlayerTimeStore
+    duration: number
+    pieces: TimeBarPiece[]
+    highlight: boolean
+    track: number
+    thumbSize: number
+    onTouchDown: () => void
+    onScrubStart: () => void
+    onScrubEnd: (target: number | null) => void
+}) {
+    const colors = useThemeColors()
+    const t = useTr()
+    // Touch moves arrive faster than React re-renders: the handlers read the latest state from the ref (with only the
+    // state, the first moves saw "idle" and a drag never scrubbed – S22)
+    const scrubRef = React.useRef<ScrubState>(SCRUB_IDLE)
+    const width = React.useRef(0)
+    const barWidth = useSharedValue(0)
+    const position = useSharedValue(timeStore.get().position)
+    const buffered = useSharedValue(timeStore.get().buffered)
+    const scrubbing = useSharedValue(0)
+    const scrubRatio = useSharedValue(0)
+    const [label, setLabel] = React.useState<string | null>(null)
+    const labelRef = React.useRef<string | null>(null)
+    const showLabel = (text: string | null) => {
+        if (text === labelRef.current) return
+        labelRef.current = text
+        setLabel(text)
+    }
+    React.useEffect(() => {
+        const read = () => {
+            const time = timeStore.get()
+            position.set(time.position)
+            buffered.set(time.buffered)
+        }
+        read()
+        return timeStore.subscribe(read)
+    }, [timeStore, position, buffered])
+    // TalkBack: the value in 10 s steps (a value per tick would announce all the time)
+    const spoken = usePlayerTime(timeStore, time => Math.floor(time.position / 10) * 10)
+    const setScrub = (next: ScrubState) => {
+        scrubRef.current = next
+        if (next.phase === "scrubbing") {
+            scrubRatio.set(next.ratio)
+            scrubbing.set(1)
+            showLabel(formatTime(next.ratio * duration))
+        } else {
+            scrubbing.set(0)
+            showLabel(null)
+        }
+    }
+    const step = (seconds: number) => {
+        if (duration <= 0) return
+        onTouchDown()
+        onScrubEnd(Math.min(duration, Math.max(0, timeStore.get().position + seconds)))
+    }
+    const thumbStyle = useAnimatedStyle(() => {
+        const on = scrubbing.get() === 1
+        const ratio = on ? scrubRatio.get() : duration > 0 ? Math.min(1, Math.max(0, position.get() / duration)) : 0
+        return { transform: [{ translateX: ratio * barWidth.get() - thumbSize / 2 }, { scale: on ? 1.35 : 1 }] }
+    }, [duration, thumbSize])
+    const labelStyle = useAnimatedStyle(() => ({
+        transform: [{ translateX: scrubRatio.get() * barWidth.get() - 28 }],
+    }))
+
+    return (
+        <View
+            className="h-11 justify-center"
+            style={{ marginHorizontal: thumbSize / 2 + 4 }}
+            onLayout={e => {
+                width.current = e.nativeEvent.layout.width
+                barWidth.set(e.nativeEvent.layout.width)
+            }}
+            onStartShouldSetResponder={() => duration > 0}
+            onResponderTerminationRequest={() => scrubRef.current.phase !== "scrubbing"}
+            onResponderGrant={e => {
+                onTouchDown()
+                setScrub(scrubDown(e.nativeEvent.locationX, e.nativeEvent.locationY))
+            }}
+            onResponderMove={e => {
+                const current = scrubRef.current
+                const next = scrubMove(current, e.nativeEvent.locationX, e.nativeEvent.locationY, width.current)
+                if (next.phase === "scrubbing" && current.phase !== "scrubbing") onScrubStart()
+                setScrub(next)
+            }}
+            onResponderRelease={e => {
+                const target = scrubUp(scrubRef.current, e.nativeEvent.locationX, width.current, duration)
+                setScrub(SCRUB_IDLE)
+                onScrubEnd(target)
+            }}
+            onResponderTerminate={() => {
+                setScrub(SCRUB_IDLE)
+                onScrubEnd(null)
+            }}
+            accessibilityRole="adjustable"
+            accessibilityLabel={t("Playback position", "Wiedergabeposition")}
+            accessibilityValue={{ min: 0, max: Math.round(duration), now: spoken, text: `${formatTime(spoken)} / ${formatTime(duration)}` }}
+            accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
+            onAccessibilityAction={e => step(e.nativeEvent.actionName === "increment" ? 10 : -10)}
+        >
+            {/* one rounded piece per chapter, 3 px apart (MediaCoreTimeRangeSegment): track, buffer, progress */}
+            <View pointerEvents="none" className="flex-row" style={{ height: track }}>
+                {pieces.map((piece, i) => (
+                    <TimeBarPieceView key={piece.start} piece={piece} first={i === 0} duration={duration} highlight={highlight}
+                        position={position} buffered={buffered} scrubbing={scrubbing} scrubRatio={scrubRatio} accent={colors.smAccent} />
+                ))}
+            </View>
+            <Animated.View pointerEvents="none" className="absolute left-0 rounded-full"
+                style={[{ width: thumbSize, height: thumbSize, backgroundColor: colors.smAccent }, thumbStyle]} />
+            {label !== null && (
+                <Animated.View pointerEvents="none" className="absolute left-0 rounded-md bg-black/70 px-2 py-1" style={[{ bottom: 40 }, labelStyle]}>
+                    <Text className="text-sm text-white">{label}</Text>
+                </Animated.View>
+            )}
+        </View>
+    )
+}
+
+/** A chapter's piece of the time bar: its buffer and progress fills scale on the UI thread (no width, no layout) */
+function TimeBarPieceView({ piece, first, duration, highlight, position, buffered, scrubbing, scrubRatio, accent }: {
+    piece: TimeBarPiece, first: boolean, duration: number, highlight: boolean, accent: string
+    position: SharedValue<number>, buffered: SharedValue<number>, scrubbing: SharedValue<number>, scrubRatio: SharedValue<number>
+}) {
+    const span = Math.max(piece.end - piece.start, 0.001)
+    const total = Math.max(duration, 0.001)
+    const bufferStyle = useAnimatedStyle(() => {
+        const ratio = duration > 0 ? Math.min(1, buffered.get() / duration) : 0
+        return { transform: [{ scaleX: Math.min(1, Math.max(0, (ratio * total - piece.start) / span)) }] }
+    }, [duration, piece.start, span, total])
+    const progressStyle = useAnimatedStyle(() => {
+        const ratio = scrubbing.get() === 1 ? scrubRatio.get() : duration > 0 ? position.get() / duration : 0
+        return { transform: [{ scaleX: Math.min(1, Math.max(0, (ratio * total - piece.start) / span)) }] }
+    }, [duration, piece.start, span, total])
+    return (
+        <View className="h-full overflow-hidden rounded-lg"
+            style={{ flexGrow: duration > 0 ? span : 1, flexBasis: 0, marginLeft: first ? 0 : 3,
+                backgroundColor: highlight && piece.skip ? "rgba(253, 230, 138, 0.55)" : "rgba(255, 255, 255, 0.25)" }}>
+            <Animated.View className="absolute inset-0 bg-white/25" style={[FILL_FROM_LEFT, bufferStyle]} />
+            <Animated.View className="absolute inset-0" style={[FILL_FROM_LEFT, { backgroundColor: accent }, progressStyle]} />
+        </View>
+    )
+}
+
+const FILL_FROM_LEFT = { transformOrigin: "left center" } as const
+
+/**
+ * The mini player around the picture (r21): the picture and titles open the player, play/pause and × sit beside them as
+ * their own 44dp buttons (before, they were nested in the "open" press area over the video, and a tap that slipped off
+ * them opened the player), a progress line runs along the bottom edge. Phone: one row docked above the navigation bar;
+ * tablet: the row under the picture. Only the buttons and the picture take touches; the page beside the card stays usable.
+ */
+function MiniPlayer({ frame, title, subtitle, playing, loading, error, progress, onExpand, onPlay, onClose }: {
+    frame: MiniFrame, title: string, subtitle: string, playing: boolean, loading: boolean, error: string | null, progress: number,
+    onExpand: () => void, onPlay: () => void, onClose: () => void
+}) {
+    const colors = useThemeColors()
+    const t = useTr()
+    const bar = frame.kind === "bar"
+    const pad = bar ? MINI_BAR.pad : MINI_CARD.pad
+    // the row of titles and buttons: right of the picture on a phone, under it on a tablet
+    const row = bar
+        ? { left: pad + frame.video.width + 10, top: 0, right: 4, height: frame.height }
+        : { left: 12, top: pad + frame.video.height, right: 4, height: MINI_CARD.rowHeight }
+    return (
+        <>
+            <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t("Open player", "Player öffnen")}
+                onPress={onExpand}
+                className="absolute inset-0 active:bg-white/5"
+            />
+            {loading && (
+                <View pointerEvents="none" className="absolute items-center justify-center" style={{ left: pad, top: pad, width: frame.video.width, height: frame.video.height }}>
+                    <ActivityIndicator color="#fff" size="small" />
+                </View>
+            )}
+            <View pointerEvents="box-none" className="absolute flex-row items-center" style={row}>
+                <View pointerEvents="none" className="min-w-0 flex-1 justify-center pr-1">
+                    {!!title && <Text numberOfLines={1} className="text-[14px] font-semibold" style={{ color: colors.smText }}>{title}</Text>}
+                    {!!(error || subtitle) && (
+                        <Text numberOfLines={1} className="text-[12px]" style={{ color: error ? colors.smDanger : colors.smTextMuted }}>{error || subtitle}</Text>
+                    )}
+                </View>
+                <BarSizeContext value={44}>
+                    {!error && (
+                        <BarButton label={playing ? t("Pause", "Pause") : t("Play", "Abspielen")} onPress={onPlay}>
+                            <PlayPauseIcon playing={playing} size={24} />
+                        </BarButton>
+                    )}
+                    <BarButton label={t("Close player", "Player schließen")} onPress={onClose}><X size={22} color="#fff" /></BarButton>
+                </BarSizeContext>
+            </View>
+            <View pointerEvents="none" className="absolute bottom-0 left-0 right-0" style={{ height: 2, backgroundColor: colors.smLine }}>
+                <View style={{ height: 2, width: `${progress * 100}%`, backgroundColor: colors.smAccent }} />
+            </View>
+        </>
+    )
+}
+
+/** Whether a screen reader (TalkBack) is on, kept up to date */
+function useScreenReader() {
+    const [on, setOn] = React.useState(false)
+    React.useEffect(() => {
+        let live = true
+        AccessibilityInfo.isScreenReaderEnabled().then(enabled => live && setOn(enabled)).catch(() => {})
+        const sub = AccessibilityInfo.addEventListener("screenReaderChanged", setOn)
+        return () => {
+            live = false
+            sub.remove()
+        }
+    }, [])
+    return on
+}
+
+/** How long close() waits for mpv to drop its surface before the player unmounts anyway. */
+const EXIT_WAIT_MS = 1000
+
+function wait(ms: number) {
+    return new Promise<void>(resolve => setTimeout(resolve, ms))
+}
+
+type RouteSnapshot = { pathname: string, id: string | undefined }
+
+/** Follows the route for the player without re-rendering it: only this empty component renders on a navigation. */
+function RouteProbe({ intoRef }: { intoRef: React.RefObject<RouteSnapshot> }) {
+    const pathname = usePathname()
+    const { id } = useGlobalSearchParams<{ id?: string }>()
+    React.useEffect(() => {
+        intoRef.current = { pathname, id }
+    }, [intoRef, pathname, id])
+    return null
+}

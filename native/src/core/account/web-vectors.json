@@ -1,0 +1,3880 @@
+{
+  "about": "Written by web-vectors.test.ts from the app's own functions. hex = lower case hex, b64 = Base64url without padding. See the comment at the top of that file for the layout.",
+  "input": {
+    "password": "correct horse battery staple",
+    "passwordUnnormalized": "Ｃorrect　horse ① staple",
+    "salt": "000102030405060708090a0b0c0d0e0f",
+    "kdf": {
+      "alg": "argon2id",
+      "m": 65536,
+      "t": 3,
+      "p": 1
+    },
+    "userId": "6f1c2c1e-0d7b-4c3a-9a51-2f0e7d4b8a10",
+    "dekId": "dek-web-vector-1",
+    "dek": "6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80818283",
+    "wrapNonce": "c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+    "recoveryBytes": "32333435363738393a3b3c3d3e3f4041",
+    "recoveryWrapNonce": "dcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3",
+    "devicePub": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "packageNonce": "0708090a0b0c0d0e0f101112131415161718191a1b1c1d1e",
+    "editedNonce": "4d4e4f505152535455565758595a5b5c5d5e5f6061626364",
+    "version": 7,
+    "times": {
+      "previous": 1794992400000,
+      "base": 1795113000000,
+      "web": 1795176000000
+    }
+  },
+  "keys": {
+    "authKeyHex": "143f76ed24e20feff9746262100a3ead58628794c3b4dc82089f367091078272",
+    "authKey": "FD927STiD-_5dGJiEAo-rVhih5TDtNyCCJ82cJEHgnI",
+    "encKeyHex": "157dd51a524dbc06aef35d32469aa4df896bb941f2f37657f99dd08f5ab1461e",
+    "wrappedDek": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7fTGssyrq8isguPKvgAH1P4sK6_xCiXQoTxbrFSQjKphO6nDbqhK0eBSCNoQiQ3mH9",
+    "dekProof": "4_3HU_WTv9vc71Gc_h93pfn_DrY8ha9a0wPFfaP5crQ",
+    "deviceMac": "_vJWQUy9j6LaE4xQNv8VXMHmWWz16p4jjKQMaEaJAt4",
+    "recoveryCode": "GIZTINJWG44DSOR3HQ6T4P2AIE",
+    "recoveryCodeAlternateWriting": "gizti-njwg4-4dsor-3hq6t-4p2ai-e",
+    "recoveryKeyHex": "6fbb13452d50219b81800e21c9030f3ea15c7be96c2a0bdc54cba0b57fe40d7b",
+    "recoveryProof": "rn6x134yf9Dzrh7yFmcdlD0xeRZgvrKgIzx2g_iG-0s",
+    "recoveryWrappedDek": "3N3e3-Dh4uPk5ebn6Onq6-zt7u_w8fLzbW6Ds2fYU9N9GzoSkRayBBPPNTqbyYt5tk6A9lBpBvdX3lXPIK3MqfUFMKOVJ02O",
+    "passwordUnnormalizedAuthKey": "WpVsWqosDygwi3pWnbJ4J4cu-fTKOIjNca5xTWJm6ls",
+    "passwordUnnormalizedNfkc": "Correct horse 1 staple"
+  },
+  "package": {
+    "object": {
+      "format": "seanime-mobile-backup",
+      "formatVersion": 1,
+      "appVersion": "4.2.0",
+      "createdAt": "2026-11-19T18:30:00.000Z",
+      "tables": {
+        "settings": [
+          {
+            "section": "library",
+            "content": {
+              "libraryPath": "/storage/emulated/0/Anime",
+              "libraryPaths": [
+                "/storage/emulated/0/Anime",
+                "/storage/emulated/0/Movies"
+              ],
+              "autoUpdateProgress": true,
+              "autoScan": true,
+              "refreshLibraryOnStart": false,
+              "enableOnlinestream": true,
+              "torrentProvider": "animetosho",
+              "defaultPlaybackSource": "onlinestream",
+              "enableManga": true,
+              "disableUpdateCheck": false
+            },
+            "changedAt": 1795113000000
+          },
+          {
+            "section": "torrent",
+            "content": {
+              "defaultTorrentClient": "qbittorrent",
+              "qbittorrentPassword": "test-qbit-pass",
+              "seanimeDownloadLimit": 0,
+              "seanimeUploadLimit": 512,
+              "seanimeMaxActiveDownloads": 3
+            },
+            "changedAt": 1794992400000
+          },
+          {
+            "section": "anilist",
+            "content": {
+              "hideAudienceScore": false,
+              "enableAdultContent": false,
+              "blurAdultContent": true,
+              "disableCacheLayer": false
+            },
+            "changedAt": 1794992400000
+          },
+          {
+            "section": "manga",
+            "content": {
+              "defaultMangaProvider": "mangapill",
+              "mangaAutoUpdateProgress": true
+            },
+            "changedAt": 1794992400000
+          },
+          {
+            "section": "nakama",
+            "content": {
+              "enabled": false,
+              "username": "test-user",
+              "isHost": false,
+              "remoteServerURL": "",
+              "remoteServerPassword": "test-nakama-pass"
+            },
+            "changedAt": 1794992400000
+          }
+        ],
+        "appearance": [
+          {
+            "id": 1,
+            "content": {
+              "showAnimeUnwatchedCount": true,
+              "showMangaUnreadCount": false,
+              "hideAnimeSpoilers": false,
+              "continueWatchingDefaultSorting": "TITLE",
+              "libraryScreenCustomBannerPosition": "50% 50%",
+              "libraryScreenCustomBannerOpacity": 50
+            },
+            "createdAt": 1794992400000,
+            "changedAt": 1794992400000
+          }
+        ],
+        "homeItems": [
+          {
+            "position": 0,
+            "itemId": "continue-watching",
+            "kind": "builtin",
+            "schemaVersion": 1,
+            "options": null
+          },
+          {
+            "position": 1,
+            "itemId": "my-lists",
+            "kind": "builtin",
+            "schemaVersion": 1,
+            "options": null
+          }
+        ],
+        "watchPositions": [
+          {
+            "mediaId": 21,
+            "kind": "onlinestream",
+            "episodeNumber": 3,
+            "positionSeconds": 600,
+            "durationSeconds": 1400,
+            "filepath": "",
+            "addedAt": 1794992400000,
+            "changedAt": 1794992400000,
+            "expiresAt": null
+          }
+        ],
+        "extensionConfigs": [
+          {
+            "id": "ext-a",
+            "version": 1,
+            "values": {
+              "language": "de",
+              "apiKey": "test-ext-key"
+            },
+            "origin": "core",
+            "changedAt": 1794992400000
+          }
+        ],
+        "sandboxSettings": [],
+        "onlinestreamMappings": [],
+        "mediaserverMappings": [],
+        "mangaMappings": [],
+        "mangaPreferences": [],
+        "offlineSettings": [
+          {
+            "id": 1,
+            "wifiOnly": true,
+            "changedAt": 1794992400000
+          }
+        ],
+        "silencedAnime": [
+          {
+            "anilistId": 5114,
+            "createdAt": 1794992400000,
+            "updatedAt": 1794992400000
+          }
+        ],
+        "metadataParents": [],
+        "playlists": [
+          {
+            "dbId": 1,
+            "name": "Evening",
+            "episodes": [],
+            "createdAt": 1794992400000,
+            "updatedAt": 1794992400000
+          },
+          {
+            "dbId": 2,
+            "name": "Evening",
+            "episodes": [
+              {
+                "ep": 1
+              }
+            ],
+            "createdAt": 1794992400000,
+            "updatedAt": 1794992400000
+          }
+        ],
+        "torrentKept": [
+          {
+            "key": "settings",
+            "content": {
+              "enabled": true,
+              "autoSelect": true,
+              "preferredResolution": "1080",
+              "preloadNextStream": false,
+              "includeInLibrary": false,
+              "stopSeedingWhenFinished": true
+            },
+            "changedAt": 1794992400000
+          },
+          {
+            "key": "debrid-settings",
+            "content": {
+              "enabled": false,
+              "provider": "torbox",
+              "streamAutoSelect": true,
+              "streamPreferredResolution": "1080",
+              "includeDebridStreamInLibrary": false
+            },
+            "changedAt": 1794992400000
+          }
+        ]
+      },
+      "extensions": {
+        "files": {
+          "ext-a.json": "{\"id\":\"ext-a\",\"name\":\"A\",\"version\":\"1.0.0\",\"type\":\"onlinestream-provider\",\"language\":\"typescript\",\"payload\":\"class Provider {}\"}"
+        },
+        "disabled": []
+      },
+      "localLists": null,
+      "preferences": {
+        "sea-media-core-preferences": "{\"autoNext\":true,\"autoPlay\":true,\"skipOpening\":false}",
+        "sea-video-core-settings": "{\"showChapterMarkers\":true,\"preferredSubtitleLanguage\":\"eng\"}",
+        "seanime-mobile-airing-notifications": "\"true\"",
+        "seanime-mobile-chapter-notifications": "\"true\""
+      },
+      "secrets": {
+        "seanime-core.account-token": "test-anilist-token",
+        "seanime-core-debrid-api-key": "test-debrid-key",
+        "seanime-nakama-host-password": "test-nakama-host-pass"
+      },
+      "stamps": {
+        "changed": {
+          "t/settings/library": 1795113000000,
+          "f/t/settings/library\u001flibraryPath": 1794992400000,
+          "f/t/settings/library\u001flibraryPaths": 1794992400000,
+          "f/t/settings/library\u001fautoUpdateProgress": 1794992400000,
+          "f/t/settings/library\u001fautoScan": 1795113000000,
+          "f/t/settings/library\u001frefreshLibraryOnStart": 1794992400000,
+          "f/t/settings/library\u001fenableOnlinestream": 1794992400000,
+          "f/t/settings/library\u001ftorrentProvider": 1794992400000,
+          "f/t/settings/library\u001fdefaultPlaybackSource": 1794992400000,
+          "f/t/settings/library\u001fenableManga": 1794992400000,
+          "f/t/settings/library\u001fdisableUpdateCheck": 1794992400000,
+          "t/settings/torrent": 1794992400000,
+          "f/t/settings/torrent\u001fdefaultTorrentClient": 1794992400000,
+          "f/t/settings/torrent\u001fqbittorrentPassword": 1794992400000,
+          "f/t/settings/torrent\u001fseanimeDownloadLimit": 1794992400000,
+          "f/t/settings/torrent\u001fseanimeUploadLimit": 1794992400000,
+          "f/t/settings/torrent\u001fseanimeMaxActiveDownloads": 1794992400000,
+          "t/settings/anilist": 1794992400000,
+          "f/t/settings/anilist\u001fhideAudienceScore": 1794992400000,
+          "f/t/settings/anilist\u001fenableAdultContent": 1794992400000,
+          "f/t/settings/anilist\u001fblurAdultContent": 1794992400000,
+          "f/t/settings/anilist\u001fdisableCacheLayer": 1794992400000,
+          "t/settings/manga": 1794992400000,
+          "f/t/settings/manga\u001fdefaultMangaProvider": 1794992400000,
+          "f/t/settings/manga\u001fmangaAutoUpdateProgress": 1794992400000,
+          "t/settings/nakama": 1794992400000,
+          "f/t/settings/nakama\u001fenabled": 1794992400000,
+          "f/t/settings/nakama\u001fusername": 1794992400000,
+          "f/t/settings/nakama\u001fisHost": 1794992400000,
+          "f/t/settings/nakama\u001fremoteServerURL": 1794992400000,
+          "f/t/settings/nakama\u001fremoteServerPassword": 1794992400000,
+          "t/appearance/1": 1794992400000,
+          "f/t/appearance/1\u001fshowAnimeUnwatchedCount": 1794992400000,
+          "f/t/appearance/1\u001fshowMangaUnreadCount": 1794992400000,
+          "f/t/appearance/1\u001fhideAnimeSpoilers": 1794992400000,
+          "f/t/appearance/1\u001fcontinueWatchingDefaultSorting": 1794992400000,
+          "f/t/appearance/1\u001flibraryScreenCustomBannerPosition": 1794992400000,
+          "f/t/appearance/1\u001flibraryScreenCustomBannerOpacity": 1794992400000,
+          "t/watchPositions/21": 1794992400000,
+          "t/extensionConfigs/ext-a": 1794992400000,
+          "f/t/extensionConfigs/ext-a\u001flanguage": 1794992400000,
+          "f/t/extensionConfigs/ext-a\u001fapiKey": 1794992400000,
+          "t/offlineSettings/1": 1794992400000,
+          "t/silencedAnime/5114": 1794992400000,
+          "t/playlists/Evening": 1794992400000,
+          "t/playlists/Evening#2": 1794992400000,
+          "t/torrentKept/settings": 1794992400000,
+          "t/torrentKept/debrid-settings": 1794992400000,
+          "t/homeItems": 0,
+          "x/ext-a.json": 0,
+          "p/sea-media-core-preferences": 0,
+          "f/p/sea-media-core-preferences\u001fautoNext": 0,
+          "f/p/sea-media-core-preferences\u001fautoPlay": 1795113000000,
+          "f/p/sea-media-core-preferences\u001fskipOpening": 0,
+          "p/sea-video-core-settings": 0,
+          "f/p/sea-video-core-settings\u001fshowChapterMarkers": 0,
+          "f/p/sea-video-core-settings\u001fpreferredSubtitleLanguage": 0,
+          "p/seanime-mobile-airing-notifications": 0,
+          "p/seanime-mobile-chapter-notifications": 0,
+          "s/seanime-core.account-token": 0,
+          "s/seanime-core-debrid-api-key": 0,
+          "s/seanime-nakama-host-password": 0
+        },
+        "deleted": {
+          "t/playlists/Morning": 1795113000000,
+          "p/sea-search-recent": 1795113000000
+        }
+      }
+    },
+    "parts": [
+      "t/settings/library",
+      "f/t/settings/library\u001flibraryPath",
+      "f/t/settings/library\u001flibraryPaths",
+      "f/t/settings/library\u001fautoUpdateProgress",
+      "f/t/settings/library\u001fautoScan",
+      "f/t/settings/library\u001frefreshLibraryOnStart",
+      "f/t/settings/library\u001fenableOnlinestream",
+      "f/t/settings/library\u001ftorrentProvider",
+      "f/t/settings/library\u001fdefaultPlaybackSource",
+      "f/t/settings/library\u001fenableManga",
+      "f/t/settings/library\u001fdisableUpdateCheck",
+      "t/settings/torrent",
+      "f/t/settings/torrent\u001fdefaultTorrentClient",
+      "f/t/settings/torrent\u001fqbittorrentPassword",
+      "f/t/settings/torrent\u001fseanimeDownloadLimit",
+      "f/t/settings/torrent\u001fseanimeUploadLimit",
+      "f/t/settings/torrent\u001fseanimeMaxActiveDownloads",
+      "t/settings/anilist",
+      "f/t/settings/anilist\u001fhideAudienceScore",
+      "f/t/settings/anilist\u001fenableAdultContent",
+      "f/t/settings/anilist\u001fblurAdultContent",
+      "f/t/settings/anilist\u001fdisableCacheLayer",
+      "t/settings/manga",
+      "f/t/settings/manga\u001fdefaultMangaProvider",
+      "f/t/settings/manga\u001fmangaAutoUpdateProgress",
+      "t/settings/nakama",
+      "f/t/settings/nakama\u001fenabled",
+      "f/t/settings/nakama\u001fusername",
+      "f/t/settings/nakama\u001fisHost",
+      "f/t/settings/nakama\u001fremoteServerURL",
+      "f/t/settings/nakama\u001fremoteServerPassword",
+      "t/appearance/1",
+      "f/t/appearance/1\u001fshowAnimeUnwatchedCount",
+      "f/t/appearance/1\u001fshowMangaUnreadCount",
+      "f/t/appearance/1\u001fhideAnimeSpoilers",
+      "f/t/appearance/1\u001fcontinueWatchingDefaultSorting",
+      "f/t/appearance/1\u001flibraryScreenCustomBannerPosition",
+      "f/t/appearance/1\u001flibraryScreenCustomBannerOpacity",
+      "t/watchPositions/21",
+      "t/extensionConfigs/ext-a",
+      "f/t/extensionConfigs/ext-a\u001flanguage",
+      "f/t/extensionConfigs/ext-a\u001fapiKey",
+      "t/offlineSettings/1",
+      "t/silencedAnime/5114",
+      "t/playlists/Evening",
+      "t/playlists/Evening#2",
+      "t/torrentKept/settings",
+      "t/torrentKept/debrid-settings",
+      "t/homeItems",
+      "x/ext-a.json",
+      "p/sea-media-core-preferences",
+      "f/p/sea-media-core-preferences\u001fautoNext",
+      "f/p/sea-media-core-preferences\u001fautoPlay",
+      "f/p/sea-media-core-preferences\u001fskipOpening",
+      "p/sea-video-core-settings",
+      "f/p/sea-video-core-settings\u001fshowChapterMarkers",
+      "f/p/sea-video-core-settings\u001fpreferredSubtitleLanguage",
+      "p/seanime-mobile-airing-notifications",
+      "p/seanime-mobile-chapter-notifications",
+      "s/seanime-core.account-token",
+      "s/seanime-core-debrid-api-key",
+      "s/seanime-nakama-host-password"
+    ],
+    "partValues": {
+      "t/settings/library": {
+        "section": "library",
+        "changedAt": 1795113000000
+      },
+      "f/t/settings/library\u001flibraryPath": "/storage/emulated/0/Anime",
+      "f/t/settings/library\u001flibraryPaths": [
+        "/storage/emulated/0/Anime",
+        "/storage/emulated/0/Movies"
+      ],
+      "f/t/settings/library\u001fautoUpdateProgress": true,
+      "f/t/settings/library\u001fautoScan": true,
+      "f/t/settings/library\u001frefreshLibraryOnStart": false,
+      "f/t/settings/library\u001fenableOnlinestream": true,
+      "f/t/settings/library\u001ftorrentProvider": "animetosho",
+      "f/t/settings/library\u001fdefaultPlaybackSource": "onlinestream",
+      "f/t/settings/library\u001fenableManga": true,
+      "f/t/settings/library\u001fdisableUpdateCheck": false,
+      "t/settings/torrent": {
+        "section": "torrent",
+        "changedAt": 1794992400000
+      },
+      "f/t/settings/torrent\u001fdefaultTorrentClient": "qbittorrent",
+      "f/t/settings/torrent\u001fqbittorrentPassword": "test-qbit-pass",
+      "f/t/settings/torrent\u001fseanimeDownloadLimit": 0,
+      "f/t/settings/torrent\u001fseanimeUploadLimit": 512,
+      "f/t/settings/torrent\u001fseanimeMaxActiveDownloads": 3,
+      "t/settings/anilist": {
+        "section": "anilist",
+        "changedAt": 1794992400000
+      },
+      "f/t/settings/anilist\u001fhideAudienceScore": false,
+      "f/t/settings/anilist\u001fenableAdultContent": false,
+      "f/t/settings/anilist\u001fblurAdultContent": true,
+      "f/t/settings/anilist\u001fdisableCacheLayer": false,
+      "t/settings/manga": {
+        "section": "manga",
+        "changedAt": 1794992400000
+      },
+      "f/t/settings/manga\u001fdefaultMangaProvider": "mangapill",
+      "f/t/settings/manga\u001fmangaAutoUpdateProgress": true,
+      "t/settings/nakama": {
+        "section": "nakama",
+        "changedAt": 1794992400000
+      },
+      "f/t/settings/nakama\u001fenabled": false,
+      "f/t/settings/nakama\u001fusername": "test-user",
+      "f/t/settings/nakama\u001fisHost": false,
+      "f/t/settings/nakama\u001fremoteServerURL": "",
+      "f/t/settings/nakama\u001fremoteServerPassword": "test-nakama-pass",
+      "t/appearance/1": {
+        "id": 1,
+        "createdAt": 1794992400000,
+        "changedAt": 1794992400000
+      },
+      "f/t/appearance/1\u001fshowAnimeUnwatchedCount": true,
+      "f/t/appearance/1\u001fshowMangaUnreadCount": false,
+      "f/t/appearance/1\u001fhideAnimeSpoilers": false,
+      "f/t/appearance/1\u001fcontinueWatchingDefaultSorting": "TITLE",
+      "f/t/appearance/1\u001flibraryScreenCustomBannerPosition": "50% 50%",
+      "f/t/appearance/1\u001flibraryScreenCustomBannerOpacity": 50,
+      "t/watchPositions/21": {
+        "mediaId": 21,
+        "kind": "onlinestream",
+        "episodeNumber": 3,
+        "positionSeconds": 600,
+        "durationSeconds": 1400,
+        "filepath": "",
+        "addedAt": 1794992400000,
+        "changedAt": 1794992400000,
+        "expiresAt": null
+      },
+      "t/extensionConfigs/ext-a": {
+        "id": "ext-a",
+        "version": 1,
+        "origin": "core",
+        "changedAt": 1794992400000
+      },
+      "f/t/extensionConfigs/ext-a\u001flanguage": "de",
+      "f/t/extensionConfigs/ext-a\u001fapiKey": "test-ext-key",
+      "t/offlineSettings/1": {
+        "id": 1,
+        "wifiOnly": true,
+        "changedAt": 1794992400000
+      },
+      "t/silencedAnime/5114": {
+        "anilistId": 5114,
+        "createdAt": 1794992400000,
+        "updatedAt": 1794992400000
+      },
+      "t/playlists/Evening": {
+        "dbId": 1,
+        "name": "Evening",
+        "episodes": [],
+        "createdAt": 1794992400000,
+        "updatedAt": 1794992400000
+      },
+      "t/playlists/Evening#2": {
+        "dbId": 2,
+        "name": "Evening",
+        "episodes": [
+          {
+            "ep": 1
+          }
+        ],
+        "createdAt": 1794992400000,
+        "updatedAt": 1794992400000
+      },
+      "t/torrentKept/settings": {
+        "key": "settings",
+        "content": {
+          "enabled": true,
+          "autoSelect": true,
+          "preferredResolution": "1080",
+          "preloadNextStream": false,
+          "includeInLibrary": false,
+          "stopSeedingWhenFinished": true
+        },
+        "changedAt": 1794992400000
+      },
+      "t/torrentKept/debrid-settings": {
+        "key": "debrid-settings",
+        "content": {
+          "enabled": false,
+          "provider": "torbox",
+          "streamAutoSelect": true,
+          "streamPreferredResolution": "1080",
+          "includeDebridStreamInLibrary": false
+        },
+        "changedAt": 1794992400000
+      },
+      "t/homeItems": [
+        {
+          "position": 0,
+          "itemId": "continue-watching",
+          "kind": "builtin",
+          "schemaVersion": 1,
+          "options": null
+        },
+        {
+          "position": 1,
+          "itemId": "my-lists",
+          "kind": "builtin",
+          "schemaVersion": 1,
+          "options": null
+        }
+      ],
+      "x/ext-a.json": "{\"id\":\"ext-a\",\"name\":\"A\",\"version\":\"1.0.0\",\"type\":\"onlinestream-provider\",\"language\":\"typescript\",\"payload\":\"class Provider {}\"}",
+      "p/sea-media-core-preferences": "{}",
+      "f/p/sea-media-core-preferences\u001fautoNext": true,
+      "f/p/sea-media-core-preferences\u001fautoPlay": true,
+      "f/p/sea-media-core-preferences\u001fskipOpening": false,
+      "p/sea-video-core-settings": "{}",
+      "f/p/sea-video-core-settings\u001fshowChapterMarkers": true,
+      "f/p/sea-video-core-settings\u001fpreferredSubtitleLanguage": "eng",
+      "p/seanime-mobile-airing-notifications": "\"true\"",
+      "p/seanime-mobile-chapter-notifications": "\"true\"",
+      "s/seanime-core.account-token": "test-anilist-token",
+      "s/seanime-core-debrid-api-key": "test-debrid-key",
+      "s/seanime-nakama-host-password": "test-nakama-host-pass"
+    },
+    "nonce": "0708090a0b0c0d0e0f101112131415161718191a1b1c1d1e",
+    "binding": {
+      "userId": "6f1c2c1e-0d7b-4c3a-9a51-2f0e7d4b8a10",
+      "version": 7,
+      "dekId": "dek-web-vector-1"
+    },
+    "gzipHex": "1f8b0800000000000003a5595b6fdb3614fe2b8587bd45f125e9d6e42d4b3b2c68d20475b202abf7404b74cc5912358aca0541fefbbe4352126d538edc150860f1dcef3ceccb602155c6f4e0745072968b8c47999c8b94477316afaa6270e010fee4aa14321f9c8e0f06ac289acfc1f1e1e47004b45871a6797246ac26a3c92fd1781c8d4f6ec71f4e8f46a7a3d1e16834fa0b689acd535e0e4e5f204f6b91dfe3f777fa88b5e5978ab962ea9938ca5cf31cfc5eeac31ba6974019965a2a76cf873cab52123a1c0dcf4877107998c479276e0876251f04f4fb1b56565ade1509ce6f94bc57bc043fad2a6e21d398415bfbadf802e0e5a5157d9d4f3553507bc1d212509e93c9d7792a725e6a7829abe9205dc140b07f100957b0cc4440cb7229a15ec217ac4af54dca9e29185359a9980349faac6afe572cbf6735e344947466b53f5ff278e5b479855797c0b4711aff7af27e3c3e4264f0eff5c08f82536d3d0a4ea15b0b3b4f85391ffc3b17bac5f7be6e58593e4a95103fe81b11282a700834976d1fe5639e4a965c8a4c80d7a801dc15def1fbf1a4015cb1a73368f9d090222c475b761d9f9c4c8e037681452aca0dbb96f0fe5995c09c984f63a9e0e4b5d89d25b0fabcc677a0795aa975c09aefcf59bce497ec99c21a767d978a998964c8f126c65eb618cc42a429b0cdefb38e94ed2d3b672b966d08b73e40109de155c955ce50402eaaf40d0a51fe21e1d81a4bf14c6a3ee5ea81abbbaf9740068e7fb8991c56b44d8f5dfa52651605678a215aa67708f04057f25446fd3c9a22bfcb1f994620927359b52122b0f1e55d8e1aaa614e71930c443b2d24faa0820b1d840488bce2df88253ad7471b95a954d4c760c7edc5ede5a7b6074dd112797e5ea1cb64bfb13c87cdb214ced3ef473fbfc3df2eeceb82c5423f23fd1125bfbfae3964b7ab9632e3179a67b6cb168d7c90091c5f90fb6bbb22e32b32e560b0123981e6954801a37a851733e64f0159102b30ceab34a5346ab903da70cf9e23aa38aaf9bd99c200a353ed376b45c613c188f704048ee7664f2c442913fea5cae6542947078d72530e73a967fc42ae4b2ac5d64ec7701d461e025fd85903662c49f6f23bc43f1502d54790da0efe84e42433d12e16c24d3dca5c82445472a889c60d0f2cadec944c21a3c28c026242330bf5fe9923276cd110ed0a9fc80fa9c43d9c4ae14403db9d1525cb93b97c9ab6131887be0baf50622dc4381c550e0d3700544481a31b4c448e0910930d86f76241cc3d814dd93e8a85c0708449b63877ea8db880696207383171fd9cb201a3ec78579954a631861963e83240d90da3b9e5942e30786dea92a4644e42a0b0eb7d9f1e786e6bc5259ba3fa0105503b963ba6dc2eeee8c5056849e11f33d3cde5cfbc0014ec2875e8e2e7a2126efbde9d87a79814f5496182ac78f2959732ad5c5f1b8f3ed06d10409acd5f90a05377e7715d54e4715a25fc2277d7a50680c6574c39522dbfffb6e4f9ef2217253a77af09660d49f85c89247ac31e27ae68e728dc826aa07e6454a529ba6eaa3db759dd61b033eba351c19abc69e2cea90660d3224ce1530f323f4c7f38fca734d25e66a89bd9e074668f6783839949197374663e5d1f3127e3435cbccda97e2e2c925fe651ed048352b71a8346f865ac44a10dac4029209e0614a798d1efea7bc8bb97d7d9e0953a90bbf9c0c5dfc99c54c62cbdb4f5435db0ce18d716e8dac122d35a226a59d0c58392a194729440106ac2604fe83adc9e942b515c17a6567068dd6c6f971169272deb76d520be34fecf97acd0d4ced40aee6af935493dade65ae8145738cf299ca438fefeaec48402fb28971acd2c36138564c18be03aa319b241803c20f1dd14f01f6e658a93f38ca70c351973c8e2982e2c91962b6eaeea34085c1f7487ad3c63beab0b8c0e332c1c893ba59316dfddc296b8ca99ab58e086d6c08c929a6585d1d1a536fdd4c3dae1c37a9b5bdf35306187db48b36a341a634e78abde466feb454553bc2f5968c7db8bd8ae81bd8debd8147b8b0ced92bd89b7d6cdde941d9be89e6abb15b5bfd4c016bb41ec91d61be84efe0e69cdaa8d75b6377970d1ed4d1dde7ff7255fdb92f7250e6dd2ddfead37e79d621c92151358ab7bd38616efdec4dbab796fd2c0f6deed12bba9ef646e50d6d26d6389ef49dcb9de776be776f99d122c8eeff23772d827681f02fa52d46f047df1b71e117e84b0b338f5b07d48188e83cc7d04573b5d4f0bbda9b75f1e7a9106de257ad1bdf56ad18b498f178dffc7a779ebd88ad1fa03c070b21d283ddc5caee9003b7548a730aad3aed9b5f724ac97f22dc536f6de40962181fda576485b6c00a9d94587f566d803e7a74900cbdb019bda79036d73afdac6f69e99f0fd647de376161c1490d47dd7370ede85d25eb7681dd88b80ae2c81fbd9dbc4de62e19910dc293c8e01785bf8eb3b473fbace7da455eaed452484d9b181d0037c831a5a37b610b6b68b358cf03e41ef9909366cbc53d87da14ddd2ba99af4f66366fd843f152f23c5e37aac7bff81f1fafa1f75adc100ce1a0000",
+    "sealedHex": "534d53010708090a0b0c0d0e0f101112131415161718191a1b1c1d1e88d25c49d6dbebf07d5f5f5591f54873980fe27c46f254a2f6a5a21dadb6104e2c0c3e0aa503863d5ff399592ba63b00d61a57d190e9ac5d561cd3534ec13b8e848f6d537c0456e0d6e0b56b996b08456ac5df02111459b9d56bc9d6eb29050502360dba96e2f0e2b03191d3e24543759022c6e0b152996364e95b712ecc53a7db50dd3a95cf2700d3c669fa7d9901d92aa4619ca0dc0d7917c5d3445e1416831b76205b9cc64896c7bdf783e81ad439682b7c6937528f530def828642a40a88a5af977632f890e1e5ee1e6e6e3be5fbfa26b7961cc675fee5139dd28c02b93397dfad8e3a17114a1e085b165268aeabc274e312e75440ab140ef963e857066c055ea6ffc8002f18e7320d27e79c3350ba567f675771eff3f44d134f0b1d19853093d099e491fd0c567e57e7be2c0abd136e12aa134c9afdf651655458c6926a80b5e41e8f22104ecccdeb27b5c072cf001fff11d01392adbe14f96cb2d3d9cacb85649b0c55b7330b04be341ee7d6b86fc49cbcace2253fac91609f44ee3454a05184cadf37d753f7e8d4e6c4871558953b6844025762ec796562cc2c00c23a59336500ec02b2eda088f5322d743903a0986c3f7743b18bb8bec20cc2bc2795d83941137ecb106fb2405bf379b32f9f8c18a12f988789ea9b38e7376d70283bf858af36128fe34abc204ab251b4847ff97978290d9e8aac07e2d0dba3161c347567afd519b4e08400e90e96922e728b5df8d56baa3612f03f9e27512a68151b03f2f144d4081516b9d8241e5181275b4259c0ffef4dede22b547c5d68f3f19b8644f41a69f6b44d6bd61633b49a0847679313ae07f784e29a466eecd8dc9e4fd1a49ef2d43b3f98ba6be545c36d80df4d81528c7a517e00954a4c8eb7d5bfeab4f4bd73f07760d8abd6abd79ccc649a21bd55f85f5626b4ff5fb2929e2adf3523b3b6c137de1964124b5257fb920a229118918b6ff28ac55f375cea4a90bc31b03c1faf6c6de315a2377c74778f3cd9e7899b14ae9c6057e02854f8c11aa50d8cca36a5da1a8862ae3fade40ac0a21c602dad1e2e4cf51098c09eb5c48d5449beb03cc92adeedd1f17a56850cfa4beee6d1af3a38b8eba1babeb3aa4efcc5830d608cc6b7af225056d99af59eba38373dd1466212f85bca9e89e29392d2bed036321b97f4942b04c892ddff220c479254a0356f8812046d707d22a33152f4a856f7130df087cab3f7edf86dc03af16deea5fd025e8c5b513a3cd70fd5747603ac843ece2c7a3614d2e60dec7290fe8fa86eaea1d929cd8b893e27e90ae15f2ddc68c4b4502880b34b5da5b19753afaf9c36e1f99363c10fb94286e44efb1b9d78697faa74d66cfa3901538b82950207f6aed9b0b868f85a15ac5bacb5a08df534bde664da8d399ad42e40f0af7a6232fbc76215f3f68ace25c2745c0710dea0b06658705c2d9af258bb6036244bb110aca4aa23076c7c0b472f99a36ac50d9b7eaa38a6d0f1523859458d344d41f17d0307be01450516ba9b84a109ec6f8ba8abe51d9af16ea5834ad2e86a6872e70d7913bb775d930dbfdc444df6af19bfacbfefc97e7fa9ffca33652381db93119f660167a345f6c8e696b50afeb245c700dbc8ca791bb97eca2127f2eaccc312c4c022d864732bff36e3e13a45a8b1384f481ad5f11a9b4b2363b53e8e0e18cccccaceee72fa94eaada61e5e5cb904223e77e1e453ba899c1b89b819f426c9212805cc3dca4ef7073b810de32c64a78ed7c94fd43ea87d46753362bd0e6093230800a9f82c14f8f7cb6cad4f2a225d379599f9e6dce13759b361d132b74f0ef080b711ce18a41d8d86030a1d5b87fa6554ef601a14ea58949f9f9a62e9ac017a3cb7cc37178b3f9bca628aba029bdd768cf556436e9cc0cb678ba701f90401400abf4b1fd1ccbde87f799512da4320e96d94401bcfbd7cf3ebea1e14f943f616f13a3e7165196ba3d3e4e987b3d4db046b8c69f38e53e525c4e3b1677dbfa1a482d6157d108acbfe0a7fbc18c1d5e3f2965f9ea44df0162ae7c7dcf1c0d76ae162cfab4ffb410d152e1ca29b16688e626f2e5d5dddd40b1d488ff7ac1f97b373b4daad3f0612c282a66a80896719b0c857e397409e6ceab86c64aeedc27c533c795ffed492b6ee124f6e06ca18e1dcab7662bb73ee4dde43d8783beb05a05a3fe55b9939ce48a7b51e442220d4ae3ef3cb09645c9b8181569356078e0f7351f6c38b38bb1eefb51626943a533025bfcbf8449f1cdf1fc00f6232033bd95aafc231ad9f0c59cf3575ce7933533dacd7bd3721381822dbf6bdd56c9c9c78a8aa2b789aadc69ac385c2b15805ecd529d28fb250d40f1b0fe4cae8bbbefc9f5c0f60e02f308b0c4f8cd40c797ca1addaa472305b9ffe404fae64f0a5b89bea2a912593f4a1830b47faa3ab63ce46b03da8fa8ba8f7c4e77e8a18ba4abf2ee89368c4633dbdfa0b112d98864824df8746b14dc387c89aa4ce84867c05330926f61f1f4ec014e60769b4d2c2b61b89eb292f8ef20090dbe3fb832df21e4702784e98094ca083aaa5a46ad9aff0fd3a1e7e2ebb740e8628a653423248e92fadce63fcf6f36285d4bc9d841b08f75acf"
+  },
+  "previous": {
+    "object": {
+      "format": "seanime-mobile-backup",
+      "formatVersion": 1,
+      "appVersion": "4.2.0",
+      "createdAt": "2026-11-18T09:00:00.000Z",
+      "tables": {
+        "settings": [
+          {
+            "section": "library",
+            "content": {
+              "libraryPath": "/storage/emulated/0/Anime",
+              "libraryPaths": [
+                "/storage/emulated/0/Anime",
+                "/storage/emulated/0/Movies"
+              ],
+              "autoUpdateProgress": true,
+              "autoScan": false,
+              "refreshLibraryOnStart": false,
+              "enableOnlinestream": true,
+              "torrentProvider": "animetosho",
+              "defaultPlaybackSource": "onlinestream",
+              "enableManga": true,
+              "disableUpdateCheck": false
+            },
+            "changedAt": 1794992400000
+          },
+          {
+            "section": "torrent",
+            "content": {
+              "defaultTorrentClient": "qbittorrent",
+              "qbittorrentPassword": "test-qbit-pass",
+              "seanimeDownloadLimit": 0,
+              "seanimeUploadLimit": 512,
+              "seanimeMaxActiveDownloads": 3
+            },
+            "changedAt": 1794992400000
+          },
+          {
+            "section": "anilist",
+            "content": {
+              "hideAudienceScore": false,
+              "enableAdultContent": false,
+              "blurAdultContent": true,
+              "disableCacheLayer": false
+            },
+            "changedAt": 1794992400000
+          },
+          {
+            "section": "manga",
+            "content": {
+              "defaultMangaProvider": "mangapill",
+              "mangaAutoUpdateProgress": true
+            },
+            "changedAt": 1794992400000
+          },
+          {
+            "section": "nakama",
+            "content": {
+              "enabled": false,
+              "username": "test-user",
+              "isHost": false,
+              "remoteServerURL": "",
+              "remoteServerPassword": "test-nakama-pass"
+            },
+            "changedAt": 1794992400000
+          }
+        ],
+        "appearance": [
+          {
+            "id": 1,
+            "content": {
+              "showAnimeUnwatchedCount": true,
+              "showMangaUnreadCount": false,
+              "hideAnimeSpoilers": false,
+              "continueWatchingDefaultSorting": "TITLE",
+              "libraryScreenCustomBannerPosition": "50% 50%",
+              "libraryScreenCustomBannerOpacity": 50
+            },
+            "createdAt": 1794992400000,
+            "changedAt": 1794992400000
+          }
+        ],
+        "homeItems": [
+          {
+            "position": 0,
+            "itemId": "continue-watching",
+            "kind": "builtin",
+            "schemaVersion": 1,
+            "options": null
+          },
+          {
+            "position": 1,
+            "itemId": "my-lists",
+            "kind": "builtin",
+            "schemaVersion": 1,
+            "options": null
+          }
+        ],
+        "watchPositions": [
+          {
+            "mediaId": 21,
+            "kind": "onlinestream",
+            "episodeNumber": 3,
+            "positionSeconds": 600,
+            "durationSeconds": 1400,
+            "filepath": "",
+            "addedAt": 1794992400000,
+            "changedAt": 1794992400000,
+            "expiresAt": null
+          }
+        ],
+        "extensionConfigs": [
+          {
+            "id": "ext-a",
+            "version": 1,
+            "values": {
+              "language": "de",
+              "apiKey": "test-ext-key"
+            },
+            "origin": "core",
+            "changedAt": 1794992400000
+          }
+        ],
+        "sandboxSettings": [],
+        "onlinestreamMappings": [],
+        "mediaserverMappings": [],
+        "mangaMappings": [],
+        "mangaPreferences": [],
+        "offlineSettings": [
+          {
+            "id": 1,
+            "wifiOnly": true,
+            "changedAt": 1794992400000
+          }
+        ],
+        "silencedAnime": [
+          {
+            "anilistId": 5114,
+            "createdAt": 1794992400000,
+            "updatedAt": 1794992400000
+          }
+        ],
+        "metadataParents": [],
+        "playlists": [
+          {
+            "dbId": 1,
+            "name": "Evening",
+            "episodes": [],
+            "createdAt": 1794992400000,
+            "updatedAt": 1794992400000
+          },
+          {
+            "dbId": 2,
+            "name": "Evening",
+            "episodes": [
+              {
+                "ep": 1
+              }
+            ],
+            "createdAt": 1794992400000,
+            "updatedAt": 1794992400000
+          },
+          {
+            "dbId": 3,
+            "name": "Morning",
+            "episodes": [],
+            "createdAt": 1794992400000,
+            "updatedAt": 1794992400000
+          }
+        ],
+        "torrentKept": [
+          {
+            "key": "settings",
+            "content": {
+              "enabled": true,
+              "autoSelect": true,
+              "preferredResolution": "1080",
+              "preloadNextStream": false,
+              "includeInLibrary": false,
+              "stopSeedingWhenFinished": true
+            },
+            "changedAt": 1794992400000
+          },
+          {
+            "key": "debrid-settings",
+            "content": {
+              "enabled": false,
+              "provider": "torbox",
+              "streamAutoSelect": true,
+              "streamPreferredResolution": "1080",
+              "includeDebridStreamInLibrary": false
+            },
+            "changedAt": 1794992400000
+          }
+        ]
+      },
+      "extensions": {
+        "files": {
+          "ext-a.json": "{\"id\":\"ext-a\",\"name\":\"A\",\"version\":\"1.0.0\",\"type\":\"onlinestream-provider\",\"language\":\"typescript\",\"payload\":\"class Provider {}\"}"
+        },
+        "disabled": []
+      },
+      "localLists": null,
+      "preferences": {
+        "sea-media-core-preferences": "{\"autoNext\":true,\"autoPlay\":false,\"skipOpening\":false}",
+        "sea-video-core-settings": "{\"showChapterMarkers\":true,\"preferredSubtitleLanguage\":\"eng\"}",
+        "seanime-mobile-airing-notifications": "\"true\"",
+        "seanime-mobile-chapter-notifications": "\"true\"",
+        "sea-search-recent": "[\"naruto\",\"bleach\"]"
+      },
+      "secrets": {
+        "seanime-core.account-token": "test-anilist-token",
+        "seanime-core-debrid-api-key": "test-debrid-key",
+        "seanime-nakama-host-password": "test-nakama-host-pass"
+      },
+      "stamps": {
+        "changed": {
+          "t/settings/library": 1794992400000,
+          "f/t/settings/library\u001flibraryPath": 1794992400000,
+          "f/t/settings/library\u001flibraryPaths": 1794992400000,
+          "f/t/settings/library\u001fautoUpdateProgress": 1794992400000,
+          "f/t/settings/library\u001fautoScan": 1794992400000,
+          "f/t/settings/library\u001frefreshLibraryOnStart": 1794992400000,
+          "f/t/settings/library\u001fenableOnlinestream": 1794992400000,
+          "f/t/settings/library\u001ftorrentProvider": 1794992400000,
+          "f/t/settings/library\u001fdefaultPlaybackSource": 1794992400000,
+          "f/t/settings/library\u001fenableManga": 1794992400000,
+          "f/t/settings/library\u001fdisableUpdateCheck": 1794992400000,
+          "t/settings/torrent": 1794992400000,
+          "f/t/settings/torrent\u001fdefaultTorrentClient": 1794992400000,
+          "f/t/settings/torrent\u001fqbittorrentPassword": 1794992400000,
+          "f/t/settings/torrent\u001fseanimeDownloadLimit": 1794992400000,
+          "f/t/settings/torrent\u001fseanimeUploadLimit": 1794992400000,
+          "f/t/settings/torrent\u001fseanimeMaxActiveDownloads": 1794992400000,
+          "t/settings/anilist": 1794992400000,
+          "f/t/settings/anilist\u001fhideAudienceScore": 1794992400000,
+          "f/t/settings/anilist\u001fenableAdultContent": 1794992400000,
+          "f/t/settings/anilist\u001fblurAdultContent": 1794992400000,
+          "f/t/settings/anilist\u001fdisableCacheLayer": 1794992400000,
+          "t/settings/manga": 1794992400000,
+          "f/t/settings/manga\u001fdefaultMangaProvider": 1794992400000,
+          "f/t/settings/manga\u001fmangaAutoUpdateProgress": 1794992400000,
+          "t/settings/nakama": 1794992400000,
+          "f/t/settings/nakama\u001fenabled": 1794992400000,
+          "f/t/settings/nakama\u001fusername": 1794992400000,
+          "f/t/settings/nakama\u001fisHost": 1794992400000,
+          "f/t/settings/nakama\u001fremoteServerURL": 1794992400000,
+          "f/t/settings/nakama\u001fremoteServerPassword": 1794992400000,
+          "t/appearance/1": 1794992400000,
+          "f/t/appearance/1\u001fshowAnimeUnwatchedCount": 1794992400000,
+          "f/t/appearance/1\u001fshowMangaUnreadCount": 1794992400000,
+          "f/t/appearance/1\u001fhideAnimeSpoilers": 1794992400000,
+          "f/t/appearance/1\u001fcontinueWatchingDefaultSorting": 1794992400000,
+          "f/t/appearance/1\u001flibraryScreenCustomBannerPosition": 1794992400000,
+          "f/t/appearance/1\u001flibraryScreenCustomBannerOpacity": 1794992400000,
+          "t/watchPositions/21": 1794992400000,
+          "t/extensionConfigs/ext-a": 1794992400000,
+          "f/t/extensionConfigs/ext-a\u001flanguage": 1794992400000,
+          "f/t/extensionConfigs/ext-a\u001fapiKey": 1794992400000,
+          "t/offlineSettings/1": 1794992400000,
+          "t/silencedAnime/5114": 1794992400000,
+          "t/playlists/Evening": 1794992400000,
+          "t/playlists/Evening#2": 1794992400000,
+          "t/playlists/Morning": 1794992400000,
+          "t/torrentKept/settings": 1794992400000,
+          "t/torrentKept/debrid-settings": 1794992400000,
+          "t/homeItems": 0,
+          "x/ext-a.json": 0,
+          "p/sea-media-core-preferences": 0,
+          "f/p/sea-media-core-preferences\u001fautoNext": 0,
+          "f/p/sea-media-core-preferences\u001fautoPlay": 0,
+          "f/p/sea-media-core-preferences\u001fskipOpening": 0,
+          "p/sea-video-core-settings": 0,
+          "f/p/sea-video-core-settings\u001fshowChapterMarkers": 0,
+          "f/p/sea-video-core-settings\u001fpreferredSubtitleLanguage": 0,
+          "p/seanime-mobile-airing-notifications": 0,
+          "p/seanime-mobile-chapter-notifications": 0,
+          "p/sea-search-recent": 0,
+          "s/seanime-core.account-token": 0,
+          "s/seanime-core-debrid-api-key": 0,
+          "s/seanime-nakama-host-password": 0
+        },
+        "deleted": {}
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "switch-in-a-settings-row",
+      "note": "one bool field of a section: field stamp and row stamp (plan 2.3 rule 3)",
+      "now": 1795176000000,
+      "changes": [
+        {
+          "op": "set",
+          "key": "f/t/settings/library\u001fautoScan",
+          "value": false
+        }
+      ],
+      "expected": {
+        "package": {
+          "format": "seanime-mobile-backup",
+          "formatVersion": 1,
+          "appVersion": "4.2.0",
+          "createdAt": "2026-11-19T18:30:00.000Z",
+          "tables": {
+            "settings": [
+              {
+                "section": "library",
+                "content": {
+                  "libraryPath": "/storage/emulated/0/Anime",
+                  "libraryPaths": [
+                    "/storage/emulated/0/Anime",
+                    "/storage/emulated/0/Movies"
+                  ],
+                  "autoUpdateProgress": true,
+                  "autoScan": false,
+                  "refreshLibraryOnStart": false,
+                  "enableOnlinestream": true,
+                  "torrentProvider": "animetosho",
+                  "defaultPlaybackSource": "onlinestream",
+                  "enableManga": true,
+                  "disableUpdateCheck": false
+                },
+                "changedAt": 1795176000000
+              },
+              {
+                "section": "torrent",
+                "content": {
+                  "defaultTorrentClient": "qbittorrent",
+                  "qbittorrentPassword": "test-qbit-pass",
+                  "seanimeDownloadLimit": 0,
+                  "seanimeUploadLimit": 512,
+                  "seanimeMaxActiveDownloads": 3
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "anilist",
+                "content": {
+                  "hideAudienceScore": false,
+                  "enableAdultContent": false,
+                  "blurAdultContent": true,
+                  "disableCacheLayer": false
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "manga",
+                "content": {
+                  "defaultMangaProvider": "mangapill",
+                  "mangaAutoUpdateProgress": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "nakama",
+                "content": {
+                  "enabled": false,
+                  "username": "test-user",
+                  "isHost": false,
+                  "remoteServerURL": "",
+                  "remoteServerPassword": "test-nakama-pass"
+                },
+                "changedAt": 1794992400000
+              }
+            ],
+            "appearance": [
+              {
+                "id": 1,
+                "content": {
+                  "showAnimeUnwatchedCount": true,
+                  "showMangaUnreadCount": false,
+                  "hideAnimeSpoilers": false,
+                  "continueWatchingDefaultSorting": "TITLE",
+                  "libraryScreenCustomBannerPosition": "50% 50%",
+                  "libraryScreenCustomBannerOpacity": 50
+                },
+                "createdAt": 1794992400000,
+                "changedAt": 1794992400000
+              }
+            ],
+            "homeItems": [
+              {
+                "position": 0,
+                "itemId": "continue-watching",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              },
+              {
+                "position": 1,
+                "itemId": "my-lists",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              }
+            ],
+            "watchPositions": [
+              {
+                "mediaId": 21,
+                "kind": "onlinestream",
+                "episodeNumber": 3,
+                "positionSeconds": 600,
+                "durationSeconds": 1400,
+                "filepath": "",
+                "addedAt": 1794992400000,
+                "changedAt": 1794992400000,
+                "expiresAt": null
+              }
+            ],
+            "extensionConfigs": [
+              {
+                "id": "ext-a",
+                "version": 1,
+                "values": {
+                  "language": "de",
+                  "apiKey": "test-ext-key"
+                },
+                "origin": "core",
+                "changedAt": 1794992400000
+              }
+            ],
+            "sandboxSettings": [],
+            "onlinestreamMappings": [],
+            "mediaserverMappings": [],
+            "mangaMappings": [],
+            "mangaPreferences": [],
+            "offlineSettings": [
+              {
+                "id": 1,
+                "wifiOnly": true,
+                "changedAt": 1794992400000
+              }
+            ],
+            "silencedAnime": [
+              {
+                "anilistId": 5114,
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "metadataParents": [],
+            "playlists": [
+              {
+                "dbId": 1,
+                "name": "Evening",
+                "episodes": [],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              },
+              {
+                "dbId": 2,
+                "name": "Evening",
+                "episodes": [
+                  {
+                    "ep": 1
+                  }
+                ],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "torrentKept": [
+              {
+                "key": "settings",
+                "content": {
+                  "enabled": true,
+                  "autoSelect": true,
+                  "preferredResolution": "1080",
+                  "preloadNextStream": false,
+                  "includeInLibrary": false,
+                  "stopSeedingWhenFinished": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "key": "debrid-settings",
+                "content": {
+                  "enabled": false,
+                  "provider": "torbox",
+                  "streamAutoSelect": true,
+                  "streamPreferredResolution": "1080",
+                  "includeDebridStreamInLibrary": false
+                },
+                "changedAt": 1794992400000
+              }
+            ]
+          },
+          "extensions": {
+            "files": {
+              "ext-a.json": "{\"id\":\"ext-a\",\"name\":\"A\",\"version\":\"1.0.0\",\"type\":\"onlinestream-provider\",\"language\":\"typescript\",\"payload\":\"class Provider {}\"}"
+            },
+            "disabled": []
+          },
+          "localLists": null,
+          "preferences": {
+            "sea-media-core-preferences": "{\"autoNext\":true,\"autoPlay\":true,\"skipOpening\":false}",
+            "sea-video-core-settings": "{\"showChapterMarkers\":true,\"preferredSubtitleLanguage\":\"eng\"}",
+            "seanime-mobile-airing-notifications": "\"true\"",
+            "seanime-mobile-chapter-notifications": "\"true\""
+          },
+          "secrets": {
+            "seanime-core.account-token": "test-anilist-token",
+            "seanime-core-debrid-api-key": "test-debrid-key",
+            "seanime-nakama-host-password": "test-nakama-host-pass"
+          },
+          "stamps": {
+            "changed": {
+              "t/settings/library": 1795176000000,
+              "f/t/settings/library\u001flibraryPath": 1794992400000,
+              "f/t/settings/library\u001flibraryPaths": 1794992400000,
+              "f/t/settings/library\u001fautoUpdateProgress": 1794992400000,
+              "f/t/settings/library\u001fautoScan": 1795176000000,
+              "f/t/settings/library\u001frefreshLibraryOnStart": 1794992400000,
+              "f/t/settings/library\u001fenableOnlinestream": 1794992400000,
+              "f/t/settings/library\u001ftorrentProvider": 1794992400000,
+              "f/t/settings/library\u001fdefaultPlaybackSource": 1794992400000,
+              "f/t/settings/library\u001fenableManga": 1794992400000,
+              "f/t/settings/library\u001fdisableUpdateCheck": 1794992400000,
+              "t/settings/torrent": 1794992400000,
+              "f/t/settings/torrent\u001fdefaultTorrentClient": 1794992400000,
+              "f/t/settings/torrent\u001fqbittorrentPassword": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeDownloadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeUploadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeMaxActiveDownloads": 1794992400000,
+              "t/settings/anilist": 1794992400000,
+              "f/t/settings/anilist\u001fhideAudienceScore": 1794992400000,
+              "f/t/settings/anilist\u001fenableAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fblurAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fdisableCacheLayer": 1794992400000,
+              "t/settings/manga": 1794992400000,
+              "f/t/settings/manga\u001fdefaultMangaProvider": 1794992400000,
+              "f/t/settings/manga\u001fmangaAutoUpdateProgress": 1794992400000,
+              "t/settings/nakama": 1794992400000,
+              "f/t/settings/nakama\u001fenabled": 1794992400000,
+              "f/t/settings/nakama\u001fusername": 1794992400000,
+              "f/t/settings/nakama\u001fisHost": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerURL": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerPassword": 1794992400000,
+              "t/appearance/1": 1794992400000,
+              "f/t/appearance/1\u001fshowAnimeUnwatchedCount": 1794992400000,
+              "f/t/appearance/1\u001fshowMangaUnreadCount": 1794992400000,
+              "f/t/appearance/1\u001fhideAnimeSpoilers": 1794992400000,
+              "f/t/appearance/1\u001fcontinueWatchingDefaultSorting": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerPosition": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerOpacity": 1794992400000,
+              "t/watchPositions/21": 1794992400000,
+              "t/extensionConfigs/ext-a": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001flanguage": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001fapiKey": 1794992400000,
+              "t/offlineSettings/1": 1794992400000,
+              "t/silencedAnime/5114": 1794992400000,
+              "t/playlists/Evening": 1794992400000,
+              "t/playlists/Evening#2": 1794992400000,
+              "t/torrentKept/settings": 1794992400000,
+              "t/torrentKept/debrid-settings": 1794992400000,
+              "t/homeItems": 0,
+              "x/ext-a.json": 0,
+              "p/sea-media-core-preferences": 0,
+              "f/p/sea-media-core-preferences\u001fautoNext": 0,
+              "f/p/sea-media-core-preferences\u001fautoPlay": 1795113000000,
+              "f/p/sea-media-core-preferences\u001fskipOpening": 0,
+              "p/sea-video-core-settings": 0,
+              "f/p/sea-video-core-settings\u001fshowChapterMarkers": 0,
+              "f/p/sea-video-core-settings\u001fpreferredSubtitleLanguage": 0,
+              "p/seanime-mobile-airing-notifications": 0,
+              "p/seanime-mobile-chapter-notifications": 0,
+              "s/seanime-core.account-token": 0,
+              "s/seanime-core-debrid-api-key": 0,
+              "s/seanime-nakama-host-password": 0
+            },
+            "deleted": {
+              "t/playlists/Morning": 1795113000000,
+              "p/sea-search-recent": 1795113000000
+            }
+          }
+        },
+        "changedStamps": {
+          "t/settings/library": 1795176000000,
+          "f/t/settings/library\u001fautoScan": 1795176000000
+        },
+        "deletedStamps": {},
+        "clearedTombstones": [],
+        "sealed": {
+          "nonce": "4d4e4f505152535455565758595a5b5c5d5e5f6061626364",
+          "binding": {
+            "userId": "6f1c2c1e-0d7b-4c3a-9a51-2f0e7d4b8a10",
+            "version": 8,
+            "dekId": "dek-web-vector-1"
+          },
+          "gzipHex": "1f8b0800000000000003a5585b6fdb3614fe2b8587bd45b1e5246d93b72cedb0a04913d4c90aacde032dd1316749e4282a1704feeffb0e495d6c4b8edc050860f1dcef3c7c1dcca54e99199c0d72ce3291f220953391f060c6a265a106071ee14fae7321b3c1597830604a559f83e3c3f1e1086891e6ccf0f89c588d47e3f7411806e1e95df8f1ec6874361a1d8e46a3bf8066d82ce1f9e0ec15f28c11d9037effa08fc8387e899869a65f88a3cc0ccfc0efb53cbc65660194616ea4660f7cc8d32221a1c3d1f09c740751039338efc46d835dcb4701fdfe86958591f72ac6f9ad960f9ae7e06774c11d641231683b67498e03cde7802fae9cec9b6c629886de1eca33b2f9264b44c6730337a5252388d7b010fc1f45cc354cb32130325f48e817f3392b12739bb0178ac644163ae240924d5625ff6b963db092712c723a73ea5f2c78b4f4daace0d605305da0c20fa727e187f7080dfe5607cd3078d5d6c3e015ba73b08b44d8f3c1bf33616afcc6d72dcbf327a963e2077d0302050a8740f3e9f6493e658964f1954805788d2ac0bd6a1c9f84e30a70cd9ecfa1e563458ab81c6dd9757c7a3a3e6eb10b2c12916fd8b580f7cf8b18e6447c12490d27afc5ee3c86d51725be07cd9242af03d67c7fc1a205bf622f14d676d777a998da48b639dec6b8912d1653892401b6fd7dde91b3bd65676cc9d20de1ce0708a237bcc8b9ce182ac84795be4121f23f241c5bd7442a0d9f70fdc8f5fdb72b2003a779b8991c4eb44b8f5dfa52692ac5996688966d1e023cd0961a2aa37e9e6c95df674fcc2010f1852cea1011d8faf23e430d9530afb84d06a29d288946a8e1420f2101222bf8776289d6f5c9456522353532d871777977f5b96e4213f4449e5d146833e96f2ccb60b3cc85f7f4c9e8d777f8df857da35824cc0bd21f516a36d83587ec76d542a6fcd2f0d4b55955c90799c0f125b9bfb42bb0be22530e064b91116856880430aa57783165cd312015b102e3ac48124aa39a3ba015f7f425a08aa39adf9b290cb03a957e7356a43c168c788f41e0796ef644257219f3af453aa34a393aa8949b70984b3d036d0fc55a68b6761ac275987908bc72c306cc581cefe577887f5602d54790d20efe8ce42433d12ee6c28f3dca5c82045472a889ca0d8f2c29dc984c20a3c09002624c430bf5fe8523275cd110ed129fc80fa9c5039c4ae14403db9d1539cbe2997c9ed42318874d175ea3c46a887538aa1c1a6e00a8885a8e6e3111392640443658def339316f08accaf649cc0586234c72c5b9536fc4054c6337c18989efe7940d276178bcab4c0adb18db1963e83240d92da3b9e5955618bc2e7549523c232150d8f7becf8f3c73b5e293cd53fd8402a81dc71d536e1777f462055a52f8e7ccf473f90b5780821da50eddfc7c54dadb7ee3d2c3134c8af244d9206b1e7fe3b94c0adfd7c2d147ba0e0248b3f92b1274e2ef3cbe8b8a2c4a8a985f66feba5401d0f8d48423d5b287ef0b9efd2e3291a373f79a60ce9098cfb4888337ecf1e2543d47e1165403f523ab2a4dd17553ddb9cbea0e83bd599fac0acee44d13774e3500ab16610b9f7a90fd61fbc3e13fb995f63a45dd4c076753773c1d1c4c6dcad8a373fbe9fb883d090f71f3b6a7e64539a4669907a5132c4ad96a2c1ae1e79116ca58984229209e16142598d1efca7bc8bbd7d574b0a20ee46f3e70f10f322791114bae5cfd50172c33c6b705ba76b0c0b696805a16746940c9504a394a2008b5617027741dae4ff2a55037cad60a0e9d9bdded3220eda4635def1ac497c6ffc5822943ed4c2fe1ae9a5f95d4936266844970856b38859314cfbfb92c31a1c13ec8a441338bec442159f022b84e69866c10200f487c3705fc875b99e6e43ceb294b4dc61cb228a20b4b60e492dbab3a0d02df07fd612dcf9aefeb02a3c30e0b4fe24fe9a4c6f7b7b005ae72f62ad67243ab605649c3526575f4a94d3fcdb074f8b05ce7d6770d4cd8e136d2b4188d42cc89c6aeb7d1db7a51d114ef4bd6b6e4ed45ecf6c0dec6756c8abd45b6ed92bd89b7d6cdde941d9be89e6afb15b5bfd4962d7683b8415a6ea03bf97ba435ab36d6d9dee4ad8b6e6feaf6fd775ff2b52d795fe2b64dbadbbfe5e6bc538c4772625ad6eadeb46d8b776fe2edd5bc3769cbf6deed12b7a9ef646e51d6d26d6389ef49dcb9de776be777f99d121c4ed3e56fe47093a07e08e84b51be11f4c5df7a44f819c2cee234c3fa216118b6326f22f8dae97a5ae84dbdfdf2d08bb4e55da217dd5baf16bd98f478d1f87f7caab78ead18ad3f000cc7db8132c3cde59a0eb053b7e9d48eeab5ab76ed3d09cba57c4bb18dbdb725cb90c0cda576485b6c0b52b58b0ecbcdb007ce2fe316acc60e58d5ce1b689b7bd53676e39909dfcfce377e67c18182a4eebbbe75f02e94faba45ebc05e047465f1f7b3f0c8aadb93b8b158344c68dd291a1c5be075e1afef1cfde83af7915aa9b7179136cc8e0d841ee02bd4b675630b616bbb58c368df27e83d33c6868d770ab72fd4a97b2d7595decd98393fe15f478b40f3a81ceb35ce6ab5fa0f5e41fcb5cf1a0000",
+          "sealedHex": "534d53014d4e4f505152535455565758595a5b5c5d5e5f606162636446077c2eaa4042ea819baa959e0ee2614913f812742aecebdbfd9a48d336df0b6b71678499dd44990e481c3ad8745ad9e70b98eaab16aeb61f3e4823b224e73587c4fd0793ed22bef53153e0ce56913fcad302e5debd7ab3ce90688cdb3e0b8829bd52c66e7973b76835daca778438d711c007f674218e36008537c778368989c9bad6a637ab2e1f6673ac6b0fec45bbe075d5fe2873e41931b0e5d952727ec76237ea345ba6fd19d9db37f6f6820e52df839a9335ea2ed6de76c1d275ac39a138f8b7a3e94fec30dfb238cb37b1f05e8531563ad67045f3f365215d9884cd02c7783c6d0241b54c7e0a2b9c6f950bf8daa3508e9e6b70c98b3ceba96450e29ad71e132370ab8e4b189320f04194b04ae579d56db58c186896ebd647f52190aec12e7fedc0f9d563812bc52f8f21228a18f621682e64e7dc0b664298d9aec758dc97a92e498821e09d5c6c7f127562ddfbf5c79f25603a77d60a981cd1129967c102ff4f10bed2361cb5fad619dd4fc6ddb7066a4589824c8e59d1258e6522b926d96b3c35312beffff55bddedfb6fad7d33eeb1b0d83ee3c278dd0e15289270220da5f66378d03e2e5c6e890e30123bb29307a5f992d34d50cb664e0e0f6d1e7b31c19661db128240b36faaec29d860ca782279d4322e598d491b3982bba7fc9c9c36feb87bbb6b8f644953ae13ae542f8ee1550bfa7f26cd6d2630746bb60798325419f8024f6a2ddf7178d0b54773667ecf2d6ba2c35f5e4a80ff1cf290d61d142f114a8d017bcc4e9b53383a39a5816251d8ec3be2ea3582d4e1c5b9ce5ee0b1d4872e33352ddfee8d2088e861eaa6fe90a15d3081f1e87ecb0964b98726c23920f329d718b41caeca362be5baa79ee5e14cdf42943b14b9ae9de171a10234eb6aaf02fd04ec8bc8b9664d3225d47c7944fe7d08b09b93779bb64e48b2c45aa83f0a0a778e02c76e136ec06c380d410489bee768811c18452aefd52e98346c8ca2b12675ce183120f3dd5c3b56f330b4e613686a56f8ffb4c5cd9abd72291c3eb088be9c3020c7f378f4877efae41214969f22cbdbe4a455f0d688ca9a3959f22b66b026fcd0439cce67dc32e24f8a365c123ce69fb83ecb82145c7a70796109154125ab943a56113adf65b4fa4ffddd7096d88659a521756a00d85b0b11bb18f1dbfdb320489e0cea6dcdfcbab3ae2b01cb4d1d7f67b692231b8ca636f4263c3a44dc825c42e25c357f96e9cbd5620bc43e40320855b1654013846f9651cf8c8b1a2b3064f2095b3c2d3198cb88b5237125947a17c90d5b01cd133dde13b3281d28a5917f248dba202082d4a001b2dbb389e34fe92036e7bd7dcdb7cd1d333a4e1d538e88786e78e2e133b836f13438d0dca460d616ba3552200fc474738d7cc19d326e93fa4c7c48b4f5726634e5b617116e981b4275874e64756a6054425c9074f21ac2fe4fcee87d190ad1f7ba1032571ca8f0ea7e4b21f5517c2576bfb1ab1b467e9597c5fd37c5b16fcbf22151a509cd6f448ef8b19ac02e1ba16ab21d819c0c562a6fdb656676aae9bb116fa7004c24db7161a6b6ead13e8aaf9c3f63d29f075710ad52b534691e760b21409fb9a86014295ff9b8cdf1ade8f95598fa2611c80e81d61c1db5c94dfb27ca81f624cb84e689e8e05fb071e439cbc42ba42803e06cb6b51d71e1d589ecd174f8fc480a78921ad264c4f6a7c29c7e57ee6da1a30553cce4e28830cf7c467271294ca96843e4b232136a97a8e70a71a5f40252f0bab84962b103c2ba8b7fb895822cf161b1ea903da39fb937e420c652216d8d75fe121686059df42d3dc1bdae52718765a12526dbc232354103e9edb6de3889ab06cdda330469699d33d920cc9ac49a05829274af548a0f4659670729b808e0a4d14ac7a267104c78ac76da548194ba27c5049f059ee760efa0466d70bd55a80a4332438bd95b3006e93939db91a20247374c5d6ef92b785589e9848f154902076f520480f4164e7d493633cc930cec4b745337d1284ce20abb9570cad6028995fc165c5018edcfc27d035a5495225ef61e5c5ff9036d8ecb795fdd6d36a1dcb1a1789455b88f8d462a5bcb6cb7db2dd77ac23a964058846adb27e9323c3e285dc47cc3fbd2fd6c489f9c14a4ff324151e967bd8c7d34c57bbc32ad02a84f353d2c10adc62b61c8f7e8fea8fa1c693e7324b0ecc8237e23d3a4cd95e26057c772bfc9f06f209c675fe3785261368e2cd02f0d9494dd2b19ba7ff299099a943627d0f2b0016c2fcf47d2e52be9bd95cb3fa622c965f3de23fb6c42b45a84ddb724819b1835d73fc5342c5c24bdfdb59905cc6b0fcb18c2714c1af6262eef80f45ac3d6330af6cb56747ed42e496ee50a976eab927d668b4afb45865366479fa332d3be632dd9363469045c552b96695821cd1b91fb60ea9e1e5714dd787c689b30a6608e68b11ade99fb119a276df14b5472e591d036c1faac09397aac735ed258049b491ea3d28900bc29a35b8559d9ffb86679d7ea8e9bfc9db23230e4adef2fc331900f0f098c439bfb9031eebafcd678b6618c1b8df36120bc2292ca68d2aea17c4a77abc59b382d07635e9f70cd83887c750f1172be1cf35f"
+        }
+      }
+    },
+    {
+      "name": "several-categories-one-save",
+      "note": "bool, number, text and list fields in four rows (three sections, one appearance row), one common time",
+      "now": 1795176000000,
+      "changes": [
+        {
+          "op": "set",
+          "key": "f/t/settings/anilist\u001fblurAdultContent",
+          "value": false
+        },
+        {
+          "op": "set",
+          "key": "f/t/settings/torrent\u001fseanimeUploadLimit",
+          "value": 256
+        },
+        {
+          "op": "set",
+          "key": "f/t/settings/library\u001ftorrentProvider",
+          "value": "nyaa"
+        },
+        {
+          "op": "set",
+          "key": "f/t/settings/library\u001flibraryPaths",
+          "value": [
+            "/storage/emulated/0/Anime"
+          ]
+        },
+        {
+          "op": "set",
+          "key": "f/t/appearance/1\u001fshowMangaUnreadCount",
+          "value": true
+        }
+      ],
+      "expected": {
+        "package": {
+          "format": "seanime-mobile-backup",
+          "formatVersion": 1,
+          "appVersion": "4.2.0",
+          "createdAt": "2026-11-19T18:30:00.000Z",
+          "tables": {
+            "settings": [
+              {
+                "section": "library",
+                "content": {
+                  "libraryPath": "/storage/emulated/0/Anime",
+                  "libraryPaths": [
+                    "/storage/emulated/0/Anime"
+                  ],
+                  "autoUpdateProgress": true,
+                  "autoScan": true,
+                  "refreshLibraryOnStart": false,
+                  "enableOnlinestream": true,
+                  "torrentProvider": "nyaa",
+                  "defaultPlaybackSource": "onlinestream",
+                  "enableManga": true,
+                  "disableUpdateCheck": false
+                },
+                "changedAt": 1795176000000
+              },
+              {
+                "section": "torrent",
+                "content": {
+                  "defaultTorrentClient": "qbittorrent",
+                  "qbittorrentPassword": "test-qbit-pass",
+                  "seanimeDownloadLimit": 0,
+                  "seanimeUploadLimit": 256,
+                  "seanimeMaxActiveDownloads": 3
+                },
+                "changedAt": 1795176000000
+              },
+              {
+                "section": "anilist",
+                "content": {
+                  "hideAudienceScore": false,
+                  "enableAdultContent": false,
+                  "blurAdultContent": false,
+                  "disableCacheLayer": false
+                },
+                "changedAt": 1795176000000
+              },
+              {
+                "section": "manga",
+                "content": {
+                  "defaultMangaProvider": "mangapill",
+                  "mangaAutoUpdateProgress": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "nakama",
+                "content": {
+                  "enabled": false,
+                  "username": "test-user",
+                  "isHost": false,
+                  "remoteServerURL": "",
+                  "remoteServerPassword": "test-nakama-pass"
+                },
+                "changedAt": 1794992400000
+              }
+            ],
+            "appearance": [
+              {
+                "id": 1,
+                "content": {
+                  "showAnimeUnwatchedCount": true,
+                  "showMangaUnreadCount": true,
+                  "hideAnimeSpoilers": false,
+                  "continueWatchingDefaultSorting": "TITLE",
+                  "libraryScreenCustomBannerPosition": "50% 50%",
+                  "libraryScreenCustomBannerOpacity": 50
+                },
+                "createdAt": 1794992400000,
+                "changedAt": 1795176000000
+              }
+            ],
+            "homeItems": [
+              {
+                "position": 0,
+                "itemId": "continue-watching",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              },
+              {
+                "position": 1,
+                "itemId": "my-lists",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              }
+            ],
+            "watchPositions": [
+              {
+                "mediaId": 21,
+                "kind": "onlinestream",
+                "episodeNumber": 3,
+                "positionSeconds": 600,
+                "durationSeconds": 1400,
+                "filepath": "",
+                "addedAt": 1794992400000,
+                "changedAt": 1794992400000,
+                "expiresAt": null
+              }
+            ],
+            "extensionConfigs": [
+              {
+                "id": "ext-a",
+                "version": 1,
+                "values": {
+                  "language": "de",
+                  "apiKey": "test-ext-key"
+                },
+                "origin": "core",
+                "changedAt": 1794992400000
+              }
+            ],
+            "sandboxSettings": [],
+            "onlinestreamMappings": [],
+            "mediaserverMappings": [],
+            "mangaMappings": [],
+            "mangaPreferences": [],
+            "offlineSettings": [
+              {
+                "id": 1,
+                "wifiOnly": true,
+                "changedAt": 1794992400000
+              }
+            ],
+            "silencedAnime": [
+              {
+                "anilistId": 5114,
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "metadataParents": [],
+            "playlists": [
+              {
+                "dbId": 1,
+                "name": "Evening",
+                "episodes": [],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              },
+              {
+                "dbId": 2,
+                "name": "Evening",
+                "episodes": [
+                  {
+                    "ep": 1
+                  }
+                ],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "torrentKept": [
+              {
+                "key": "settings",
+                "content": {
+                  "enabled": true,
+                  "autoSelect": true,
+                  "preferredResolution": "1080",
+                  "preloadNextStream": false,
+                  "includeInLibrary": false,
+                  "stopSeedingWhenFinished": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "key": "debrid-settings",
+                "content": {
+                  "enabled": false,
+                  "provider": "torbox",
+                  "streamAutoSelect": true,
+                  "streamPreferredResolution": "1080",
+                  "includeDebridStreamInLibrary": false
+                },
+                "changedAt": 1794992400000
+              }
+            ]
+          },
+          "extensions": {
+            "files": {
+              "ext-a.json": "{\"id\":\"ext-a\",\"name\":\"A\",\"version\":\"1.0.0\",\"type\":\"onlinestream-provider\",\"language\":\"typescript\",\"payload\":\"class Provider {}\"}"
+            },
+            "disabled": []
+          },
+          "localLists": null,
+          "preferences": {
+            "sea-media-core-preferences": "{\"autoNext\":true,\"autoPlay\":true,\"skipOpening\":false}",
+            "sea-video-core-settings": "{\"showChapterMarkers\":true,\"preferredSubtitleLanguage\":\"eng\"}",
+            "seanime-mobile-airing-notifications": "\"true\"",
+            "seanime-mobile-chapter-notifications": "\"true\""
+          },
+          "secrets": {
+            "seanime-core.account-token": "test-anilist-token",
+            "seanime-core-debrid-api-key": "test-debrid-key",
+            "seanime-nakama-host-password": "test-nakama-host-pass"
+          },
+          "stamps": {
+            "changed": {
+              "t/settings/library": 1795176000000,
+              "f/t/settings/library\u001flibraryPath": 1794992400000,
+              "f/t/settings/library\u001flibraryPaths": 1795176000000,
+              "f/t/settings/library\u001fautoUpdateProgress": 1794992400000,
+              "f/t/settings/library\u001fautoScan": 1795113000000,
+              "f/t/settings/library\u001frefreshLibraryOnStart": 1794992400000,
+              "f/t/settings/library\u001fenableOnlinestream": 1794992400000,
+              "f/t/settings/library\u001ftorrentProvider": 1795176000000,
+              "f/t/settings/library\u001fdefaultPlaybackSource": 1794992400000,
+              "f/t/settings/library\u001fenableManga": 1794992400000,
+              "f/t/settings/library\u001fdisableUpdateCheck": 1794992400000,
+              "t/settings/torrent": 1795176000000,
+              "f/t/settings/torrent\u001fdefaultTorrentClient": 1794992400000,
+              "f/t/settings/torrent\u001fqbittorrentPassword": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeDownloadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeUploadLimit": 1795176000000,
+              "f/t/settings/torrent\u001fseanimeMaxActiveDownloads": 1794992400000,
+              "t/settings/anilist": 1795176000000,
+              "f/t/settings/anilist\u001fhideAudienceScore": 1794992400000,
+              "f/t/settings/anilist\u001fenableAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fblurAdultContent": 1795176000000,
+              "f/t/settings/anilist\u001fdisableCacheLayer": 1794992400000,
+              "t/settings/manga": 1794992400000,
+              "f/t/settings/manga\u001fdefaultMangaProvider": 1794992400000,
+              "f/t/settings/manga\u001fmangaAutoUpdateProgress": 1794992400000,
+              "t/settings/nakama": 1794992400000,
+              "f/t/settings/nakama\u001fenabled": 1794992400000,
+              "f/t/settings/nakama\u001fusername": 1794992400000,
+              "f/t/settings/nakama\u001fisHost": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerURL": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerPassword": 1794992400000,
+              "t/appearance/1": 1795176000000,
+              "f/t/appearance/1\u001fshowAnimeUnwatchedCount": 1794992400000,
+              "f/t/appearance/1\u001fshowMangaUnreadCount": 1795176000000,
+              "f/t/appearance/1\u001fhideAnimeSpoilers": 1794992400000,
+              "f/t/appearance/1\u001fcontinueWatchingDefaultSorting": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerPosition": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerOpacity": 1794992400000,
+              "t/watchPositions/21": 1794992400000,
+              "t/extensionConfigs/ext-a": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001flanguage": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001fapiKey": 1794992400000,
+              "t/offlineSettings/1": 1794992400000,
+              "t/silencedAnime/5114": 1794992400000,
+              "t/playlists/Evening": 1794992400000,
+              "t/playlists/Evening#2": 1794992400000,
+              "t/torrentKept/settings": 1794992400000,
+              "t/torrentKept/debrid-settings": 1794992400000,
+              "t/homeItems": 0,
+              "x/ext-a.json": 0,
+              "p/sea-media-core-preferences": 0,
+              "f/p/sea-media-core-preferences\u001fautoNext": 0,
+              "f/p/sea-media-core-preferences\u001fautoPlay": 1795113000000,
+              "f/p/sea-media-core-preferences\u001fskipOpening": 0,
+              "p/sea-video-core-settings": 0,
+              "f/p/sea-video-core-settings\u001fshowChapterMarkers": 0,
+              "f/p/sea-video-core-settings\u001fpreferredSubtitleLanguage": 0,
+              "p/seanime-mobile-airing-notifications": 0,
+              "p/seanime-mobile-chapter-notifications": 0,
+              "s/seanime-core.account-token": 0,
+              "s/seanime-core-debrid-api-key": 0,
+              "s/seanime-nakama-host-password": 0
+            },
+            "deleted": {
+              "t/playlists/Morning": 1795113000000,
+              "p/sea-search-recent": 1795113000000
+            }
+          }
+        },
+        "changedStamps": {
+          "t/settings/library": 1795176000000,
+          "f/t/settings/library\u001flibraryPaths": 1795176000000,
+          "f/t/settings/library\u001ftorrentProvider": 1795176000000,
+          "t/settings/torrent": 1795176000000,
+          "f/t/settings/torrent\u001fseanimeUploadLimit": 1795176000000,
+          "t/settings/anilist": 1795176000000,
+          "f/t/settings/anilist\u001fblurAdultContent": 1795176000000,
+          "t/appearance/1": 1795176000000,
+          "f/t/appearance/1\u001fshowMangaUnreadCount": 1795176000000
+        },
+        "deletedStamps": {},
+        "clearedTombstones": []
+      }
+    },
+    {
+      "name": "shared-preference-field",
+      "note": "a field of a split preference (FIELD_PREFERENCES) changes, a new field appears; only the field parts are stamped",
+      "now": 1795176000000,
+      "changes": [
+        {
+          "op": "set",
+          "key": "f/p/sea-media-core-preferences\u001fautoNext",
+          "value": false
+        },
+        {
+          "op": "set",
+          "key": "f/p/sea-video-core-settings\u001fvolume",
+          "value": 80
+        }
+      ],
+      "expected": {
+        "package": {
+          "format": "seanime-mobile-backup",
+          "formatVersion": 1,
+          "appVersion": "4.2.0",
+          "createdAt": "2026-11-19T18:30:00.000Z",
+          "tables": {
+            "settings": [
+              {
+                "section": "library",
+                "content": {
+                  "libraryPath": "/storage/emulated/0/Anime",
+                  "libraryPaths": [
+                    "/storage/emulated/0/Anime",
+                    "/storage/emulated/0/Movies"
+                  ],
+                  "autoUpdateProgress": true,
+                  "autoScan": true,
+                  "refreshLibraryOnStart": false,
+                  "enableOnlinestream": true,
+                  "torrentProvider": "animetosho",
+                  "defaultPlaybackSource": "onlinestream",
+                  "enableManga": true,
+                  "disableUpdateCheck": false
+                },
+                "changedAt": 1795113000000
+              },
+              {
+                "section": "torrent",
+                "content": {
+                  "defaultTorrentClient": "qbittorrent",
+                  "qbittorrentPassword": "test-qbit-pass",
+                  "seanimeDownloadLimit": 0,
+                  "seanimeUploadLimit": 512,
+                  "seanimeMaxActiveDownloads": 3
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "anilist",
+                "content": {
+                  "hideAudienceScore": false,
+                  "enableAdultContent": false,
+                  "blurAdultContent": true,
+                  "disableCacheLayer": false
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "manga",
+                "content": {
+                  "defaultMangaProvider": "mangapill",
+                  "mangaAutoUpdateProgress": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "nakama",
+                "content": {
+                  "enabled": false,
+                  "username": "test-user",
+                  "isHost": false,
+                  "remoteServerURL": "",
+                  "remoteServerPassword": "test-nakama-pass"
+                },
+                "changedAt": 1794992400000
+              }
+            ],
+            "appearance": [
+              {
+                "id": 1,
+                "content": {
+                  "showAnimeUnwatchedCount": true,
+                  "showMangaUnreadCount": false,
+                  "hideAnimeSpoilers": false,
+                  "continueWatchingDefaultSorting": "TITLE",
+                  "libraryScreenCustomBannerPosition": "50% 50%",
+                  "libraryScreenCustomBannerOpacity": 50
+                },
+                "createdAt": 1794992400000,
+                "changedAt": 1794992400000
+              }
+            ],
+            "homeItems": [
+              {
+                "position": 0,
+                "itemId": "continue-watching",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              },
+              {
+                "position": 1,
+                "itemId": "my-lists",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              }
+            ],
+            "watchPositions": [
+              {
+                "mediaId": 21,
+                "kind": "onlinestream",
+                "episodeNumber": 3,
+                "positionSeconds": 600,
+                "durationSeconds": 1400,
+                "filepath": "",
+                "addedAt": 1794992400000,
+                "changedAt": 1794992400000,
+                "expiresAt": null
+              }
+            ],
+            "extensionConfigs": [
+              {
+                "id": "ext-a",
+                "version": 1,
+                "values": {
+                  "language": "de",
+                  "apiKey": "test-ext-key"
+                },
+                "origin": "core",
+                "changedAt": 1794992400000
+              }
+            ],
+            "sandboxSettings": [],
+            "onlinestreamMappings": [],
+            "mediaserverMappings": [],
+            "mangaMappings": [],
+            "mangaPreferences": [],
+            "offlineSettings": [
+              {
+                "id": 1,
+                "wifiOnly": true,
+                "changedAt": 1794992400000
+              }
+            ],
+            "silencedAnime": [
+              {
+                "anilistId": 5114,
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "metadataParents": [],
+            "playlists": [
+              {
+                "dbId": 1,
+                "name": "Evening",
+                "episodes": [],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              },
+              {
+                "dbId": 2,
+                "name": "Evening",
+                "episodes": [
+                  {
+                    "ep": 1
+                  }
+                ],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "torrentKept": [
+              {
+                "key": "settings",
+                "content": {
+                  "enabled": true,
+                  "autoSelect": true,
+                  "preferredResolution": "1080",
+                  "preloadNextStream": false,
+                  "includeInLibrary": false,
+                  "stopSeedingWhenFinished": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "key": "debrid-settings",
+                "content": {
+                  "enabled": false,
+                  "provider": "torbox",
+                  "streamAutoSelect": true,
+                  "streamPreferredResolution": "1080",
+                  "includeDebridStreamInLibrary": false
+                },
+                "changedAt": 1794992400000
+              }
+            ]
+          },
+          "extensions": {
+            "files": {
+              "ext-a.json": "{\"id\":\"ext-a\",\"name\":\"A\",\"version\":\"1.0.0\",\"type\":\"onlinestream-provider\",\"language\":\"typescript\",\"payload\":\"class Provider {}\"}"
+            },
+            "disabled": []
+          },
+          "localLists": null,
+          "preferences": {
+            "sea-media-core-preferences": "{\"autoNext\":false,\"autoPlay\":true,\"skipOpening\":false}",
+            "sea-video-core-settings": "{\"showChapterMarkers\":true,\"preferredSubtitleLanguage\":\"eng\",\"volume\":80}",
+            "seanime-mobile-airing-notifications": "\"true\"",
+            "seanime-mobile-chapter-notifications": "\"true\""
+          },
+          "secrets": {
+            "seanime-core.account-token": "test-anilist-token",
+            "seanime-core-debrid-api-key": "test-debrid-key",
+            "seanime-nakama-host-password": "test-nakama-host-pass"
+          },
+          "stamps": {
+            "changed": {
+              "t/settings/library": 1795113000000,
+              "f/t/settings/library\u001flibraryPath": 1794992400000,
+              "f/t/settings/library\u001flibraryPaths": 1794992400000,
+              "f/t/settings/library\u001fautoUpdateProgress": 1794992400000,
+              "f/t/settings/library\u001fautoScan": 1795113000000,
+              "f/t/settings/library\u001frefreshLibraryOnStart": 1794992400000,
+              "f/t/settings/library\u001fenableOnlinestream": 1794992400000,
+              "f/t/settings/library\u001ftorrentProvider": 1794992400000,
+              "f/t/settings/library\u001fdefaultPlaybackSource": 1794992400000,
+              "f/t/settings/library\u001fenableManga": 1794992400000,
+              "f/t/settings/library\u001fdisableUpdateCheck": 1794992400000,
+              "t/settings/torrent": 1794992400000,
+              "f/t/settings/torrent\u001fdefaultTorrentClient": 1794992400000,
+              "f/t/settings/torrent\u001fqbittorrentPassword": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeDownloadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeUploadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeMaxActiveDownloads": 1794992400000,
+              "t/settings/anilist": 1794992400000,
+              "f/t/settings/anilist\u001fhideAudienceScore": 1794992400000,
+              "f/t/settings/anilist\u001fenableAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fblurAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fdisableCacheLayer": 1794992400000,
+              "t/settings/manga": 1794992400000,
+              "f/t/settings/manga\u001fdefaultMangaProvider": 1794992400000,
+              "f/t/settings/manga\u001fmangaAutoUpdateProgress": 1794992400000,
+              "t/settings/nakama": 1794992400000,
+              "f/t/settings/nakama\u001fenabled": 1794992400000,
+              "f/t/settings/nakama\u001fusername": 1794992400000,
+              "f/t/settings/nakama\u001fisHost": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerURL": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerPassword": 1794992400000,
+              "t/appearance/1": 1794992400000,
+              "f/t/appearance/1\u001fshowAnimeUnwatchedCount": 1794992400000,
+              "f/t/appearance/1\u001fshowMangaUnreadCount": 1794992400000,
+              "f/t/appearance/1\u001fhideAnimeSpoilers": 1794992400000,
+              "f/t/appearance/1\u001fcontinueWatchingDefaultSorting": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerPosition": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerOpacity": 1794992400000,
+              "t/watchPositions/21": 1794992400000,
+              "t/extensionConfigs/ext-a": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001flanguage": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001fapiKey": 1794992400000,
+              "t/offlineSettings/1": 1794992400000,
+              "t/silencedAnime/5114": 1794992400000,
+              "t/playlists/Evening": 1794992400000,
+              "t/playlists/Evening#2": 1794992400000,
+              "t/torrentKept/settings": 1794992400000,
+              "t/torrentKept/debrid-settings": 1794992400000,
+              "t/homeItems": 0,
+              "x/ext-a.json": 0,
+              "p/sea-media-core-preferences": 0,
+              "f/p/sea-media-core-preferences\u001fautoNext": 1795176000000,
+              "f/p/sea-media-core-preferences\u001fautoPlay": 1795113000000,
+              "f/p/sea-media-core-preferences\u001fskipOpening": 0,
+              "p/sea-video-core-settings": 0,
+              "f/p/sea-video-core-settings\u001fshowChapterMarkers": 0,
+              "f/p/sea-video-core-settings\u001fpreferredSubtitleLanguage": 0,
+              "f/p/sea-video-core-settings\u001fvolume": 1795176000000,
+              "p/seanime-mobile-airing-notifications": 0,
+              "p/seanime-mobile-chapter-notifications": 0,
+              "s/seanime-core.account-token": 0,
+              "s/seanime-core-debrid-api-key": 0,
+              "s/seanime-nakama-host-password": 0
+            },
+            "deleted": {
+              "t/playlists/Morning": 1795113000000,
+              "p/sea-search-recent": 1795113000000
+            }
+          }
+        },
+        "changedStamps": {
+          "f/p/sea-media-core-preferences\u001fautoNext": 1795176000000,
+          "f/p/sea-video-core-settings\u001fvolume": 1795176000000
+        },
+        "deletedStamps": {},
+        "clearedTombstones": []
+      }
+    },
+    {
+      "name": "plain-preference",
+      "note": "a preference that is no split one is replaced as a whole text",
+      "now": 1795176000000,
+      "changes": [
+        {
+          "op": "set",
+          "key": "p/seanime-mobile-airing-notifications",
+          "value": "\"false\""
+        }
+      ],
+      "expected": {
+        "package": {
+          "format": "seanime-mobile-backup",
+          "formatVersion": 1,
+          "appVersion": "4.2.0",
+          "createdAt": "2026-11-19T18:30:00.000Z",
+          "tables": {
+            "settings": [
+              {
+                "section": "library",
+                "content": {
+                  "libraryPath": "/storage/emulated/0/Anime",
+                  "libraryPaths": [
+                    "/storage/emulated/0/Anime",
+                    "/storage/emulated/0/Movies"
+                  ],
+                  "autoUpdateProgress": true,
+                  "autoScan": true,
+                  "refreshLibraryOnStart": false,
+                  "enableOnlinestream": true,
+                  "torrentProvider": "animetosho",
+                  "defaultPlaybackSource": "onlinestream",
+                  "enableManga": true,
+                  "disableUpdateCheck": false
+                },
+                "changedAt": 1795113000000
+              },
+              {
+                "section": "torrent",
+                "content": {
+                  "defaultTorrentClient": "qbittorrent",
+                  "qbittorrentPassword": "test-qbit-pass",
+                  "seanimeDownloadLimit": 0,
+                  "seanimeUploadLimit": 512,
+                  "seanimeMaxActiveDownloads": 3
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "anilist",
+                "content": {
+                  "hideAudienceScore": false,
+                  "enableAdultContent": false,
+                  "blurAdultContent": true,
+                  "disableCacheLayer": false
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "manga",
+                "content": {
+                  "defaultMangaProvider": "mangapill",
+                  "mangaAutoUpdateProgress": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "nakama",
+                "content": {
+                  "enabled": false,
+                  "username": "test-user",
+                  "isHost": false,
+                  "remoteServerURL": "",
+                  "remoteServerPassword": "test-nakama-pass"
+                },
+                "changedAt": 1794992400000
+              }
+            ],
+            "appearance": [
+              {
+                "id": 1,
+                "content": {
+                  "showAnimeUnwatchedCount": true,
+                  "showMangaUnreadCount": false,
+                  "hideAnimeSpoilers": false,
+                  "continueWatchingDefaultSorting": "TITLE",
+                  "libraryScreenCustomBannerPosition": "50% 50%",
+                  "libraryScreenCustomBannerOpacity": 50
+                },
+                "createdAt": 1794992400000,
+                "changedAt": 1794992400000
+              }
+            ],
+            "homeItems": [
+              {
+                "position": 0,
+                "itemId": "continue-watching",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              },
+              {
+                "position": 1,
+                "itemId": "my-lists",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              }
+            ],
+            "watchPositions": [
+              {
+                "mediaId": 21,
+                "kind": "onlinestream",
+                "episodeNumber": 3,
+                "positionSeconds": 600,
+                "durationSeconds": 1400,
+                "filepath": "",
+                "addedAt": 1794992400000,
+                "changedAt": 1794992400000,
+                "expiresAt": null
+              }
+            ],
+            "extensionConfigs": [
+              {
+                "id": "ext-a",
+                "version": 1,
+                "values": {
+                  "language": "de",
+                  "apiKey": "test-ext-key"
+                },
+                "origin": "core",
+                "changedAt": 1794992400000
+              }
+            ],
+            "sandboxSettings": [],
+            "onlinestreamMappings": [],
+            "mediaserverMappings": [],
+            "mangaMappings": [],
+            "mangaPreferences": [],
+            "offlineSettings": [
+              {
+                "id": 1,
+                "wifiOnly": true,
+                "changedAt": 1794992400000
+              }
+            ],
+            "silencedAnime": [
+              {
+                "anilistId": 5114,
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "metadataParents": [],
+            "playlists": [
+              {
+                "dbId": 1,
+                "name": "Evening",
+                "episodes": [],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              },
+              {
+                "dbId": 2,
+                "name": "Evening",
+                "episodes": [
+                  {
+                    "ep": 1
+                  }
+                ],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "torrentKept": [
+              {
+                "key": "settings",
+                "content": {
+                  "enabled": true,
+                  "autoSelect": true,
+                  "preferredResolution": "1080",
+                  "preloadNextStream": false,
+                  "includeInLibrary": false,
+                  "stopSeedingWhenFinished": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "key": "debrid-settings",
+                "content": {
+                  "enabled": false,
+                  "provider": "torbox",
+                  "streamAutoSelect": true,
+                  "streamPreferredResolution": "1080",
+                  "includeDebridStreamInLibrary": false
+                },
+                "changedAt": 1794992400000
+              }
+            ]
+          },
+          "extensions": {
+            "files": {
+              "ext-a.json": "{\"id\":\"ext-a\",\"name\":\"A\",\"version\":\"1.0.0\",\"type\":\"onlinestream-provider\",\"language\":\"typescript\",\"payload\":\"class Provider {}\"}"
+            },
+            "disabled": []
+          },
+          "localLists": null,
+          "preferences": {
+            "sea-media-core-preferences": "{\"autoNext\":true,\"autoPlay\":true,\"skipOpening\":false}",
+            "sea-video-core-settings": "{\"showChapterMarkers\":true,\"preferredSubtitleLanguage\":\"eng\"}",
+            "seanime-mobile-airing-notifications": "\"false\"",
+            "seanime-mobile-chapter-notifications": "\"true\""
+          },
+          "secrets": {
+            "seanime-core.account-token": "test-anilist-token",
+            "seanime-core-debrid-api-key": "test-debrid-key",
+            "seanime-nakama-host-password": "test-nakama-host-pass"
+          },
+          "stamps": {
+            "changed": {
+              "t/settings/library": 1795113000000,
+              "f/t/settings/library\u001flibraryPath": 1794992400000,
+              "f/t/settings/library\u001flibraryPaths": 1794992400000,
+              "f/t/settings/library\u001fautoUpdateProgress": 1794992400000,
+              "f/t/settings/library\u001fautoScan": 1795113000000,
+              "f/t/settings/library\u001frefreshLibraryOnStart": 1794992400000,
+              "f/t/settings/library\u001fenableOnlinestream": 1794992400000,
+              "f/t/settings/library\u001ftorrentProvider": 1794992400000,
+              "f/t/settings/library\u001fdefaultPlaybackSource": 1794992400000,
+              "f/t/settings/library\u001fenableManga": 1794992400000,
+              "f/t/settings/library\u001fdisableUpdateCheck": 1794992400000,
+              "t/settings/torrent": 1794992400000,
+              "f/t/settings/torrent\u001fdefaultTorrentClient": 1794992400000,
+              "f/t/settings/torrent\u001fqbittorrentPassword": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeDownloadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeUploadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeMaxActiveDownloads": 1794992400000,
+              "t/settings/anilist": 1794992400000,
+              "f/t/settings/anilist\u001fhideAudienceScore": 1794992400000,
+              "f/t/settings/anilist\u001fenableAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fblurAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fdisableCacheLayer": 1794992400000,
+              "t/settings/manga": 1794992400000,
+              "f/t/settings/manga\u001fdefaultMangaProvider": 1794992400000,
+              "f/t/settings/manga\u001fmangaAutoUpdateProgress": 1794992400000,
+              "t/settings/nakama": 1794992400000,
+              "f/t/settings/nakama\u001fenabled": 1794992400000,
+              "f/t/settings/nakama\u001fusername": 1794992400000,
+              "f/t/settings/nakama\u001fisHost": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerURL": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerPassword": 1794992400000,
+              "t/appearance/1": 1794992400000,
+              "f/t/appearance/1\u001fshowAnimeUnwatchedCount": 1794992400000,
+              "f/t/appearance/1\u001fshowMangaUnreadCount": 1794992400000,
+              "f/t/appearance/1\u001fhideAnimeSpoilers": 1794992400000,
+              "f/t/appearance/1\u001fcontinueWatchingDefaultSorting": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerPosition": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerOpacity": 1794992400000,
+              "t/watchPositions/21": 1794992400000,
+              "t/extensionConfigs/ext-a": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001flanguage": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001fapiKey": 1794992400000,
+              "t/offlineSettings/1": 1794992400000,
+              "t/silencedAnime/5114": 1794992400000,
+              "t/playlists/Evening": 1794992400000,
+              "t/playlists/Evening#2": 1794992400000,
+              "t/torrentKept/settings": 1794992400000,
+              "t/torrentKept/debrid-settings": 1794992400000,
+              "t/homeItems": 0,
+              "x/ext-a.json": 0,
+              "p/sea-media-core-preferences": 0,
+              "f/p/sea-media-core-preferences\u001fautoNext": 0,
+              "f/p/sea-media-core-preferences\u001fautoPlay": 1795113000000,
+              "f/p/sea-media-core-preferences\u001fskipOpening": 0,
+              "p/sea-video-core-settings": 0,
+              "f/p/sea-video-core-settings\u001fshowChapterMarkers": 0,
+              "f/p/sea-video-core-settings\u001fpreferredSubtitleLanguage": 0,
+              "p/seanime-mobile-airing-notifications": 1795176000000,
+              "p/seanime-mobile-chapter-notifications": 0,
+              "s/seanime-core.account-token": 0,
+              "s/seanime-core-debrid-api-key": 0,
+              "s/seanime-nakama-host-password": 0
+            },
+            "deleted": {
+              "t/playlists/Morning": 1795113000000,
+              "p/sea-search-recent": 1795113000000
+            }
+          }
+        },
+        "changedStamps": {
+          "p/seanime-mobile-airing-notifications": 1795176000000
+        },
+        "deletedStamps": {},
+        "clearedTombstones": []
+      }
+    },
+    {
+      "name": "preference-and-field-removed",
+      "note": "a whole preference and a field of a split preference are removed: tombstones, no change stamp",
+      "now": 1795176000000,
+      "changes": [
+        {
+          "op": "delete",
+          "key": "p/seanime-mobile-chapter-notifications"
+        },
+        {
+          "op": "delete",
+          "key": "f/p/sea-video-core-settings\u001fshowChapterMarkers"
+        }
+      ],
+      "expected": {
+        "package": {
+          "format": "seanime-mobile-backup",
+          "formatVersion": 1,
+          "appVersion": "4.2.0",
+          "createdAt": "2026-11-19T18:30:00.000Z",
+          "tables": {
+            "settings": [
+              {
+                "section": "library",
+                "content": {
+                  "libraryPath": "/storage/emulated/0/Anime",
+                  "libraryPaths": [
+                    "/storage/emulated/0/Anime",
+                    "/storage/emulated/0/Movies"
+                  ],
+                  "autoUpdateProgress": true,
+                  "autoScan": true,
+                  "refreshLibraryOnStart": false,
+                  "enableOnlinestream": true,
+                  "torrentProvider": "animetosho",
+                  "defaultPlaybackSource": "onlinestream",
+                  "enableManga": true,
+                  "disableUpdateCheck": false
+                },
+                "changedAt": 1795113000000
+              },
+              {
+                "section": "torrent",
+                "content": {
+                  "defaultTorrentClient": "qbittorrent",
+                  "qbittorrentPassword": "test-qbit-pass",
+                  "seanimeDownloadLimit": 0,
+                  "seanimeUploadLimit": 512,
+                  "seanimeMaxActiveDownloads": 3
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "anilist",
+                "content": {
+                  "hideAudienceScore": false,
+                  "enableAdultContent": false,
+                  "blurAdultContent": true,
+                  "disableCacheLayer": false
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "manga",
+                "content": {
+                  "defaultMangaProvider": "mangapill",
+                  "mangaAutoUpdateProgress": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "nakama",
+                "content": {
+                  "enabled": false,
+                  "username": "test-user",
+                  "isHost": false,
+                  "remoteServerURL": "",
+                  "remoteServerPassword": "test-nakama-pass"
+                },
+                "changedAt": 1794992400000
+              }
+            ],
+            "appearance": [
+              {
+                "id": 1,
+                "content": {
+                  "showAnimeUnwatchedCount": true,
+                  "showMangaUnreadCount": false,
+                  "hideAnimeSpoilers": false,
+                  "continueWatchingDefaultSorting": "TITLE",
+                  "libraryScreenCustomBannerPosition": "50% 50%",
+                  "libraryScreenCustomBannerOpacity": 50
+                },
+                "createdAt": 1794992400000,
+                "changedAt": 1794992400000
+              }
+            ],
+            "homeItems": [
+              {
+                "position": 0,
+                "itemId": "continue-watching",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              },
+              {
+                "position": 1,
+                "itemId": "my-lists",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              }
+            ],
+            "watchPositions": [
+              {
+                "mediaId": 21,
+                "kind": "onlinestream",
+                "episodeNumber": 3,
+                "positionSeconds": 600,
+                "durationSeconds": 1400,
+                "filepath": "",
+                "addedAt": 1794992400000,
+                "changedAt": 1794992400000,
+                "expiresAt": null
+              }
+            ],
+            "extensionConfigs": [
+              {
+                "id": "ext-a",
+                "version": 1,
+                "values": {
+                  "language": "de",
+                  "apiKey": "test-ext-key"
+                },
+                "origin": "core",
+                "changedAt": 1794992400000
+              }
+            ],
+            "sandboxSettings": [],
+            "onlinestreamMappings": [],
+            "mediaserverMappings": [],
+            "mangaMappings": [],
+            "mangaPreferences": [],
+            "offlineSettings": [
+              {
+                "id": 1,
+                "wifiOnly": true,
+                "changedAt": 1794992400000
+              }
+            ],
+            "silencedAnime": [
+              {
+                "anilistId": 5114,
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "metadataParents": [],
+            "playlists": [
+              {
+                "dbId": 1,
+                "name": "Evening",
+                "episodes": [],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              },
+              {
+                "dbId": 2,
+                "name": "Evening",
+                "episodes": [
+                  {
+                    "ep": 1
+                  }
+                ],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "torrentKept": [
+              {
+                "key": "settings",
+                "content": {
+                  "enabled": true,
+                  "autoSelect": true,
+                  "preferredResolution": "1080",
+                  "preloadNextStream": false,
+                  "includeInLibrary": false,
+                  "stopSeedingWhenFinished": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "key": "debrid-settings",
+                "content": {
+                  "enabled": false,
+                  "provider": "torbox",
+                  "streamAutoSelect": true,
+                  "streamPreferredResolution": "1080",
+                  "includeDebridStreamInLibrary": false
+                },
+                "changedAt": 1794992400000
+              }
+            ]
+          },
+          "extensions": {
+            "files": {
+              "ext-a.json": "{\"id\":\"ext-a\",\"name\":\"A\",\"version\":\"1.0.0\",\"type\":\"onlinestream-provider\",\"language\":\"typescript\",\"payload\":\"class Provider {}\"}"
+            },
+            "disabled": []
+          },
+          "localLists": null,
+          "preferences": {
+            "sea-media-core-preferences": "{\"autoNext\":true,\"autoPlay\":true,\"skipOpening\":false}",
+            "sea-video-core-settings": "{\"preferredSubtitleLanguage\":\"eng\"}",
+            "seanime-mobile-airing-notifications": "\"true\""
+          },
+          "secrets": {
+            "seanime-core.account-token": "test-anilist-token",
+            "seanime-core-debrid-api-key": "test-debrid-key",
+            "seanime-nakama-host-password": "test-nakama-host-pass"
+          },
+          "stamps": {
+            "changed": {
+              "t/settings/library": 1795113000000,
+              "f/t/settings/library\u001flibraryPath": 1794992400000,
+              "f/t/settings/library\u001flibraryPaths": 1794992400000,
+              "f/t/settings/library\u001fautoUpdateProgress": 1794992400000,
+              "f/t/settings/library\u001fautoScan": 1795113000000,
+              "f/t/settings/library\u001frefreshLibraryOnStart": 1794992400000,
+              "f/t/settings/library\u001fenableOnlinestream": 1794992400000,
+              "f/t/settings/library\u001ftorrentProvider": 1794992400000,
+              "f/t/settings/library\u001fdefaultPlaybackSource": 1794992400000,
+              "f/t/settings/library\u001fenableManga": 1794992400000,
+              "f/t/settings/library\u001fdisableUpdateCheck": 1794992400000,
+              "t/settings/torrent": 1794992400000,
+              "f/t/settings/torrent\u001fdefaultTorrentClient": 1794992400000,
+              "f/t/settings/torrent\u001fqbittorrentPassword": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeDownloadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeUploadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeMaxActiveDownloads": 1794992400000,
+              "t/settings/anilist": 1794992400000,
+              "f/t/settings/anilist\u001fhideAudienceScore": 1794992400000,
+              "f/t/settings/anilist\u001fenableAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fblurAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fdisableCacheLayer": 1794992400000,
+              "t/settings/manga": 1794992400000,
+              "f/t/settings/manga\u001fdefaultMangaProvider": 1794992400000,
+              "f/t/settings/manga\u001fmangaAutoUpdateProgress": 1794992400000,
+              "t/settings/nakama": 1794992400000,
+              "f/t/settings/nakama\u001fenabled": 1794992400000,
+              "f/t/settings/nakama\u001fusername": 1794992400000,
+              "f/t/settings/nakama\u001fisHost": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerURL": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerPassword": 1794992400000,
+              "t/appearance/1": 1794992400000,
+              "f/t/appearance/1\u001fshowAnimeUnwatchedCount": 1794992400000,
+              "f/t/appearance/1\u001fshowMangaUnreadCount": 1794992400000,
+              "f/t/appearance/1\u001fhideAnimeSpoilers": 1794992400000,
+              "f/t/appearance/1\u001fcontinueWatchingDefaultSorting": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerPosition": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerOpacity": 1794992400000,
+              "t/watchPositions/21": 1794992400000,
+              "t/extensionConfigs/ext-a": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001flanguage": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001fapiKey": 1794992400000,
+              "t/offlineSettings/1": 1794992400000,
+              "t/silencedAnime/5114": 1794992400000,
+              "t/playlists/Evening": 1794992400000,
+              "t/playlists/Evening#2": 1794992400000,
+              "t/torrentKept/settings": 1794992400000,
+              "t/torrentKept/debrid-settings": 1794992400000,
+              "t/homeItems": 0,
+              "x/ext-a.json": 0,
+              "p/sea-media-core-preferences": 0,
+              "f/p/sea-media-core-preferences\u001fautoNext": 0,
+              "f/p/sea-media-core-preferences\u001fautoPlay": 1795113000000,
+              "f/p/sea-media-core-preferences\u001fskipOpening": 0,
+              "p/sea-video-core-settings": 0,
+              "f/p/sea-video-core-settings\u001fpreferredSubtitleLanguage": 0,
+              "p/seanime-mobile-airing-notifications": 0,
+              "s/seanime-core.account-token": 0,
+              "s/seanime-core-debrid-api-key": 0,
+              "s/seanime-nakama-host-password": 0
+            },
+            "deleted": {
+              "t/playlists/Morning": 1795113000000,
+              "p/sea-search-recent": 1795113000000,
+              "f/p/sea-video-core-settings\u001fshowChapterMarkers": 1795176000000,
+              "p/seanime-mobile-chapter-notifications": 1795176000000
+            }
+          }
+        },
+        "changedStamps": {},
+        "deletedStamps": {
+          "f/p/sea-video-core-settings\u001fshowChapterMarkers": 1795176000000,
+          "p/seanime-mobile-chapter-notifications": 1795176000000
+        },
+        "clearedTombstones": []
+      }
+    },
+    {
+      "name": "recreate-removed-preference",
+      "note": "a preference a device removed earlier (tombstone in stamps.deleted) is set again: the tombstone goes, the time is above it",
+      "now": 1795176000000,
+      "changes": [
+        {
+          "op": "set",
+          "key": "p/sea-search-recent",
+          "value": "[\"one piece\"]"
+        }
+      ],
+      "expected": {
+        "package": {
+          "format": "seanime-mobile-backup",
+          "formatVersion": 1,
+          "appVersion": "4.2.0",
+          "createdAt": "2026-11-19T18:30:00.000Z",
+          "tables": {
+            "settings": [
+              {
+                "section": "library",
+                "content": {
+                  "libraryPath": "/storage/emulated/0/Anime",
+                  "libraryPaths": [
+                    "/storage/emulated/0/Anime",
+                    "/storage/emulated/0/Movies"
+                  ],
+                  "autoUpdateProgress": true,
+                  "autoScan": true,
+                  "refreshLibraryOnStart": false,
+                  "enableOnlinestream": true,
+                  "torrentProvider": "animetosho",
+                  "defaultPlaybackSource": "onlinestream",
+                  "enableManga": true,
+                  "disableUpdateCheck": false
+                },
+                "changedAt": 1795113000000
+              },
+              {
+                "section": "torrent",
+                "content": {
+                  "defaultTorrentClient": "qbittorrent",
+                  "qbittorrentPassword": "test-qbit-pass",
+                  "seanimeDownloadLimit": 0,
+                  "seanimeUploadLimit": 512,
+                  "seanimeMaxActiveDownloads": 3
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "anilist",
+                "content": {
+                  "hideAudienceScore": false,
+                  "enableAdultContent": false,
+                  "blurAdultContent": true,
+                  "disableCacheLayer": false
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "manga",
+                "content": {
+                  "defaultMangaProvider": "mangapill",
+                  "mangaAutoUpdateProgress": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "nakama",
+                "content": {
+                  "enabled": false,
+                  "username": "test-user",
+                  "isHost": false,
+                  "remoteServerURL": "",
+                  "remoteServerPassword": "test-nakama-pass"
+                },
+                "changedAt": 1794992400000
+              }
+            ],
+            "appearance": [
+              {
+                "id": 1,
+                "content": {
+                  "showAnimeUnwatchedCount": true,
+                  "showMangaUnreadCount": false,
+                  "hideAnimeSpoilers": false,
+                  "continueWatchingDefaultSorting": "TITLE",
+                  "libraryScreenCustomBannerPosition": "50% 50%",
+                  "libraryScreenCustomBannerOpacity": 50
+                },
+                "createdAt": 1794992400000,
+                "changedAt": 1794992400000
+              }
+            ],
+            "homeItems": [
+              {
+                "position": 0,
+                "itemId": "continue-watching",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              },
+              {
+                "position": 1,
+                "itemId": "my-lists",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              }
+            ],
+            "watchPositions": [
+              {
+                "mediaId": 21,
+                "kind": "onlinestream",
+                "episodeNumber": 3,
+                "positionSeconds": 600,
+                "durationSeconds": 1400,
+                "filepath": "",
+                "addedAt": 1794992400000,
+                "changedAt": 1794992400000,
+                "expiresAt": null
+              }
+            ],
+            "extensionConfigs": [
+              {
+                "id": "ext-a",
+                "version": 1,
+                "values": {
+                  "language": "de",
+                  "apiKey": "test-ext-key"
+                },
+                "origin": "core",
+                "changedAt": 1794992400000
+              }
+            ],
+            "sandboxSettings": [],
+            "onlinestreamMappings": [],
+            "mediaserverMappings": [],
+            "mangaMappings": [],
+            "mangaPreferences": [],
+            "offlineSettings": [
+              {
+                "id": 1,
+                "wifiOnly": true,
+                "changedAt": 1794992400000
+              }
+            ],
+            "silencedAnime": [
+              {
+                "anilistId": 5114,
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "metadataParents": [],
+            "playlists": [
+              {
+                "dbId": 1,
+                "name": "Evening",
+                "episodes": [],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              },
+              {
+                "dbId": 2,
+                "name": "Evening",
+                "episodes": [
+                  {
+                    "ep": 1
+                  }
+                ],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "torrentKept": [
+              {
+                "key": "settings",
+                "content": {
+                  "enabled": true,
+                  "autoSelect": true,
+                  "preferredResolution": "1080",
+                  "preloadNextStream": false,
+                  "includeInLibrary": false,
+                  "stopSeedingWhenFinished": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "key": "debrid-settings",
+                "content": {
+                  "enabled": false,
+                  "provider": "torbox",
+                  "streamAutoSelect": true,
+                  "streamPreferredResolution": "1080",
+                  "includeDebridStreamInLibrary": false
+                },
+                "changedAt": 1794992400000
+              }
+            ]
+          },
+          "extensions": {
+            "files": {
+              "ext-a.json": "{\"id\":\"ext-a\",\"name\":\"A\",\"version\":\"1.0.0\",\"type\":\"onlinestream-provider\",\"language\":\"typescript\",\"payload\":\"class Provider {}\"}"
+            },
+            "disabled": []
+          },
+          "localLists": null,
+          "preferences": {
+            "sea-media-core-preferences": "{\"autoNext\":true,\"autoPlay\":true,\"skipOpening\":false}",
+            "sea-video-core-settings": "{\"showChapterMarkers\":true,\"preferredSubtitleLanguage\":\"eng\"}",
+            "seanime-mobile-airing-notifications": "\"true\"",
+            "seanime-mobile-chapter-notifications": "\"true\"",
+            "sea-search-recent": "[\"one piece\"]"
+          },
+          "secrets": {
+            "seanime-core.account-token": "test-anilist-token",
+            "seanime-core-debrid-api-key": "test-debrid-key",
+            "seanime-nakama-host-password": "test-nakama-host-pass"
+          },
+          "stamps": {
+            "changed": {
+              "t/settings/library": 1795113000000,
+              "f/t/settings/library\u001flibraryPath": 1794992400000,
+              "f/t/settings/library\u001flibraryPaths": 1794992400000,
+              "f/t/settings/library\u001fautoUpdateProgress": 1794992400000,
+              "f/t/settings/library\u001fautoScan": 1795113000000,
+              "f/t/settings/library\u001frefreshLibraryOnStart": 1794992400000,
+              "f/t/settings/library\u001fenableOnlinestream": 1794992400000,
+              "f/t/settings/library\u001ftorrentProvider": 1794992400000,
+              "f/t/settings/library\u001fdefaultPlaybackSource": 1794992400000,
+              "f/t/settings/library\u001fenableManga": 1794992400000,
+              "f/t/settings/library\u001fdisableUpdateCheck": 1794992400000,
+              "t/settings/torrent": 1794992400000,
+              "f/t/settings/torrent\u001fdefaultTorrentClient": 1794992400000,
+              "f/t/settings/torrent\u001fqbittorrentPassword": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeDownloadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeUploadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeMaxActiveDownloads": 1794992400000,
+              "t/settings/anilist": 1794992400000,
+              "f/t/settings/anilist\u001fhideAudienceScore": 1794992400000,
+              "f/t/settings/anilist\u001fenableAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fblurAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fdisableCacheLayer": 1794992400000,
+              "t/settings/manga": 1794992400000,
+              "f/t/settings/manga\u001fdefaultMangaProvider": 1794992400000,
+              "f/t/settings/manga\u001fmangaAutoUpdateProgress": 1794992400000,
+              "t/settings/nakama": 1794992400000,
+              "f/t/settings/nakama\u001fenabled": 1794992400000,
+              "f/t/settings/nakama\u001fusername": 1794992400000,
+              "f/t/settings/nakama\u001fisHost": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerURL": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerPassword": 1794992400000,
+              "t/appearance/1": 1794992400000,
+              "f/t/appearance/1\u001fshowAnimeUnwatchedCount": 1794992400000,
+              "f/t/appearance/1\u001fshowMangaUnreadCount": 1794992400000,
+              "f/t/appearance/1\u001fhideAnimeSpoilers": 1794992400000,
+              "f/t/appearance/1\u001fcontinueWatchingDefaultSorting": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerPosition": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerOpacity": 1794992400000,
+              "t/watchPositions/21": 1794992400000,
+              "t/extensionConfigs/ext-a": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001flanguage": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001fapiKey": 1794992400000,
+              "t/offlineSettings/1": 1794992400000,
+              "t/silencedAnime/5114": 1794992400000,
+              "t/playlists/Evening": 1794992400000,
+              "t/playlists/Evening#2": 1794992400000,
+              "t/torrentKept/settings": 1794992400000,
+              "t/torrentKept/debrid-settings": 1794992400000,
+              "t/homeItems": 0,
+              "x/ext-a.json": 0,
+              "p/sea-media-core-preferences": 0,
+              "f/p/sea-media-core-preferences\u001fautoNext": 0,
+              "f/p/sea-media-core-preferences\u001fautoPlay": 1795113000000,
+              "f/p/sea-media-core-preferences\u001fskipOpening": 0,
+              "p/sea-video-core-settings": 0,
+              "f/p/sea-video-core-settings\u001fshowChapterMarkers": 0,
+              "f/p/sea-video-core-settings\u001fpreferredSubtitleLanguage": 0,
+              "p/seanime-mobile-airing-notifications": 0,
+              "p/seanime-mobile-chapter-notifications": 0,
+              "p/sea-search-recent": 1795176000000,
+              "s/seanime-core.account-token": 0,
+              "s/seanime-core-debrid-api-key": 0,
+              "s/seanime-nakama-host-password": 0
+            },
+            "deleted": {
+              "t/playlists/Morning": 1795113000000
+            }
+          }
+        },
+        "changedStamps": {
+          "p/sea-search-recent": 1795176000000
+        },
+        "deletedStamps": {},
+        "clearedTombstones": [
+          "p/sea-search-recent"
+        ]
+      }
+    },
+    {
+      "name": "replace-a-secret",
+      "note": "the debrid key is replaced (the website never shows a secret, it only replaces it)",
+      "now": 1795176000000,
+      "changes": [
+        {
+          "op": "set",
+          "key": "s/seanime-core-debrid-api-key",
+          "value": "test-new-debrid-key"
+        }
+      ],
+      "expected": {
+        "package": {
+          "format": "seanime-mobile-backup",
+          "formatVersion": 1,
+          "appVersion": "4.2.0",
+          "createdAt": "2026-11-19T18:30:00.000Z",
+          "tables": {
+            "settings": [
+              {
+                "section": "library",
+                "content": {
+                  "libraryPath": "/storage/emulated/0/Anime",
+                  "libraryPaths": [
+                    "/storage/emulated/0/Anime",
+                    "/storage/emulated/0/Movies"
+                  ],
+                  "autoUpdateProgress": true,
+                  "autoScan": true,
+                  "refreshLibraryOnStart": false,
+                  "enableOnlinestream": true,
+                  "torrentProvider": "animetosho",
+                  "defaultPlaybackSource": "onlinestream",
+                  "enableManga": true,
+                  "disableUpdateCheck": false
+                },
+                "changedAt": 1795113000000
+              },
+              {
+                "section": "torrent",
+                "content": {
+                  "defaultTorrentClient": "qbittorrent",
+                  "qbittorrentPassword": "test-qbit-pass",
+                  "seanimeDownloadLimit": 0,
+                  "seanimeUploadLimit": 512,
+                  "seanimeMaxActiveDownloads": 3
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "anilist",
+                "content": {
+                  "hideAudienceScore": false,
+                  "enableAdultContent": false,
+                  "blurAdultContent": true,
+                  "disableCacheLayer": false
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "manga",
+                "content": {
+                  "defaultMangaProvider": "mangapill",
+                  "mangaAutoUpdateProgress": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "nakama",
+                "content": {
+                  "enabled": false,
+                  "username": "test-user",
+                  "isHost": false,
+                  "remoteServerURL": "",
+                  "remoteServerPassword": "test-nakama-pass"
+                },
+                "changedAt": 1794992400000
+              }
+            ],
+            "appearance": [
+              {
+                "id": 1,
+                "content": {
+                  "showAnimeUnwatchedCount": true,
+                  "showMangaUnreadCount": false,
+                  "hideAnimeSpoilers": false,
+                  "continueWatchingDefaultSorting": "TITLE",
+                  "libraryScreenCustomBannerPosition": "50% 50%",
+                  "libraryScreenCustomBannerOpacity": 50
+                },
+                "createdAt": 1794992400000,
+                "changedAt": 1794992400000
+              }
+            ],
+            "homeItems": [
+              {
+                "position": 0,
+                "itemId": "continue-watching",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              },
+              {
+                "position": 1,
+                "itemId": "my-lists",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              }
+            ],
+            "watchPositions": [
+              {
+                "mediaId": 21,
+                "kind": "onlinestream",
+                "episodeNumber": 3,
+                "positionSeconds": 600,
+                "durationSeconds": 1400,
+                "filepath": "",
+                "addedAt": 1794992400000,
+                "changedAt": 1794992400000,
+                "expiresAt": null
+              }
+            ],
+            "extensionConfigs": [
+              {
+                "id": "ext-a",
+                "version": 1,
+                "values": {
+                  "language": "de",
+                  "apiKey": "test-ext-key"
+                },
+                "origin": "core",
+                "changedAt": 1794992400000
+              }
+            ],
+            "sandboxSettings": [],
+            "onlinestreamMappings": [],
+            "mediaserverMappings": [],
+            "mangaMappings": [],
+            "mangaPreferences": [],
+            "offlineSettings": [
+              {
+                "id": 1,
+                "wifiOnly": true,
+                "changedAt": 1794992400000
+              }
+            ],
+            "silencedAnime": [
+              {
+                "anilistId": 5114,
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "metadataParents": [],
+            "playlists": [
+              {
+                "dbId": 1,
+                "name": "Evening",
+                "episodes": [],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              },
+              {
+                "dbId": 2,
+                "name": "Evening",
+                "episodes": [
+                  {
+                    "ep": 1
+                  }
+                ],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "torrentKept": [
+              {
+                "key": "settings",
+                "content": {
+                  "enabled": true,
+                  "autoSelect": true,
+                  "preferredResolution": "1080",
+                  "preloadNextStream": false,
+                  "includeInLibrary": false,
+                  "stopSeedingWhenFinished": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "key": "debrid-settings",
+                "content": {
+                  "enabled": false,
+                  "provider": "torbox",
+                  "streamAutoSelect": true,
+                  "streamPreferredResolution": "1080",
+                  "includeDebridStreamInLibrary": false
+                },
+                "changedAt": 1794992400000
+              }
+            ]
+          },
+          "extensions": {
+            "files": {
+              "ext-a.json": "{\"id\":\"ext-a\",\"name\":\"A\",\"version\":\"1.0.0\",\"type\":\"onlinestream-provider\",\"language\":\"typescript\",\"payload\":\"class Provider {}\"}"
+            },
+            "disabled": []
+          },
+          "localLists": null,
+          "preferences": {
+            "sea-media-core-preferences": "{\"autoNext\":true,\"autoPlay\":true,\"skipOpening\":false}",
+            "sea-video-core-settings": "{\"showChapterMarkers\":true,\"preferredSubtitleLanguage\":\"eng\"}",
+            "seanime-mobile-airing-notifications": "\"true\"",
+            "seanime-mobile-chapter-notifications": "\"true\""
+          },
+          "secrets": {
+            "seanime-core.account-token": "test-anilist-token",
+            "seanime-core-debrid-api-key": "test-new-debrid-key",
+            "seanime-nakama-host-password": "test-nakama-host-pass"
+          },
+          "stamps": {
+            "changed": {
+              "t/settings/library": 1795113000000,
+              "f/t/settings/library\u001flibraryPath": 1794992400000,
+              "f/t/settings/library\u001flibraryPaths": 1794992400000,
+              "f/t/settings/library\u001fautoUpdateProgress": 1794992400000,
+              "f/t/settings/library\u001fautoScan": 1795113000000,
+              "f/t/settings/library\u001frefreshLibraryOnStart": 1794992400000,
+              "f/t/settings/library\u001fenableOnlinestream": 1794992400000,
+              "f/t/settings/library\u001ftorrentProvider": 1794992400000,
+              "f/t/settings/library\u001fdefaultPlaybackSource": 1794992400000,
+              "f/t/settings/library\u001fenableManga": 1794992400000,
+              "f/t/settings/library\u001fdisableUpdateCheck": 1794992400000,
+              "t/settings/torrent": 1794992400000,
+              "f/t/settings/torrent\u001fdefaultTorrentClient": 1794992400000,
+              "f/t/settings/torrent\u001fqbittorrentPassword": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeDownloadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeUploadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeMaxActiveDownloads": 1794992400000,
+              "t/settings/anilist": 1794992400000,
+              "f/t/settings/anilist\u001fhideAudienceScore": 1794992400000,
+              "f/t/settings/anilist\u001fenableAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fblurAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fdisableCacheLayer": 1794992400000,
+              "t/settings/manga": 1794992400000,
+              "f/t/settings/manga\u001fdefaultMangaProvider": 1794992400000,
+              "f/t/settings/manga\u001fmangaAutoUpdateProgress": 1794992400000,
+              "t/settings/nakama": 1794992400000,
+              "f/t/settings/nakama\u001fenabled": 1794992400000,
+              "f/t/settings/nakama\u001fusername": 1794992400000,
+              "f/t/settings/nakama\u001fisHost": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerURL": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerPassword": 1794992400000,
+              "t/appearance/1": 1794992400000,
+              "f/t/appearance/1\u001fshowAnimeUnwatchedCount": 1794992400000,
+              "f/t/appearance/1\u001fshowMangaUnreadCount": 1794992400000,
+              "f/t/appearance/1\u001fhideAnimeSpoilers": 1794992400000,
+              "f/t/appearance/1\u001fcontinueWatchingDefaultSorting": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerPosition": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerOpacity": 1794992400000,
+              "t/watchPositions/21": 1794992400000,
+              "t/extensionConfigs/ext-a": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001flanguage": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001fapiKey": 1794992400000,
+              "t/offlineSettings/1": 1794992400000,
+              "t/silencedAnime/5114": 1794992400000,
+              "t/playlists/Evening": 1794992400000,
+              "t/playlists/Evening#2": 1794992400000,
+              "t/torrentKept/settings": 1794992400000,
+              "t/torrentKept/debrid-settings": 1794992400000,
+              "t/homeItems": 0,
+              "x/ext-a.json": 0,
+              "p/sea-media-core-preferences": 0,
+              "f/p/sea-media-core-preferences\u001fautoNext": 0,
+              "f/p/sea-media-core-preferences\u001fautoPlay": 1795113000000,
+              "f/p/sea-media-core-preferences\u001fskipOpening": 0,
+              "p/sea-video-core-settings": 0,
+              "f/p/sea-video-core-settings\u001fshowChapterMarkers": 0,
+              "f/p/sea-video-core-settings\u001fpreferredSubtitleLanguage": 0,
+              "p/seanime-mobile-airing-notifications": 0,
+              "p/seanime-mobile-chapter-notifications": 0,
+              "s/seanime-core.account-token": 0,
+              "s/seanime-core-debrid-api-key": 1795176000000,
+              "s/seanime-nakama-host-password": 0
+            },
+            "deleted": {
+              "t/playlists/Morning": 1795113000000,
+              "p/sea-search-recent": 1795113000000
+            }
+          }
+        },
+        "changedStamps": {
+          "s/seanime-core-debrid-api-key": 1795176000000
+        },
+        "deletedStamps": {},
+        "clearedTombstones": []
+      }
+    },
+    {
+      "name": "whole-row-torrent-kept",
+      "note": "a whole row (torrentKept): columns replaced, changedAt and stamp set to the new time",
+      "now": 1795176000000,
+      "changes": [
+        {
+          "op": "set",
+          "key": "t/torrentKept/settings",
+          "value": {
+            "content": {
+              "enabled": false,
+              "autoSelect": true,
+              "preferredResolution": "720",
+              "preloadNextStream": true,
+              "includeInLibrary": false,
+              "stopSeedingWhenFinished": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "package": {
+          "format": "seanime-mobile-backup",
+          "formatVersion": 1,
+          "appVersion": "4.2.0",
+          "createdAt": "2026-11-19T18:30:00.000Z",
+          "tables": {
+            "settings": [
+              {
+                "section": "library",
+                "content": {
+                  "libraryPath": "/storage/emulated/0/Anime",
+                  "libraryPaths": [
+                    "/storage/emulated/0/Anime",
+                    "/storage/emulated/0/Movies"
+                  ],
+                  "autoUpdateProgress": true,
+                  "autoScan": true,
+                  "refreshLibraryOnStart": false,
+                  "enableOnlinestream": true,
+                  "torrentProvider": "animetosho",
+                  "defaultPlaybackSource": "onlinestream",
+                  "enableManga": true,
+                  "disableUpdateCheck": false
+                },
+                "changedAt": 1795113000000
+              },
+              {
+                "section": "torrent",
+                "content": {
+                  "defaultTorrentClient": "qbittorrent",
+                  "qbittorrentPassword": "test-qbit-pass",
+                  "seanimeDownloadLimit": 0,
+                  "seanimeUploadLimit": 512,
+                  "seanimeMaxActiveDownloads": 3
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "anilist",
+                "content": {
+                  "hideAudienceScore": false,
+                  "enableAdultContent": false,
+                  "blurAdultContent": true,
+                  "disableCacheLayer": false
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "manga",
+                "content": {
+                  "defaultMangaProvider": "mangapill",
+                  "mangaAutoUpdateProgress": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "nakama",
+                "content": {
+                  "enabled": false,
+                  "username": "test-user",
+                  "isHost": false,
+                  "remoteServerURL": "",
+                  "remoteServerPassword": "test-nakama-pass"
+                },
+                "changedAt": 1794992400000
+              }
+            ],
+            "appearance": [
+              {
+                "id": 1,
+                "content": {
+                  "showAnimeUnwatchedCount": true,
+                  "showMangaUnreadCount": false,
+                  "hideAnimeSpoilers": false,
+                  "continueWatchingDefaultSorting": "TITLE",
+                  "libraryScreenCustomBannerPosition": "50% 50%",
+                  "libraryScreenCustomBannerOpacity": 50
+                },
+                "createdAt": 1794992400000,
+                "changedAt": 1794992400000
+              }
+            ],
+            "homeItems": [
+              {
+                "position": 0,
+                "itemId": "continue-watching",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              },
+              {
+                "position": 1,
+                "itemId": "my-lists",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              }
+            ],
+            "watchPositions": [
+              {
+                "mediaId": 21,
+                "kind": "onlinestream",
+                "episodeNumber": 3,
+                "positionSeconds": 600,
+                "durationSeconds": 1400,
+                "filepath": "",
+                "addedAt": 1794992400000,
+                "changedAt": 1794992400000,
+                "expiresAt": null
+              }
+            ],
+            "extensionConfigs": [
+              {
+                "id": "ext-a",
+                "version": 1,
+                "values": {
+                  "language": "de",
+                  "apiKey": "test-ext-key"
+                },
+                "origin": "core",
+                "changedAt": 1794992400000
+              }
+            ],
+            "sandboxSettings": [],
+            "onlinestreamMappings": [],
+            "mediaserverMappings": [],
+            "mangaMappings": [],
+            "mangaPreferences": [],
+            "offlineSettings": [
+              {
+                "id": 1,
+                "wifiOnly": true,
+                "changedAt": 1794992400000
+              }
+            ],
+            "silencedAnime": [
+              {
+                "anilistId": 5114,
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "metadataParents": [],
+            "playlists": [
+              {
+                "dbId": 1,
+                "name": "Evening",
+                "episodes": [],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              },
+              {
+                "dbId": 2,
+                "name": "Evening",
+                "episodes": [
+                  {
+                    "ep": 1
+                  }
+                ],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "torrentKept": [
+              {
+                "key": "settings",
+                "content": {
+                  "enabled": false,
+                  "autoSelect": true,
+                  "preferredResolution": "720",
+                  "preloadNextStream": true,
+                  "includeInLibrary": false,
+                  "stopSeedingWhenFinished": true
+                },
+                "changedAt": 1795176000000
+              },
+              {
+                "key": "debrid-settings",
+                "content": {
+                  "enabled": false,
+                  "provider": "torbox",
+                  "streamAutoSelect": true,
+                  "streamPreferredResolution": "1080",
+                  "includeDebridStreamInLibrary": false
+                },
+                "changedAt": 1794992400000
+              }
+            ]
+          },
+          "extensions": {
+            "files": {
+              "ext-a.json": "{\"id\":\"ext-a\",\"name\":\"A\",\"version\":\"1.0.0\",\"type\":\"onlinestream-provider\",\"language\":\"typescript\",\"payload\":\"class Provider {}\"}"
+            },
+            "disabled": []
+          },
+          "localLists": null,
+          "preferences": {
+            "sea-media-core-preferences": "{\"autoNext\":true,\"autoPlay\":true,\"skipOpening\":false}",
+            "sea-video-core-settings": "{\"showChapterMarkers\":true,\"preferredSubtitleLanguage\":\"eng\"}",
+            "seanime-mobile-airing-notifications": "\"true\"",
+            "seanime-mobile-chapter-notifications": "\"true\""
+          },
+          "secrets": {
+            "seanime-core.account-token": "test-anilist-token",
+            "seanime-core-debrid-api-key": "test-debrid-key",
+            "seanime-nakama-host-password": "test-nakama-host-pass"
+          },
+          "stamps": {
+            "changed": {
+              "t/settings/library": 1795113000000,
+              "f/t/settings/library\u001flibraryPath": 1794992400000,
+              "f/t/settings/library\u001flibraryPaths": 1794992400000,
+              "f/t/settings/library\u001fautoUpdateProgress": 1794992400000,
+              "f/t/settings/library\u001fautoScan": 1795113000000,
+              "f/t/settings/library\u001frefreshLibraryOnStart": 1794992400000,
+              "f/t/settings/library\u001fenableOnlinestream": 1794992400000,
+              "f/t/settings/library\u001ftorrentProvider": 1794992400000,
+              "f/t/settings/library\u001fdefaultPlaybackSource": 1794992400000,
+              "f/t/settings/library\u001fenableManga": 1794992400000,
+              "f/t/settings/library\u001fdisableUpdateCheck": 1794992400000,
+              "t/settings/torrent": 1794992400000,
+              "f/t/settings/torrent\u001fdefaultTorrentClient": 1794992400000,
+              "f/t/settings/torrent\u001fqbittorrentPassword": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeDownloadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeUploadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeMaxActiveDownloads": 1794992400000,
+              "t/settings/anilist": 1794992400000,
+              "f/t/settings/anilist\u001fhideAudienceScore": 1794992400000,
+              "f/t/settings/anilist\u001fenableAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fblurAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fdisableCacheLayer": 1794992400000,
+              "t/settings/manga": 1794992400000,
+              "f/t/settings/manga\u001fdefaultMangaProvider": 1794992400000,
+              "f/t/settings/manga\u001fmangaAutoUpdateProgress": 1794992400000,
+              "t/settings/nakama": 1794992400000,
+              "f/t/settings/nakama\u001fenabled": 1794992400000,
+              "f/t/settings/nakama\u001fusername": 1794992400000,
+              "f/t/settings/nakama\u001fisHost": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerURL": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerPassword": 1794992400000,
+              "t/appearance/1": 1794992400000,
+              "f/t/appearance/1\u001fshowAnimeUnwatchedCount": 1794992400000,
+              "f/t/appearance/1\u001fshowMangaUnreadCount": 1794992400000,
+              "f/t/appearance/1\u001fhideAnimeSpoilers": 1794992400000,
+              "f/t/appearance/1\u001fcontinueWatchingDefaultSorting": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerPosition": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerOpacity": 1794992400000,
+              "t/watchPositions/21": 1794992400000,
+              "t/extensionConfigs/ext-a": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001flanguage": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001fapiKey": 1794992400000,
+              "t/offlineSettings/1": 1794992400000,
+              "t/silencedAnime/5114": 1794992400000,
+              "t/playlists/Evening": 1794992400000,
+              "t/playlists/Evening#2": 1794992400000,
+              "t/torrentKept/settings": 1795176000000,
+              "t/torrentKept/debrid-settings": 1794992400000,
+              "t/homeItems": 0,
+              "x/ext-a.json": 0,
+              "p/sea-media-core-preferences": 0,
+              "f/p/sea-media-core-preferences\u001fautoNext": 0,
+              "f/p/sea-media-core-preferences\u001fautoPlay": 1795113000000,
+              "f/p/sea-media-core-preferences\u001fskipOpening": 0,
+              "p/sea-video-core-settings": 0,
+              "f/p/sea-video-core-settings\u001fshowChapterMarkers": 0,
+              "f/p/sea-video-core-settings\u001fpreferredSubtitleLanguage": 0,
+              "p/seanime-mobile-airing-notifications": 0,
+              "p/seanime-mobile-chapter-notifications": 0,
+              "s/seanime-core.account-token": 0,
+              "s/seanime-core-debrid-api-key": 0,
+              "s/seanime-nakama-host-password": 0
+            },
+            "deleted": {
+              "t/playlists/Morning": 1795113000000,
+              "p/sea-search-recent": 1795113000000
+            }
+          }
+        },
+        "changedStamps": {
+          "t/torrentKept/settings": 1795176000000
+        },
+        "deletedStamps": {},
+        "clearedTombstones": []
+      }
+    },
+    {
+      "name": "whole-row-offline-settings",
+      "note": "download only on Wi-Fi: a one-column row",
+      "now": 1795176000000,
+      "changes": [
+        {
+          "op": "set",
+          "key": "t/offlineSettings/1",
+          "value": {
+            "wifiOnly": false
+          }
+        }
+      ],
+      "expected": {
+        "package": {
+          "format": "seanime-mobile-backup",
+          "formatVersion": 1,
+          "appVersion": "4.2.0",
+          "createdAt": "2026-11-19T18:30:00.000Z",
+          "tables": {
+            "settings": [
+              {
+                "section": "library",
+                "content": {
+                  "libraryPath": "/storage/emulated/0/Anime",
+                  "libraryPaths": [
+                    "/storage/emulated/0/Anime",
+                    "/storage/emulated/0/Movies"
+                  ],
+                  "autoUpdateProgress": true,
+                  "autoScan": true,
+                  "refreshLibraryOnStart": false,
+                  "enableOnlinestream": true,
+                  "torrentProvider": "animetosho",
+                  "defaultPlaybackSource": "onlinestream",
+                  "enableManga": true,
+                  "disableUpdateCheck": false
+                },
+                "changedAt": 1795113000000
+              },
+              {
+                "section": "torrent",
+                "content": {
+                  "defaultTorrentClient": "qbittorrent",
+                  "qbittorrentPassword": "test-qbit-pass",
+                  "seanimeDownloadLimit": 0,
+                  "seanimeUploadLimit": 512,
+                  "seanimeMaxActiveDownloads": 3
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "anilist",
+                "content": {
+                  "hideAudienceScore": false,
+                  "enableAdultContent": false,
+                  "blurAdultContent": true,
+                  "disableCacheLayer": false
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "manga",
+                "content": {
+                  "defaultMangaProvider": "mangapill",
+                  "mangaAutoUpdateProgress": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "nakama",
+                "content": {
+                  "enabled": false,
+                  "username": "test-user",
+                  "isHost": false,
+                  "remoteServerURL": "",
+                  "remoteServerPassword": "test-nakama-pass"
+                },
+                "changedAt": 1794992400000
+              }
+            ],
+            "appearance": [
+              {
+                "id": 1,
+                "content": {
+                  "showAnimeUnwatchedCount": true,
+                  "showMangaUnreadCount": false,
+                  "hideAnimeSpoilers": false,
+                  "continueWatchingDefaultSorting": "TITLE",
+                  "libraryScreenCustomBannerPosition": "50% 50%",
+                  "libraryScreenCustomBannerOpacity": 50
+                },
+                "createdAt": 1794992400000,
+                "changedAt": 1794992400000
+              }
+            ],
+            "homeItems": [
+              {
+                "position": 0,
+                "itemId": "continue-watching",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              },
+              {
+                "position": 1,
+                "itemId": "my-lists",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              }
+            ],
+            "watchPositions": [
+              {
+                "mediaId": 21,
+                "kind": "onlinestream",
+                "episodeNumber": 3,
+                "positionSeconds": 600,
+                "durationSeconds": 1400,
+                "filepath": "",
+                "addedAt": 1794992400000,
+                "changedAt": 1794992400000,
+                "expiresAt": null
+              }
+            ],
+            "extensionConfigs": [
+              {
+                "id": "ext-a",
+                "version": 1,
+                "values": {
+                  "language": "de",
+                  "apiKey": "test-ext-key"
+                },
+                "origin": "core",
+                "changedAt": 1794992400000
+              }
+            ],
+            "sandboxSettings": [],
+            "onlinestreamMappings": [],
+            "mediaserverMappings": [],
+            "mangaMappings": [],
+            "mangaPreferences": [],
+            "offlineSettings": [
+              {
+                "id": 1,
+                "wifiOnly": false,
+                "changedAt": 1795176000000
+              }
+            ],
+            "silencedAnime": [
+              {
+                "anilistId": 5114,
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "metadataParents": [],
+            "playlists": [
+              {
+                "dbId": 1,
+                "name": "Evening",
+                "episodes": [],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              },
+              {
+                "dbId": 2,
+                "name": "Evening",
+                "episodes": [
+                  {
+                    "ep": 1
+                  }
+                ],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "torrentKept": [
+              {
+                "key": "settings",
+                "content": {
+                  "enabled": true,
+                  "autoSelect": true,
+                  "preferredResolution": "1080",
+                  "preloadNextStream": false,
+                  "includeInLibrary": false,
+                  "stopSeedingWhenFinished": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "key": "debrid-settings",
+                "content": {
+                  "enabled": false,
+                  "provider": "torbox",
+                  "streamAutoSelect": true,
+                  "streamPreferredResolution": "1080",
+                  "includeDebridStreamInLibrary": false
+                },
+                "changedAt": 1794992400000
+              }
+            ]
+          },
+          "extensions": {
+            "files": {
+              "ext-a.json": "{\"id\":\"ext-a\",\"name\":\"A\",\"version\":\"1.0.0\",\"type\":\"onlinestream-provider\",\"language\":\"typescript\",\"payload\":\"class Provider {}\"}"
+            },
+            "disabled": []
+          },
+          "localLists": null,
+          "preferences": {
+            "sea-media-core-preferences": "{\"autoNext\":true,\"autoPlay\":true,\"skipOpening\":false}",
+            "sea-video-core-settings": "{\"showChapterMarkers\":true,\"preferredSubtitleLanguage\":\"eng\"}",
+            "seanime-mobile-airing-notifications": "\"true\"",
+            "seanime-mobile-chapter-notifications": "\"true\""
+          },
+          "secrets": {
+            "seanime-core.account-token": "test-anilist-token",
+            "seanime-core-debrid-api-key": "test-debrid-key",
+            "seanime-nakama-host-password": "test-nakama-host-pass"
+          },
+          "stamps": {
+            "changed": {
+              "t/settings/library": 1795113000000,
+              "f/t/settings/library\u001flibraryPath": 1794992400000,
+              "f/t/settings/library\u001flibraryPaths": 1794992400000,
+              "f/t/settings/library\u001fautoUpdateProgress": 1794992400000,
+              "f/t/settings/library\u001fautoScan": 1795113000000,
+              "f/t/settings/library\u001frefreshLibraryOnStart": 1794992400000,
+              "f/t/settings/library\u001fenableOnlinestream": 1794992400000,
+              "f/t/settings/library\u001ftorrentProvider": 1794992400000,
+              "f/t/settings/library\u001fdefaultPlaybackSource": 1794992400000,
+              "f/t/settings/library\u001fenableManga": 1794992400000,
+              "f/t/settings/library\u001fdisableUpdateCheck": 1794992400000,
+              "t/settings/torrent": 1794992400000,
+              "f/t/settings/torrent\u001fdefaultTorrentClient": 1794992400000,
+              "f/t/settings/torrent\u001fqbittorrentPassword": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeDownloadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeUploadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeMaxActiveDownloads": 1794992400000,
+              "t/settings/anilist": 1794992400000,
+              "f/t/settings/anilist\u001fhideAudienceScore": 1794992400000,
+              "f/t/settings/anilist\u001fenableAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fblurAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fdisableCacheLayer": 1794992400000,
+              "t/settings/manga": 1794992400000,
+              "f/t/settings/manga\u001fdefaultMangaProvider": 1794992400000,
+              "f/t/settings/manga\u001fmangaAutoUpdateProgress": 1794992400000,
+              "t/settings/nakama": 1794992400000,
+              "f/t/settings/nakama\u001fenabled": 1794992400000,
+              "f/t/settings/nakama\u001fusername": 1794992400000,
+              "f/t/settings/nakama\u001fisHost": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerURL": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerPassword": 1794992400000,
+              "t/appearance/1": 1794992400000,
+              "f/t/appearance/1\u001fshowAnimeUnwatchedCount": 1794992400000,
+              "f/t/appearance/1\u001fshowMangaUnreadCount": 1794992400000,
+              "f/t/appearance/1\u001fhideAnimeSpoilers": 1794992400000,
+              "f/t/appearance/1\u001fcontinueWatchingDefaultSorting": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerPosition": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerOpacity": 1794992400000,
+              "t/watchPositions/21": 1794992400000,
+              "t/extensionConfigs/ext-a": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001flanguage": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001fapiKey": 1794992400000,
+              "t/offlineSettings/1": 1795176000000,
+              "t/silencedAnime/5114": 1794992400000,
+              "t/playlists/Evening": 1794992400000,
+              "t/playlists/Evening#2": 1794992400000,
+              "t/torrentKept/settings": 1794992400000,
+              "t/torrentKept/debrid-settings": 1794992400000,
+              "t/homeItems": 0,
+              "x/ext-a.json": 0,
+              "p/sea-media-core-preferences": 0,
+              "f/p/sea-media-core-preferences\u001fautoNext": 0,
+              "f/p/sea-media-core-preferences\u001fautoPlay": 1795113000000,
+              "f/p/sea-media-core-preferences\u001fskipOpening": 0,
+              "p/sea-video-core-settings": 0,
+              "f/p/sea-video-core-settings\u001fshowChapterMarkers": 0,
+              "f/p/sea-video-core-settings\u001fpreferredSubtitleLanguage": 0,
+              "p/seanime-mobile-airing-notifications": 0,
+              "p/seanime-mobile-chapter-notifications": 0,
+              "s/seanime-core.account-token": 0,
+              "s/seanime-core-debrid-api-key": 0,
+              "s/seanime-nakama-host-password": 0
+            },
+            "deleted": {
+              "t/playlists/Morning": 1795113000000,
+              "p/sea-search-recent": 1795113000000
+            }
+          }
+        },
+        "changedStamps": {
+          "t/offlineSettings/1": 1795176000000
+        },
+        "deletedStamps": {},
+        "clearedTombstones": []
+      }
+    },
+    {
+      "name": "clock-behind-the-stamps",
+      "note": "the browser clock is before the last stamp of the field (T1): the new time is stamp + 1 (plan 2.3 rule 2)",
+      "now": 1794992400000,
+      "changes": [
+        {
+          "op": "set",
+          "key": "f/p/sea-media-core-preferences\u001fautoPlay",
+          "value": false
+        }
+      ],
+      "expected": {
+        "package": {
+          "format": "seanime-mobile-backup",
+          "formatVersion": 1,
+          "appVersion": "4.2.0",
+          "createdAt": "2026-11-19T18:30:00.000Z",
+          "tables": {
+            "settings": [
+              {
+                "section": "library",
+                "content": {
+                  "libraryPath": "/storage/emulated/0/Anime",
+                  "libraryPaths": [
+                    "/storage/emulated/0/Anime",
+                    "/storage/emulated/0/Movies"
+                  ],
+                  "autoUpdateProgress": true,
+                  "autoScan": true,
+                  "refreshLibraryOnStart": false,
+                  "enableOnlinestream": true,
+                  "torrentProvider": "animetosho",
+                  "defaultPlaybackSource": "onlinestream",
+                  "enableManga": true,
+                  "disableUpdateCheck": false
+                },
+                "changedAt": 1795113000000
+              },
+              {
+                "section": "torrent",
+                "content": {
+                  "defaultTorrentClient": "qbittorrent",
+                  "qbittorrentPassword": "test-qbit-pass",
+                  "seanimeDownloadLimit": 0,
+                  "seanimeUploadLimit": 512,
+                  "seanimeMaxActiveDownloads": 3
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "anilist",
+                "content": {
+                  "hideAudienceScore": false,
+                  "enableAdultContent": false,
+                  "blurAdultContent": true,
+                  "disableCacheLayer": false
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "manga",
+                "content": {
+                  "defaultMangaProvider": "mangapill",
+                  "mangaAutoUpdateProgress": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "section": "nakama",
+                "content": {
+                  "enabled": false,
+                  "username": "test-user",
+                  "isHost": false,
+                  "remoteServerURL": "",
+                  "remoteServerPassword": "test-nakama-pass"
+                },
+                "changedAt": 1794992400000
+              }
+            ],
+            "appearance": [
+              {
+                "id": 1,
+                "content": {
+                  "showAnimeUnwatchedCount": true,
+                  "showMangaUnreadCount": false,
+                  "hideAnimeSpoilers": false,
+                  "continueWatchingDefaultSorting": "TITLE",
+                  "libraryScreenCustomBannerPosition": "50% 50%",
+                  "libraryScreenCustomBannerOpacity": 50
+                },
+                "createdAt": 1794992400000,
+                "changedAt": 1794992400000
+              }
+            ],
+            "homeItems": [
+              {
+                "position": 0,
+                "itemId": "continue-watching",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              },
+              {
+                "position": 1,
+                "itemId": "my-lists",
+                "kind": "builtin",
+                "schemaVersion": 1,
+                "options": null
+              }
+            ],
+            "watchPositions": [
+              {
+                "mediaId": 21,
+                "kind": "onlinestream",
+                "episodeNumber": 3,
+                "positionSeconds": 600,
+                "durationSeconds": 1400,
+                "filepath": "",
+                "addedAt": 1794992400000,
+                "changedAt": 1794992400000,
+                "expiresAt": null
+              }
+            ],
+            "extensionConfigs": [
+              {
+                "id": "ext-a",
+                "version": 1,
+                "values": {
+                  "language": "de",
+                  "apiKey": "test-ext-key"
+                },
+                "origin": "core",
+                "changedAt": 1794992400000
+              }
+            ],
+            "sandboxSettings": [],
+            "onlinestreamMappings": [],
+            "mediaserverMappings": [],
+            "mangaMappings": [],
+            "mangaPreferences": [],
+            "offlineSettings": [
+              {
+                "id": 1,
+                "wifiOnly": true,
+                "changedAt": 1794992400000
+              }
+            ],
+            "silencedAnime": [
+              {
+                "anilistId": 5114,
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "metadataParents": [],
+            "playlists": [
+              {
+                "dbId": 1,
+                "name": "Evening",
+                "episodes": [],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              },
+              {
+                "dbId": 2,
+                "name": "Evening",
+                "episodes": [
+                  {
+                    "ep": 1
+                  }
+                ],
+                "createdAt": 1794992400000,
+                "updatedAt": 1794992400000
+              }
+            ],
+            "torrentKept": [
+              {
+                "key": "settings",
+                "content": {
+                  "enabled": true,
+                  "autoSelect": true,
+                  "preferredResolution": "1080",
+                  "preloadNextStream": false,
+                  "includeInLibrary": false,
+                  "stopSeedingWhenFinished": true
+                },
+                "changedAt": 1794992400000
+              },
+              {
+                "key": "debrid-settings",
+                "content": {
+                  "enabled": false,
+                  "provider": "torbox",
+                  "streamAutoSelect": true,
+                  "streamPreferredResolution": "1080",
+                  "includeDebridStreamInLibrary": false
+                },
+                "changedAt": 1794992400000
+              }
+            ]
+          },
+          "extensions": {
+            "files": {
+              "ext-a.json": "{\"id\":\"ext-a\",\"name\":\"A\",\"version\":\"1.0.0\",\"type\":\"onlinestream-provider\",\"language\":\"typescript\",\"payload\":\"class Provider {}\"}"
+            },
+            "disabled": []
+          },
+          "localLists": null,
+          "preferences": {
+            "sea-media-core-preferences": "{\"autoNext\":true,\"autoPlay\":false,\"skipOpening\":false}",
+            "sea-video-core-settings": "{\"showChapterMarkers\":true,\"preferredSubtitleLanguage\":\"eng\"}",
+            "seanime-mobile-airing-notifications": "\"true\"",
+            "seanime-mobile-chapter-notifications": "\"true\""
+          },
+          "secrets": {
+            "seanime-core.account-token": "test-anilist-token",
+            "seanime-core-debrid-api-key": "test-debrid-key",
+            "seanime-nakama-host-password": "test-nakama-host-pass"
+          },
+          "stamps": {
+            "changed": {
+              "t/settings/library": 1795113000000,
+              "f/t/settings/library\u001flibraryPath": 1794992400000,
+              "f/t/settings/library\u001flibraryPaths": 1794992400000,
+              "f/t/settings/library\u001fautoUpdateProgress": 1794992400000,
+              "f/t/settings/library\u001fautoScan": 1795113000000,
+              "f/t/settings/library\u001frefreshLibraryOnStart": 1794992400000,
+              "f/t/settings/library\u001fenableOnlinestream": 1794992400000,
+              "f/t/settings/library\u001ftorrentProvider": 1794992400000,
+              "f/t/settings/library\u001fdefaultPlaybackSource": 1794992400000,
+              "f/t/settings/library\u001fenableManga": 1794992400000,
+              "f/t/settings/library\u001fdisableUpdateCheck": 1794992400000,
+              "t/settings/torrent": 1794992400000,
+              "f/t/settings/torrent\u001fdefaultTorrentClient": 1794992400000,
+              "f/t/settings/torrent\u001fqbittorrentPassword": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeDownloadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeUploadLimit": 1794992400000,
+              "f/t/settings/torrent\u001fseanimeMaxActiveDownloads": 1794992400000,
+              "t/settings/anilist": 1794992400000,
+              "f/t/settings/anilist\u001fhideAudienceScore": 1794992400000,
+              "f/t/settings/anilist\u001fenableAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fblurAdultContent": 1794992400000,
+              "f/t/settings/anilist\u001fdisableCacheLayer": 1794992400000,
+              "t/settings/manga": 1794992400000,
+              "f/t/settings/manga\u001fdefaultMangaProvider": 1794992400000,
+              "f/t/settings/manga\u001fmangaAutoUpdateProgress": 1794992400000,
+              "t/settings/nakama": 1794992400000,
+              "f/t/settings/nakama\u001fenabled": 1794992400000,
+              "f/t/settings/nakama\u001fusername": 1794992400000,
+              "f/t/settings/nakama\u001fisHost": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerURL": 1794992400000,
+              "f/t/settings/nakama\u001fremoteServerPassword": 1794992400000,
+              "t/appearance/1": 1794992400000,
+              "f/t/appearance/1\u001fshowAnimeUnwatchedCount": 1794992400000,
+              "f/t/appearance/1\u001fshowMangaUnreadCount": 1794992400000,
+              "f/t/appearance/1\u001fhideAnimeSpoilers": 1794992400000,
+              "f/t/appearance/1\u001fcontinueWatchingDefaultSorting": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerPosition": 1794992400000,
+              "f/t/appearance/1\u001flibraryScreenCustomBannerOpacity": 1794992400000,
+              "t/watchPositions/21": 1794992400000,
+              "t/extensionConfigs/ext-a": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001flanguage": 1794992400000,
+              "f/t/extensionConfigs/ext-a\u001fapiKey": 1794992400000,
+              "t/offlineSettings/1": 1794992400000,
+              "t/silencedAnime/5114": 1794992400000,
+              "t/playlists/Evening": 1794992400000,
+              "t/playlists/Evening#2": 1794992400000,
+              "t/torrentKept/settings": 1794992400000,
+              "t/torrentKept/debrid-settings": 1794992400000,
+              "t/homeItems": 0,
+              "x/ext-a.json": 0,
+              "p/sea-media-core-preferences": 0,
+              "f/p/sea-media-core-preferences\u001fautoNext": 0,
+              "f/p/sea-media-core-preferences\u001fautoPlay": 1795113000001,
+              "f/p/sea-media-core-preferences\u001fskipOpening": 0,
+              "p/sea-video-core-settings": 0,
+              "f/p/sea-video-core-settings\u001fshowChapterMarkers": 0,
+              "f/p/sea-video-core-settings\u001fpreferredSubtitleLanguage": 0,
+              "p/seanime-mobile-airing-notifications": 0,
+              "p/seanime-mobile-chapter-notifications": 0,
+              "s/seanime-core.account-token": 0,
+              "s/seanime-core-debrid-api-key": 0,
+              "s/seanime-nakama-host-password": 0
+            },
+            "deleted": {
+              "t/playlists/Morning": 1795113000000,
+              "p/sea-search-recent": 1795113000000
+            }
+          }
+        },
+        "changedStamps": {
+          "f/p/sea-media-core-preferences\u001fautoPlay": 1795113000001
+        },
+        "deletedStamps": {},
+        "clearedTombstones": []
+      }
+    }
+  ]
+}

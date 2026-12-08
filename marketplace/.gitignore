@@ -1,0 +1,4 @@
+dist/
+.sources-cache.json
+.mirror-cache/
+node_modules/

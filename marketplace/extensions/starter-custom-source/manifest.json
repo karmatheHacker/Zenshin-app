@@ -1,0 +1,10 @@
+{
+  "id": "starter-custom-source",
+  "name": "Custom Source Starter",
+  "version": "1.0.0",
+  "language": "typescript",
+  "type": "custom-source",
+  "description": "Clean TypeScript starter template for adding a custom anime or manga metadata catalog source to Zenshin.",
+  "author": "Zenshin",
+  "lang": "en"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "archive-org-anime",
+  "name": "Internet Archive (Demo)",
+  "version": "1.0.0",
+  "language": "typescript",
+  "type": "onlinestream-provider",
+  "description": "Working public-domain streaming provider powered by the Internet Archive metadata API. Great for testing Zenshin playback and building your own providers.",
+  "author": "Zenshin",
+  "lang": "en",
+  "notes": "Streams publicly hosted video files directly from archive.org."
+}

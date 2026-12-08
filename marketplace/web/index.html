@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0A0E" />
+  <title>Zenshin Marketplace</title>
+  <link rel="icon" type="image/png" href="./assets/zenshin-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0e;
+      --surface: #12121a;
+      --surface-hover: #181824;
+      --control: #1c1c29;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --crimson: #f43f5e;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+    }
+
+    body {
+      background-image:
+        radial-gradient(640px 320px at 50% -60px, rgba(99, 102, 241, 0.18), transparent 70%),
+        radial-gradient(420px 240px at 85% 0%, rgba(244, 63, 94, 0.07), transparent 70%);
+      background-repeat: no-repeat;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(10, 10, 14, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--control);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn.copied {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: var(--success-soft);
+      color: #86efac;
+    }
+
+    /* Search & Filters */
+    .hero {
+      padding: 36px 0 24px;
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .catalog-url-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      word-break: break-all;
+    }
+
+    .catalog-url-bar code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .count-pill {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--subtle);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 16px 0 44px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      transition: border-color 180ms ease;
+    }
+
+    .search-input::placeholder { color: var(--subtle); }
+    .search-input:hover { border-color: var(--border-strong); }
+    .search-input:focus { border-color: var(--accent); outline: none; }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: rgba(99, 102, 241, 0.5);
+      color: #c7d2fe;
+    }
+
+    /* Extension Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding-bottom: 56px;
+    }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .ext-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--control);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+
+    .ext-head {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ext-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ext-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .version {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      background: var(--control);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(99, 102, 241, 0.12);
+      color: #c7d2fe;
+    }
+
+    .badge[data-type="manga-provider"] {
+      background: rgba(244, 63, 94, 0.12);
+      color: #fda4af;
+    }
+
+    .badge[data-type="anime-torrent-provider"] {
+      background: rgba(34, 197, 94, 0.12);
+      color: #86efac;
+    }
+
+    .badge[data-type="custom-source"] {
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+    }
+
+    .ext-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .ext-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--subtle);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-actions {
+      display: inline-flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* States */
+    .state-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .state-box.error {
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    /* Dialog */
+    dialog {
+      width: min(640px, calc(100vw - 32px));
+      padding: 0;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      padding: 16px 20px 20px;
+      max-height: 70vh;
+      overflow: auto;
+    }
+
+    .modal-body pre {
+      margin: 0;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      color: #e2e8f0;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="./assets/zenshin-logo.png" alt="Zenshin" />
+        <div class="brand-text">
+          <span class="brand-name">Zenshin Marketplace</span>
+          <span class="brand-sub">Extensions catalog</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="copyCatalogBtn" type="button" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy link</span>
+        </button>
+        <a id="addToAppBtn" href="#" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          <span>Add to Zenshin</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Catalog search">
+      <div class="hero-head">
+        <div>
+          <h1>Extensions</h1>
+          <div class="catalog-url-bar">
+            <span>Catalog:</span>
+            <code id="catalogUrlText">./marketplace.json</code>
+          </div>
+        </div>
+        <div id="countPill" class="count-pill">Loading...</div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <label class="sr-only" for="searchInput">Search extensions</label>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search by name, ID, or description..." autocomplete="off" />
+        </div>
+        <div id="filterRow" class="filter-row" role="group" aria-label="Filter by extension type">
+          <button type="button" class="chip" data-type="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-type="onlinestream-provider" aria-pressed="false">Online Stream</button>
+          <button type="button" class="chip" data-type="manga-provider" aria-pressed="false">Manga</button>
+          <button type="button" class="chip" data-type="anime-torrent-provider" aria-pressed="false">Torrent</button>
+          <button type="button" class="chip" data-type="custom-source" aria-pressed="false">Custom Source</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="grid" class="grid" aria-live="polite">
+      <div class="state-box">Loading catalog...</div>
+    </section>
+  </main>
+
+  <dialog id="manifestDialog" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">Manifest</h2>
+      <button id="closeModalBtn" type="button" class="btn btn-secondary btn-sm">Close</button>
+    </div>
+    <div class="modal-body">
+      <pre id="modalPre"></pre>
+    </div>
+  </dialog>
+
+  <script>
+    const TYPE_LABELS = {
+      "onlinestream-provider": "Online Stream",
+      "manga-provider": "Manga",
+      "anime-torrent-provider": "Torrent",
+      "custom-source": "Custom Source",
+    };
+
+    const state = {
+      items: [],
+      type: "all",
+      query: "",
+      catalogUrl: new URL("./marketplace.json", window.location.href).href,
+      appScheme: "seanimemobile",
+    };
+
+    const gridEl = document.getElementById("grid");
+    const countEl = document.getElementById("countPill");
+    const catalogUrlTextEl = document.getElementById("catalogUrlText");
+    const addToAppBtn = document.getElementById("addToAppBtn");
+    const copyCatalogBtn = document.getElementById("copyCatalogBtn");
+    const searchInput = document.getElementById("searchInput");
+    const filterRow = document.getElementById("filterRow");
+    const dialog = document.getElementById("manifestDialog");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPre = document.getElementById("modalPre");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function updateCatalogLinks() {
+      catalogUrlTextEl.textContent = state.catalogUrl;
+      addToAppBtn.href = `${state.appScheme}://add-marketplace?url=${encodeURIComponent(state.catalogUrl)}`;
+    }
+
+    async function copyText(text, btn, defaultLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const span = btn.querySelector("span") || btn;
+        btn.classList.add("copied");
+        span.textContent = "Copied";
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          span.textContent = defaultLabel;
+        }, 1600);
+      } catch {
+        window.prompt("Copy URL:", text);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      const q = state.query.trim().toLowerCase();
+      const filtered = state.items.filter((ext) => {
+        if (state.type !== "all" && ext.type !== state.type) return false;
+        if (!q) return true;
+        return [ext.name, ext.id, ext.description, ext.author, ext.lang]
+          .some((val) => String(val ?? "").toLowerCase().includes(q));
+      });
+
+      countEl.textContent = `${filtered.length} of ${state.items.length} extensions`;
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<div class="state-box">No extensions match "${escapeHtml(state.query || TYPE_LABELS[state.type] || state.type)}".</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map((ext, i) => `
+        <article class="card">
+          <div class="card-top">
+            <img class="ext-icon" src="${escapeHtml(ext.icon || "./assets/zenshin-logo.png")}" alt="" loading="lazy" />
+            <div class="ext-head">
+              <div class="ext-title-row">
+                <h2 class="ext-name">${escapeHtml(ext.name)}</h2>
+                <span class="version">v${escapeHtml(ext.version)}</span>
+              </div>
+              <div class="meta-row">
+                <span class="badge" data-type="${escapeHtml(ext.type)}">${escapeHtml(TYPE_LABELS[ext.type] || ext.type)}</span>
+                <span>${escapeHtml((ext.lang || "en").toUpperCase())}</span>
+                <span>${escapeHtml(ext.language || "typescript")}</span>
+                <span>by ${escapeHtml(ext.author || "Zenshin")}</span>
+              </div>
+            </div>
+          </div>
+          <p class="ext-desc">${escapeHtml(ext.description || "No description provided.")}</p>
+          <div class="card-foot">
+            <span class="ext-id">${escapeHtml(ext.id)}</span>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-inspect="${i}">Manifest</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-manifest="${escapeHtml(ext.manifestURI)}"><span>Copy URL</span></button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      gridEl.querySelectorAll("[data-copy-manifest]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          copyText(btn.getAttribute("data-copy-manifest"), btn, "Copy URL");
+        });
+      });
+
+      gridEl.querySelectorAll("[data-inspect]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = filtered[Number(btn.getAttribute("data-inspect"))];
+          if (!item) return;
+          modalTitle.textContent = `${item.name} (v${item.version})`;
+          modalPre.textContent = JSON.stringify(item, null, 2);
+          dialog.showModal();
+        });
+      });
+    }
+
+    copyCatalogBtn.addEventListener("click", () => copyText(state.catalogUrl, copyCatalogBtn, "Copy link"));
+    searchInput.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      render();
+    });
+    filterRow.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      state.type = btn.getAttribute("data-type");
+      filterRow.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === btn)));
+      render();
+    });
+    closeModalBtn.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+
+    async function init() {
+      updateCatalogLinks();
+      try {
+        const [metaRes, catalogRes] = await Promise.all([
+          fetch("./meta.json").catch(() => null),
+          fetch("./marketplace.json"),
+        ]);
+        if (metaRes && metaRes.ok) {
+          const meta = await metaRes.json();
+          if (meta.marketplaceUrl && window.location.protocol !== "file:") {
+            state.catalogUrl = new URL("./marketplace.json", window.location.href).href;
+          } else if (meta.marketplaceUrl) {
+            state.catalogUrl = meta.marketplaceUrl;
+          }
+          if (meta.appScheme) state.appScheme = meta.appScheme;
+          updateCatalogLinks();
+        }
+        if (!catalogRes.ok) throw new Error(`HTTP ${catalogRes.status}`);
+        const data = await catalogRes.json();
+        if (!Array.isArray(data)) throw new Error("Catalog is not an array");
+        state.items = data;
+        render();
+      } catch (err) {
+        countEl.textContent = "Error";
+        gridEl.innerHTML = `<div class="state-box error">Failed to load marketplace.json (${escapeHtml(err.message)}). Run <code>npm run dev</code> in <code>marketplace/</code>.</div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
