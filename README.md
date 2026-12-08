@@ -34,17 +34,13 @@
 ## Demo Video
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/karmatheHacker/Zenshin-app/main/docs/images/readme/zenshin-demo.mp4">
-    <img src="docs/images/readme/zenshin-preview.webp" alt="Zenshin Android app walkthrough: Home, Discover, Anime, Manga, Schedule, Marketplace, and Settings" width="300">
+  <a href="https://youtu.be/JqeoSkabkFE">
+    <img src="docs/images/readme/intro.gif" alt="Anime and manga in one app — showcase video preview" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <video src="https://raw.githubusercontent.com/karmatheHacker/Zenshin-app/main/docs/images/readme/zenshin-demo.mp4" controls width="300"></video>
-</p>
-
-<p align="center">
-  <sub>Recorded directly on Android with Zenshin 4.6.0. Tap the preview above or <a href="docs/images/readme/zenshin-demo.mp4">open the full 22-second MP4 walkthrough</a>.</sub>
+  <sub>Tap above to watch the full showcase video on YouTube, or <a href="docs/images/readme/zenshin-demo.mp4">watch the live Zenshin 4.6.0 Android walkthrough (MP4)</a>.</sub>
 </p>
 
 ---
