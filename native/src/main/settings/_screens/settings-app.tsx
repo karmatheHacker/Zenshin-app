@@ -12,7 +12,6 @@ import { APP_LANGUAGES, appLanguageAtom, asAppLanguage, type Translate } from "@
 import { hapticsEnabledAtom, hasVibrator, playSound, soundsEnabledAtom } from "@/lib/feedback"
 import { resetNavigation } from "@/lib/nav/nav-store"
 import { useServerStatus } from "@/main/_hooks/use-server-status"
-import { useStartMobileTutorial } from "@/main/_features/tour/mobile-tutorial"
 import { BackupGroup } from "@/main/settings/_components/backup-group"
 import { TmdbGroup } from "@/main/settings/_screens/settings-more"
 import { NavigationEditor } from "@/main/settings/_components/navigation-editor"
@@ -69,7 +68,6 @@ function PrivacyGroup({ t }: { t: Translate }) {
  */
 export function SettingsAppSection({ t }: { t: Translate }) {
     const status = useServerStatus()
-    const startTutorial = useStartMobileTutorial()
     const isSimulated = !!status?.user?.isSimulated
     const adult = useSettingValue("anilist.enableAdultContent", false)
     const cacheDisabled = useSettingValue("anilist.disableCacheLayer", false)
@@ -113,12 +111,6 @@ export function SettingsAppSection({ t }: { t: Translate }) {
         <NavigationGroup t={t} />
         <AppFeedbackGroup t={t} />
         {Platform.OS === "android" && <WidgetsGroup t={t} onAdd={widget => void addWidget(t, widget)} />}
-
-        <SettingsGroup title={t("Extensions", "Erweiterungen")}>
-            <LinkRow label={t("Show the setup tutorial", "Einrichtungs-Tutorial zeigen")}
-                note={t("How to add a marketplace and install a source.", "Wie du einen Marktplatz hinzufügst und eine Quelle installierst.")}
-                onPress={() => startTutorial()} />
-        </SettingsGroup>
 
         <SettingsGroup title={t("Metadata", "Metadaten")}
             note={t("How the app deals with AniList's data when AniList is slow or down.", "Wie die App mit den Daten von AniList umgeht, wenn AniList langsam ist oder ausfällt.")}>

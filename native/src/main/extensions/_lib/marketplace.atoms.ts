@@ -1,7 +1,7 @@
 import { atom } from "jotai"
 import { atomWithStorage } from "@/lib/storage"
 
-export const __extensions_currentPageAtom = atom<"installed" | "marketplace">("installed")
+export const __extensions_currentPageAtom = atom<"installed" | "marketplace">("marketplace")
 
 // Default marketplace URL
 export const DEFAULT_MARKETPLACE_URL = ""

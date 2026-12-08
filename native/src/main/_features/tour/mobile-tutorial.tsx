@@ -1,7 +1,6 @@
-import { useListMangaProviderExtensions, useListOnlinestreamProviderExtensions } from "@/api/hooks/extensions.hooks"
 import { cn } from "@/components/ui/core/styling"
 import { Text } from "@/components/ui/text/text"
-import { tr, useTr } from "@/lib/app-language"
+import { tr } from "@/lib/app-language"
 import { fillParts } from "@/lib/i18n/format"
 import { atomWithStorage } from "@/lib/storage"
 import { useIsTabletScreen } from "@/lib/use-tablet-ui"
@@ -12,9 +11,9 @@ import { __anime_hiddenEntryViewsAtom, getAnimeEntryTabs, NOT_READY_VIEWS } from
 import { accountAtom } from "@/lib/account/account-app"
 import { atom, getDefaultStore, useAtom, useAtomValue, useSetAtom } from "jotai"
 import React from "react"
-import { Pressable, View } from "react-native"
+import { View } from "react-native"
 import { tour, type TourStep, useTourState } from "./tour"
-import { accountTourAction, anilistPromptAction, linkSheetStep, marketplaceStepDone, type PickSheetExit, pickSheetExit, setupCardShown, tourEndIsSeen, tutorialAutoStarts } from "./tour-logic"
+import { anilistPromptAction, linkSheetStep, marketplaceStepDone, type PickSheetExit, pickSheetExit, tourEndIsSeen } from "./tour-logic"
 import { TOUR_TARGETS, tourTargetData, waitForTourTarget, waitForTourTargetGone } from "./tour-targets"
 
 /*
@@ -366,104 +365,48 @@ export function usePickSourceStep(open: boolean, installed: boolean, offersManga
     return { onStep, showsText, leave }
 }
 
-/**
- * Home, after the setup tour was put off ("Later", Back): one tap starts it. The card stays, also over app starts, until
- * a streaming or manga source is installed (setupCardShown).
- */
-export function SetupSourcesCard({ className }: { className?: string }) {
-    const t = useTr()
-    const { active } = useTourState()
-    const startTutorial = useStartMobileTutorial()
-    const putOff = useAtomValue(tutorialPutOffAtom)
-    const streaming = useListOnlinestreamProviderExtensions()
-    const manga = useListMangaProviderExtensions()
-    const shown = setupCardShown({
-        putOff, tourActive: active, loaded: streaming.isSuccess && manga.isSuccess,
-        sources: (streaming.data?.length ?? 0) + (manga.data?.length ?? 0),
-    })
-    if (!shown) return null
-    return (
-        <View className={className}>
-            <Pressable accessibilityRole="button" onPress={() => startTutorial()}
-                className="min-h-14 w-full max-w-[480px] justify-center rounded-surface bg-sm-surface px-4 py-3 active:bg-sm-surface-control">
-                <Text className="font-semibold">{t("No sources yet", "Noch keine Quellen")}</Text>
-                <Text className="text-sm text-sm-accent">{t("Set them up", "Jetzt einrichten")}</Text>
-            </Pressable>
-        </View>
-    )
+/** Home setup-tour card disabled: Zenshin ships with the built-in Zenshin Marketplace ready to use. */
+export function SetupSourcesCard(_props: { className?: string }) {
+    return null
 }
 
 /**
- * Starts the tutorial after the first login on the Android app, until it counts as seen or was put off. Users who
- * already have a streaming extension (e.g. after an update) are marked as done silently. Who knew the tutorial before
- * it had the account card (the update from 4.1.0) gets that card once on its own.
+ * First-run marketplace/account tutorial is disabled for Zenshin because the built-in Zenshin Marketplace is already
+ * configured by default. Keeps the deferred AniList login prompt from "Get started" active.
  */
 export function MobileTutorialListener() {
     const serverStatus = useServerStatus()
     const [seen, setSeen] = useAtom(mobileTutorialSeenAtom)
     const [accountTourSeen, setAccountTourSeen] = useAtom(accountTourSeenAtom)
-    const account = useAtomValue(accountAtom)
-    const { active } = useTourState()
-    const startTutorial = useStartMobileTutorial()
-    const { data: streamingExtensions, isSuccess } = useListOnlinestreamProviderExtensions()
-    const started = React.useRef(false)
-    // an open AniList login sheet (e.g. after signing out) blocks the tutorial until it's dealt with
     const [loginModalOpen, setLoginModalOpen] = useAtom(isLoginModalOpenAtom)
     const [anilistPromptPending, setAnilistPromptPending] = useAtom(anilistPromptPendingAtom)
 
-    const hasStreamingSource = isSuccess && !!streamingExtensions?.length
-    const screenFree = !loginModalOpen && !!serverStatus?.settings && !!serverStatus?.user
-    const putOff = useAtomValue(tutorialPutOffAtom)
-    const ready = tutorialAutoStarts({ seen, putOff, loaded: isSuccess, hasStreamingSource, screenFree })
+    React.useEffect(() => {
+        if (!seen) setSeen(true)
+        if (!accountTourSeen) setAccountTourSeen(true)
+    }, [seen, setSeen, accountTourSeen, setAccountTourSeen])
+
     const anilistAction = anilistPromptAction({
         pending: anilistPromptPending,
-        loaded: isSuccess && !!serverStatus?.settings && !!serverStatus?.user,
+        loaded: !!serverStatus?.settings && !!serverStatus?.user,
         signedIn: !!serverStatus?.user && !serverStatus.user.isSimulated,
-        tourActive: active,
-        tutorialWillStart: !seen && !putOff && !hasStreamingSource,
+        tourActive: false,
+        tutorialWillStart: false,
     })
-    const accountAction = accountTourAction({ tutorialSeen: seen, accountTourSeen, accountLoaded: account.loaded, signedIn: account.signedIn })
 
-    React.useEffect(() => {
-        if (accountAction === "mark-seen") setAccountTourSeen(true)
-    }, [accountAction, setAccountTourSeen])
-
-    React.useEffect(() => {
-        if (accountAction !== "show" || !screenFree || active || started.current) return
-        const timer = setTimeout(() => {
-            started.current = true
-            tour.start(getAccountTourSteps(), "account-tour", () => setAccountTourSeen(true))
-        }, 1500)
-        return () => clearTimeout(timer)
-    }, [accountAction, screenFree, active, setAccountTourSeen])
-
-    // the AniList sheet from "Get started" waits for the setup tour (done, skipped or put off)
+    // Open the AniList login sheet right after "Get started" when requested
     React.useEffect(() => {
         if (anilistAction === "drop") {
             setAnilistPromptPending(false)
             return
         }
-        if (anilistAction !== "open") return
+        if (anilistAction !== "open" || loginModalOpen) return
         const timer = setTimeout(() => {
             setLoginModalOpen(true)
             setAnilistPromptPending(false)
-        }, 600)
+        }, 300)
         return () => clearTimeout(timer)
-    }, [anilistAction, setAnilistPromptPending, setLoginModalOpen])
-
-    React.useEffect(() => {
-        if (!seen && hasStreamingSource) setSeen(true)
-    }, [seen, hasStreamingSource, setSeen])
-
-    React.useEffect(() => {
-        if (!ready || active || started.current) return
-        // after a moment on screen, as the web waited for a free screen at its next 1.5 s check
-        const timer = setTimeout(() => {
-            started.current = true
-            startTutorial()
-        }, 1500)
-        return () => clearTimeout(timer)
-    }, [ready, active, startTutorial])
+    }, [anilistAction, loginModalOpen, setAnilistPromptPending, setLoginModalOpen])
 
     return null
 }

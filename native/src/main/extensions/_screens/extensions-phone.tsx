@@ -12,15 +12,11 @@ import { Muted, Text } from "@/components/ui/text/text"
 import { toast } from "@/components/ui/toast/toast-store"
 import { type Translate, useTr } from "@/lib/app-language"
 import { useTabletLayout } from "@/lib/use-tablet-ui"
-import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover/popover"
-import { useStartMobileTutorial } from "@/main/_features/tour/mobile-tutorial"
 import { TOUR_TARGETS } from "@/main/_features/tour/tour-targets"
 import { useIsFocused } from "expo-router"
 import { useAtom, useSetAtom } from "jotai"
 import ChevronRight from "lucide-react-native/icons/chevron-right"
 import Download from "lucide-react-native/icons/download"
-import EllipsisVertical from "lucide-react-native/icons/ellipsis-vertical"
-import GraduationCap from "lucide-react-native/icons/graduation-cap"
 import Plus from "lucide-react-native/icons/plus"
 import RefreshCcw from "lucide-react-native/icons/refresh-ccw"
 import { StreamAddonsSection } from "@/main/extensions/_screens/extensions-phone-stream-addons"
@@ -51,7 +47,6 @@ export function ExtensionsPhone({ page: initialPage, marketType }: { page?: "ins
     const { rail } = useTabletLayout()
     // the setup tour points only at the tab on screen
     const focused = useIsFocused()
-    const startTutorial = useStartMobileTutorial()
     const [page, setPage] = useAtom(__extensions_currentPageAtom)
     const setMarketType = useSetAtom(__extensions_marketTypeAtom)
 
@@ -195,23 +190,6 @@ export function ExtensionsPhone({ page: initialPage, marketType }: { page?: "ins
             }}>
                 <Plus size={22} color={colors.smTextMuted} />
             </Button>
-            <Popover>
-                <PopoverTrigger asChild>
-                    <Pressable accessibilityRole="button" accessibilityLabel={t("More actions", "Weitere Aktionen")}
-                        className="h-12 w-12 items-center justify-center rounded-full active:bg-sm-surface-control">
-                        <EllipsisVertical size={22} color={colors.smTextMuted} />
-                    </Pressable>
-                </PopoverTrigger>
-                <PopoverContent align="end">
-                    <PopoverClose asChild>
-                        <Pressable accessibilityRole="menuitem" onPress={() => startTutorial({ fromExtensions: true })}
-                            className="min-h-12 flex-row items-center gap-3 rounded-[10px] px-3 active:bg-sm-surface-control">
-                            <GraduationCap size={18} color={colors.smTextMuted} />
-                            <Text className="text-[15px]">{t("Setup tour", "Einrichtungs-Tour")}</Text>
-                        </Pressable>
-                    </PopoverClose>
-                </PopoverContent>
-            </Popover>
         </>}>
             <Tabs variant="pills" value={installed ? "installed" : "marketplace"} onValueChange={value => setPage(value as "installed" | "marketplace")}
                 items={[
