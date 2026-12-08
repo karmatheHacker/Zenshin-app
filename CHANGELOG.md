@@ -1,9 +1,15 @@
 # Changelog
 
-All versions of Seanime Mobile. Downloads: [Releases](https://github.com/Lampe332/seanime-mobile/releases).
+All versions of Zenshin. Downloads: [Releases](https://github.com/karmatheHacker/Zenshin-app/releases).
 
 ## 4.6.0 (versionCode 40600)
 
+- 🎉 Branding: Launched Zenshin (`com.zenshin.app`) with custom branding, Zenshin Marketplace integration, and Built by Karma home header
+- 🎉 Marketplace: Built-in Zenshin Marketplace pre-configured out of the box with 197 extensions (anime streaming, manga, and torrent providers)
+- 🎉 Onboarding: Replaced the first-launch tutorial modal with a direct "Install an extension to start" card on Home linking straight to the built-in Marketplace
+- 🎉 Extensions: Opened the Extensions screen on the Marketplace tab by default and added direct support for pasting the Zenshin repository or marketplace URL
+- 🎉 Legal: Added hosted Privacy Policy and Legal & Licenses pages linked from Settings → Legal & Licenses
+- 🏗️ Account & Updates: Pointed in-app updates to `karmatheHacker/Zenshin-app` and disabled upstream Seanime Cloud account and telemetry endpoints
 - 🎉 New look: A second layout called New now sits next to Classic. Switch in Settings, UI, Layout. Classic without glass looks like it did in 4.5, so if you change nothing you will barely notice
   - Custom: Choose Classic or New for each of 14 parts, such as the navigation bar, page headers and the Home header. The player controls have no New version yet and stay greyed out
   - Navigation: A floating pill bar at the bottom, with a glass capsule that glides to the tab you tap, More included. It shrinks to a small pill while you scroll. On a tablet it becomes a floating side bar
