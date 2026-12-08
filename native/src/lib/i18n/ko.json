@@ -3786,5 +3786,8 @@
   "Version, updates, legal": "버전, 업데이트, 법적 정보",
   "Version, legal": "버전, 법적 정보",
   "Support development": "개발 지원하기",
-  "Open-source app (GPL-3.0), built on Seanime by 5rahim. No analytics or tracking.": "5rahim의 Seanime을 기반으로 만든 오픈소스 앱(GPL-3.0)이에요. 분석이나 추적이 없어요."
+  "Open-source app (GPL-3.0), built on Seanime by 5rahim. No analytics or tracking.": "5rahim의 Seanime을 기반으로 만든 오픈소스 앱(GPL-3.0)이에요. 분석이나 추적이 없어요.",
+  "Install an extension to start": "시작하려면 확장 프로그램을 설치하세요",
+  "Download anime or manga extensions from the built-in Zenshin Marketplace.": "내장된 Zenshin Marketplace에서 애니 또는 만화 확장 프로그램을 다운로드하세요.",
+  "Open Marketplace": "마켓플레이스 열기"
 }

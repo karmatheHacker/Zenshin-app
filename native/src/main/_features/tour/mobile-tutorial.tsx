@@ -1,8 +1,11 @@
+import { useListMangaProviderExtensions, useListOnlinestreamProviderExtensions } from "@/api/hooks/extensions.hooks"
 import { cn } from "@/components/ui/core/styling"
 import { Text } from "@/components/ui/text/text"
-import { tr } from "@/lib/app-language"
+import { tr, useTr } from "@/lib/app-language"
 import { fillParts } from "@/lib/i18n/format"
+import { useRouter } from "@/lib/navigation"
 import { atomWithStorage } from "@/lib/storage"
+import { useThemeColors } from "@/lib/theme/appearance"
 import { useIsTabletScreen } from "@/lib/use-tablet-ui"
 import { anilistPromptPendingAtom, isLoginModalOpenAtom } from "@/main/_atoms/server-status.atoms"
 import { useServerStatus } from "@/main/_hooks/use-server-status"
@@ -10,8 +13,10 @@ import { __extensions_currentPageAtom } from "@/main/extensions/_lib/marketplace
 import { __anime_hiddenEntryViewsAtom, getAnimeEntryTabs, NOT_READY_VIEWS } from "@/main/entry/_lib/anime-entry-view"
 import { accountAtom } from "@/lib/account/account-app"
 import { atom, getDefaultStore, useAtom, useAtomValue, useSetAtom } from "jotai"
+import ChevronRight from "lucide-react-native/icons/chevron-right"
+import Download from "lucide-react-native/icons/download"
 import React from "react"
-import { View } from "react-native"
+import { Pressable, View } from "react-native"
 import { tour, type TourStep, useTourState } from "./tour"
 import { anilistPromptAction, linkSheetStep, marketplaceStepDone, type PickSheetExit, pickSheetExit, tourEndIsSeen } from "./tour-logic"
 import { TOUR_TARGETS, tourTargetData, waitForTourTarget, waitForTourTargetGone } from "./tour-targets"
@@ -365,9 +370,47 @@ export function usePickSourceStep(open: boolean, installed: boolean, offersManga
     return { onStep, showsText, leave }
 }
 
-/** Home setup-tour card disabled: Zenshin ships with the built-in Zenshin Marketplace ready to use. */
-export function SetupSourcesCard(_props: { className?: string }) {
-    return null
+/**
+ * Shown on Home when no anime streaming or manga extensions are installed yet: points straight to the built-in
+ * Zenshin Marketplace (no tutorial popup). Disappears automatically once any source is installed.
+ */
+export function SetupSourcesCard({ className }: { className?: string }) {
+    const t = useTr()
+    const colors = useThemeColors()
+    const router = useRouter()
+    const setExtensionsPage = useSetAtom(__extensions_currentPageAtom)
+    const streaming = useListOnlinestreamProviderExtensions()
+    const manga = useListMangaProviderExtensions()
+    const loaded = streaming.isSuccess && manga.isSuccess
+    const sources = (streaming.data?.length ?? 0) + (manga.data?.length ?? 0)
+    if (!loaded || sources > 0) return null
+
+    const openMarketplace = () => {
+        setExtensionsPage("marketplace")
+        router.push("/extensions")
+    }
+
+    return (
+        <View className={className}>
+            <Pressable
+                accessibilityRole="button"
+                onPress={openMarketplace}
+                className="w-full max-w-[560px] flex-row items-center gap-3.5 rounded-surface border border-sm-accent/25 bg-sm-surface-raised px-4 py-3.5 active:bg-sm-surface-control"
+            >
+                <View className="h-11 w-11 items-center justify-center rounded-full bg-sm-accent/15">
+                    <Download size={20} color={colors.smAccent} />
+                </View>
+                <View className="min-w-0 flex-1 gap-0.5">
+                    <Text className="text-[15px] font-semibold">{t("Install an extension to start", "Installiere eine Erweiterung zum Starten")}</Text>
+                    <Text className="text-[13px] leading-[18px] text-sm-text-muted">
+                        {t("Download anime or manga extensions from the built-in Zenshin Marketplace.", "Lade Anime- oder Manga-Erweiterungen aus dem integrierten Zenshin-Marktplatz herunter.")}
+                    </Text>
+                    <Text className="mt-1 text-[13px] font-semibold text-sm-accent">{t("Open Marketplace", "Marktplatz öffnen")}</Text>
+                </View>
+                <ChevronRight size={18} color={colors.smAccent} />
+            </Pressable>
+        </View>
+    )
 }
 
 /**
