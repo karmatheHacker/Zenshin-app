@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0A0E" />
+  <title>Privacy Policy — Zenshin</title>
+  <link rel="icon" type="image/png" href="./assets/zenshin-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0e;
+      --surface: #12121a;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #818cf8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      background-image: radial-gradient(640px 320px at 50% -60px, rgba(99, 102, 241, 0.16), transparent 70%);
+      background-repeat: no-repeat;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(10, 10, 14, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .nav-links { display: flex; gap: 16px; font-size: 13.5px; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); text-decoration: none; }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    h1 {
+      font-size: 30px;
+      letter-spacing: -0.03em;
+      margin: 0 0 8px;
+    }
+    .lead { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+    h2 {
+      font-size: 17px;
+      letter-spacing: -0.015em;
+      margin: 24px 0 8px;
+    }
+    h2:first-child { margin-top: 0; }
+    p, li { color: var(--secondary); font-size: 14.5px; }
+    ul { padding-left: 20px; margin: 8px 0 14px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <img src="./assets/zenshin-logo.png" alt="Zenshin" />
+        <span>Zenshin</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="./">Marketplace</a>
+        <a href="./privacy.html" aria-current="page">Privacy</a>
+        <a href="./legal.html">Legal</a>
+        <a href="https://github.com/karmatheHacker/Zenshin-app" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="lead">Plain-language overview of what Zenshin stores, sends, and never collects.</p>
+
+    <article class="card">
+      <h2>1. Zero ads, zero analytics, zero tracking</h2>
+      <p>
+        Zenshin is a free, open-source Android app (GPL-3.0). It contains no advertising SDKs, no third-party analytics, no crash-reporting telemetry, and no user tracking.
+      </p>
+
+      <h2>2. On-device data</h2>
+      <ul>
+        <li>Your settings, local watchlists, watch history, playback positions, playlists, installed extensions, and offline downloads are stored locally on your Android device.</li>
+        <li>Android cloud backup is disabled (<code>allowBackup="false"</code>) so sensitive tokens never leave your device unexpectedly.</li>
+        <li>You can export or restore a local JSON backup at any time in <strong>Settings &rarr; App &rarr; Backup</strong>.</li>
+      </ul>
+
+      <h2>3. Network connections you choose</h2>
+      <ul>
+        <li><strong>App updates:</strong> When update checks are enabled, Zenshin fetches public release metadata from GitHub (<code>api.github.com/repos/karmatheHacker/Zenshin-app/releases</code>).</li>
+        <li><strong>Zenshin Marketplace:</strong> Fetches the public extension catalog JSON from GitHub Pages (<code>karmathehacker.github.io/Zenshin-app/marketplace.json</code>) or any marketplace URL you add.</li>
+        <li><strong>Trackers &amp; metadata:</strong> Connecting AniList, MyAnimeList, Trakt, SIMKL, MDBList, or TMDB communicates directly with those services using credentials you authorize.</li>
+        <li><strong>Media servers &amp; Debrid:</strong> Connecting Jellyfin, Emby, Plex, Nakama, or a debrid provider communicates directly with the server or service you configure.</li>
+        <li><strong>Third-party extensions:</strong> Any streaming, manga, or torrent extension you install makes requests directly to its own third-party hosts. Zenshin does not proxy or log extension traffic.</li>
+      </ul>
+
+      <h2>4. Marketplace web page</h2>
+      <p>
+        This static GitHub Pages site sets no cookies, runs no analytics scripts, and stores no personal data.
+      </p>
+    </article>
+
+    <footer>
+      <a href="./">Back to Zenshin Marketplace</a>
+      <a href="./legal.html">Legal &amp; Imprint</a>
+      <a href="https://github.com/karmatheHacker/Zenshin-app" target="_blank" rel="noopener">Source code on GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>

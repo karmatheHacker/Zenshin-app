@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest"
 import { contactHref, DISCORD_INVITE, imprintLine, KOFI_URL, LEGAL, shortLink } from "./legal"
 
 describe("Legal", () => {
-    it("leaves publisher and external links empty until configured", () => {
-        expect(imprintLine()).toBe("")
-        expect([LEGAL.website, LEGAL.privacy, LEGAL.imprint]).toEqual(["", "", ""])
+    it("points Settings › About › Legal to Zenshin's hosted pages", () => {
+        expect(imprintLine()).toBe("Zenshin")
+        expect(LEGAL.website).toBe("https://karmathehacker.github.io/Zenshin-app/")
+        expect(LEGAL.privacy).toBe("https://karmathehacker.github.io/Zenshin-app/privacy.html")
+        expect(LEGAL.imprint).toBe("https://karmathehacker.github.io/Zenshin-app/legal.html")
         expect(contactHref()).toBe("")
         expect(DISCORD_INVITE).toBe("")
         expect(KOFI_URL).toBe("")

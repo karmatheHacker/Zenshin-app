@@ -1,11 +1,11 @@
-/** Settings › About › Legal: configure publisher details and website links here when ready. */
+/** Settings › About › Legal: publisher details and website/privacy/imprint links. */
 export const LEGAL = {
-    name: "",
+    name: "Zenshin",
     region: "",
     email: "",
-    website: "",
-    privacy: "",
-    imprint: "",
+    website: "https://karmathehacker.github.io/Zenshin-app/",
+    privacy: "https://karmathehacker.github.io/Zenshin-app/privacy.html",
+    imprint: "https://karmathehacker.github.io/Zenshin-app/legal.html",
 } as const
 
 /** Settings › About › Community: invite URL (leave empty to hide the Community section). */
